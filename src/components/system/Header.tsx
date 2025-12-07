@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BASE_URL } from "@/var/cms";
+import { HeaderProps } from "@/types";
 
-export default function Header({ header }: { header: unknown }) {
+export default function Header({ header }: { header: HeaderProps }) {
   const [open, setOpen] = useState(false);
   const marqueeItems =  header.Marquee || [];
   

@@ -7,20 +7,12 @@ async function getData() {
   };
 
   const [homeRes, globalRes] = await Promise.all([
-    fetch(`${BASE_URL}/api/home?populate=*`, {
+    fetch(`${BASE_URL}/api/home`, {
       method: "GET",
       headers,
       cache: "no-store",
     }),
-    fetch(`${BASE_URL}/api/global?
-populate[Header][populate]=*&
-populate[Header][populate][Marquee][populate]=*&
-populate[Header][populate][Marquee][populate][Image][populate]=*&
-populate[Header][populate][Links][populate]=*&
-populate[Footer][populate]=*&
-populate[Footer][populate][Medias][populate]=*&
-populate[Footer][populate][Medias][populate][Icon][populate]=*&
-populate[Faqs][populate]=*`, {
+    fetch(`${BASE_URL}/api/global`, {
       method: "GET",
       headers,
       cache: "no-store",
@@ -30,11 +22,11 @@ populate[Faqs][populate]=*`, {
   const home = await homeRes.json();
   const global = await globalRes.json();
 
-  return { home, global };
+  return { home, global: global.data };
 }
 
 export default async function Home() {
   const { home: data, global } = await getData();
-  
-  return <Home_Main data={data} global={global} />
+
+  return <Home_Main global={global} />
 }

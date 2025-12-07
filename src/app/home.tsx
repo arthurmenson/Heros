@@ -22,7 +22,7 @@ import HowItWorksMobile from "@/components/system/home/HowItWorksMobile";
 import Footer from "@/components/system/Footer";
 import { CmsMainProps } from "@/var/cms";
 
-export default function Home_Main({ data, global }: CmsMainProps) {
+export default function Home_Main({ global }: CmsMainProps) {
   const heroLeftSolutions = "flex items-center gap-2 text-sm mb-3 font-medium";
 
   const phrases = [
@@ -50,7 +50,7 @@ export default function Home_Main({ data, global }: CmsMainProps) {
   
   return (
     <div>
-      <Header header={global?.data?.Header} />
+      <Header header={global.header} />
       <Container>
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
@@ -113,13 +113,10 @@ export default function Home_Main({ data, global }: CmsMainProps) {
         <MedicalTeam />
         <HowItWorksMobile />
         <Footer 
-         showForm={false}      
-         footer={global?.data?.Footer}     
-         faq={global?.data?.Faqs}
-         data={{ 
-           title: data?.data?.FooterActionTitle || '', 
-           desc: data?.data?.FooterActionDesc || '',  
-          }} 
+          showForm={false}
+          footer={global.footer}
+          faq={global.footer.Faqs}
+          data={global.footer_datum}
         />
       </Container>
     </div>

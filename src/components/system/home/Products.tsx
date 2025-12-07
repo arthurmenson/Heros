@@ -26,9 +26,13 @@ export default function Products() {
           />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6 text-black">
-            <div className='flex flex-col items-center justify-center md:items-start md:justify-start'>
-              <h2 className="text-center md:text-left text-lg md:text-3xl font-bold mb-2">Lose Weight</h2>
-              <p className="text-center md:text-left text-xs font-normal md:text-sm ml-5">with GLP-1s</p>
+            <div className="flex flex-col items-center justify-center md:items-start md:justify-start">
+              <h2 className="text-center md:text-left text-lg md:text-3xl font-bold mb-2">
+                Lose Weight
+              </h2>
+              <p className="text-center md:text-left text-xs font-normal md:text-sm ml-5">
+                with GLP-1s
+              </p>
             </div>
 
             <div className="self-end">
@@ -37,7 +41,7 @@ export default function Products() {
                 target="_blank"
                 className="flex items-center gap-2 bg-black text-white text-xs md:text-sm px-4 py-2 rounded-full outline hover:bg-[rgb(201,141,141)] hover:text-white transition"
               >
-                Start Quiz <ArrowRight className='size-3' />
+                Start Quiz <ArrowRight className="size-3" />
               </Link>
             </div>
           </div>
@@ -53,9 +57,13 @@ export default function Products() {
           />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6 text-black">
-            <div className='flex flex-col items-center justify-center md:items-start md:justify-start'>
-              <h2 className="text-center md:text-left text-lg md:text-3xl font-bold mb-2">Better Sex</h2>
-              <p className="text-center md:text-left text-xs font-normal md:text-sm">Starting at $49 first month</p>
+            <div className="flex flex-col items-center justify-center md:items-start md:justify-start">
+              <h2 className="text-center md:text-left text-lg md:text-3xl font-bold mb-2">
+                Better Sex
+              </h2>
+              <p className="text-center md:text-left text-xs font-normal md:text-sm">
+                Starting at $49 first month
+              </p>
             </div>
 
             <div className="self-start">
@@ -64,7 +72,7 @@ export default function Products() {
                 target="_blank"
                 className="flex items-center gap-2 bg-black text-white text-xs md:text-sm px-4 py-2 rounded-full outline hover:bg-[rgb(201,141,141)] hover:text-white transition"
               >
-                Start Quiz <ArrowRight className='size-3' />
+                Start Quiz <ArrowRight className="size-3" />
               </Link>
             </div>
           </div>
@@ -76,21 +84,15 @@ export default function Products() {
         whileInView={{ scale: 1 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.25 }}
-        className="
-  mt-10 
-  grid 
-  gap-3 
-  max-[760px]:grid-cols-1 
-  grid-cols-3
-"
-
+        className="mt-10 grid gap-3 max-[760px]:grid-cols-1 grid-cols-3"
       >
         {[
           {
             img: "/nad.avif",
             imgalt: "NAD+",
             title: "Recharge from within",
-            hover: "hover:bg-gradient-to-b hover:from-[#7da39b] hover:to-[#add2cb]",
+            hover:
+              "hover:bg-gradient-to-b hover:from-[#7da39b] hover:to-[#add2cb]",
             href: "https://intake.heroshealth.com/start-online-visit/nadinjection",
           },
           {
@@ -113,7 +115,12 @@ export default function Products() {
             className={`rounded-2xl flex items-center justify-between gap-2 bg-[#F9F9F9] p-4 md:p-6 transition ${element.hover}`}
           >
             <div className="flex items-center gap-0">
-              <Image src={element.img} alt={element.imgalt} width={100} height={100} />
+              <Image
+                src={element.img}
+                alt={element.imgalt}
+                width={100}
+                height={100}
+              />
               <span className="-ml-5">{element.imgalt}</span>
             </div>
 
