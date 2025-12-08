@@ -1,5 +1,3 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -81,13 +79,13 @@ const defaultProps: SermorelineProps = {
   },
   mobileImage: {
     url: "/serm_prime_mobile.svg",
-    alt: "hugginggirl",
+    alternativeText: "hugginggirl",
     width: 500,
     height: 500
   },
   desktopImage: {
     url: "/serm_prime_desktop.svg",
-    alt: "serm_prime_desktop",
+    alternativeText: "serm_prime_desktop",
     width: 550,
     height: 550
   }
@@ -146,7 +144,7 @@ export default function Sermoreline({
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
             src={mobileImage.url}
-            alt={mobileImage.alt}
+            alt={mobileImage.alternativeText}
             width={mobileImage.width || 500}
             height={mobileImage.height || 500}
             className="w-full h-auto mt-5"
@@ -192,10 +190,7 @@ export default function Sermoreline({
               <Link
                 href={secondaryButton.href}
                 target={secondaryButton.target || "_blank"}
-                className="
-                  flex w-full justify-center items-center text-black text-sm px-4 py-3 font-bold opacity-60 rounded-full
-                  outline
-                "
+                className="flex w-full justify-center items-center text-black text-sm px-4 py-3 font-bold opacity-60 rounded-full outline"
               >   
                 {secondaryButton.text}
               </Link>
@@ -300,10 +295,7 @@ export default function Sermoreline({
                 <Link
                   href={secondaryButton.href}
                   target={secondaryButton.target || "_blank"}
-                  className="
-                    flex items-center gap-2 text-black text-sm px-0.5 py-0.5 rounded-full
-                    bg-linear-to-b from-[#FDD4A3] via-[#FB6FEC] via-[#FB6FEC] via-[#90DCF7] via-[#90DCF7] to-[#C7E9AB]
-                  "
+                  className="flex items-center gap-2 text-black text-sm px-0.5 py-0.5 rounded-full bg-linear-to-b from-[#FDD4A3] via-[#FB6FEC] via-[#FB6FEC] via-[#90DCF7] via-[#90DCF7] to-[#C7E9AB]"
                 >
                   <span className="bg-white rounded-full px-6 py-2 flex items-center justify-center">
                     {secondaryButton.text}
@@ -322,7 +314,7 @@ export default function Sermoreline({
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
             src={desktopImage.url}
-            alt={desktopImage.alt}
+            alt={desktopImage.alternativeText}
             width={desktopImage.width || 550}
             height={desktopImage.height || 550}
             className="

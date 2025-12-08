@@ -224,18 +224,8 @@ export interface SermorelineProps {
     width?: number;
     height?: number;
   };
-  mobileImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  desktopImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
+  mobileImage?: Image;
+  desktopImage?: Image;
 }
 
 export interface OurSolutionsProps {
