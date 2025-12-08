@@ -7,6 +7,7 @@ import {
   CarouselContent,
   CarouselItem
 } from "@/components/ui/carousel";
+import { MedicalTeamProps } from "@/types";
 
 /* ---------------------- ANIMATIONS ---------------------- */
 const fadePop: Variants = {
@@ -26,48 +27,83 @@ const stagger: Variants = {
   }
 };
 
-/* ---------------------- DOCTOR DATA ---------------------- */
-const doctors = [
-  {
-    img: "/teams1.svg",
-    name: "Dr. Jason Menson, M.D.",
-    title: "Chief Medical Innovation Officer",
-    desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
-  },
-  {
-    img: "/teams3.svg",
-    name: "Dr. Halland Chen, M.D.",
-    title: "Chief Medical Innovation Officer",
-    desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
-  },  
-  {
-    img: "/teams2.svg",
-    name: "Dr. Halland Chen, M.D.",
-    title: "Chief Medical Innovation Officer",
-    desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
-  }
-];
+const defaultProps: MedicalTeamProps = {
+  title: "Meet Your Medical Team",
+  description: "Board-certified doctors with 15+ years of experience",
+  doctors: [
+    {
+      img: "/teams1.svg",
+      name: "Dr. Jason Menson, M.D.",
+      title: "Chief Medical Innovation Officer",
+      desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
+    },
+    {
+      img: "/teams3.svg",
+      name: "Dr. Halland Chen, M.D.",
+      title: "Chief Medical Innovation Officer",
+      desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
+    },  
+    {
+      img: "/teams2.svg",
+      name: "Dr. Halland Chen, M.D.",
+      title: "Chief Medical Innovation Officer",
+      desc: `Longevity medicine, regenerative medicine, NAD therapy, stem cell therapy, functional medicine, and anti-aging.`
+    }
+  ],
+  badges: [
+    {
+      url: "/medicalbadge1.svg",
+      alt: "badge1",
+      width: 250,
+      height: 200
+    },
+    {
+      url: "/medicalbadge2.svg",
+      alt: "badge2",
+      width: 250,
+      height: 200
+    }
+  ],
+  sponsors: [
+    { url: "/medicalsponsors1.svg", alt: "sponsor-1", width: 170, height: 170 },
+    { url: "/medicalsponsors2.svg", alt: "sponsor-2", width: 170, height: 170 },
+    { url: "/medicalsponsors3.svg", alt: "sponsor-3", width: 170, height: 170 },
+    { url: "/medicalsponsors4.svg", alt: "sponsor-4", width: 170, height: 170 },
+    { url: "/medicalsponsors5.svg", alt: "sponsor-5", width: 170, height: 170 }
+  ]
+};
 
-export default function MedicalTeam() {
+export default function MedicalTeam({
+  title = defaultProps.title,
+  description = defaultProps.description,
+  doctors = defaultProps.doctors,
+  badges = defaultProps.badges,
+  sponsors = defaultProps.sponsors
+}: MedicalTeamProps = defaultProps) {
   return (
     <div className="mt-30 w-full">
 
       {/* ---------------- HEADER ---------------- */}
-      <h4 className="text-center font-bold text-3xl md:text-5xl">
-        Meet Your Medical Team
-      </h4>
+      {title && (
+        <h4 className="text-center font-bold text-3xl md:text-5xl">
+          {title}
+        </h4>
+      )}
 
-      <p className="text-center mt-3 text-gray-500 font-medium text-sm md:text-base">
-        Board-certified doctors with 15+ years of experience
-      </p>
+      {description && (
+        <p className="text-center mt-3 text-gray-500 font-medium text-sm md:text-base">
+          {description}
+        </p>
+      )}
 
       {/* ========================================================
             MOBILE CAROUSEL
       ========================================================= */}
-      <div className="md:hidden mt-10 px-2">
-        <Carousel className="w-full">
-          <CarouselContent className="-ml-3">
-            {doctors.map((doc, i) => (
+      {doctors && doctors.length > 0 && (
+        <div className="md:hidden mt-10 px-2">
+          <Carousel className="w-full">
+            <CarouselContent className="-ml-3">
+              {doctors.map((doc, i) => (
               <CarouselItem key={i} className="pl-3 basis-[85%]">
                 <div
                   // variants={fadePop}
@@ -100,42 +136,38 @@ export default function MedicalTeam() {
                     </p>
                   </div>
 
-           <div className="mt-8 flex  md:flex-row items-center justify-center gap-2 px-4">
-            <Image
-              src="/medicalbadge1.svg"
-              alt="badge1"
-              width={250}
-              height={200}
-              className="w-7 h-7 md:w-10 md:h-10"
-            />
-            <Image
-              src="/medicalbadge2.svg"
-              alt="badge2"
-              width={250}
-              height={200}
-              className="w-10 h-7 md:w-10 md:h-10"
-            />
-            </div> 
+           {badges && badges.length > 0 && (
+              <div className="mt-8 flex md:flex-row items-center justify-center gap-2 px-4">
+                {badges.map((badge, idx) => (
+                  <Image
+                    key={idx}
+                    src={badge.url}
+                    alt={badge.alt}
+                    width={badge.width || 250}
+                    height={badge.height || 200}
+                    className="w-7 h-7 md:w-10 md:h-10"
+                  />
+                ))}
+              </div>
+            )} 
 
                   <div className="flex-1"></div>
                 </div>
               </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
-      </div>
+              ))}
+            </CarouselContent>
+          </Carousel>
+        </div>
+      )}
 
       {/* ========================================================
             DESKTOP GRID
       ========================================================= */}
-      <div
-        // variants={stagger}
-        // initial="hidden"
-        // whileInView="show"
-        // viewport={{ once: true, amount: 0.2 }}
-        className="hidden md:grid grid-cols-3 gap-8 mt-10 px-10"
-      >
-        {doctors.map((doc, i) => (
+      {doctors && doctors.length > 0 && (
+        <div
+          className="hidden md:grid grid-cols-3 gap-8 mt-10 px-10"
+        >
+          {doctors.map((doc, i) => (
           <motion.div
             key={i}
             variants={fadePop}
@@ -161,44 +193,44 @@ export default function MedicalTeam() {
               {doc.desc}
             </p>
 
-           <div className="mt-8 flex flex-col md:flex-row items-center justify-center gap-2 px-4">
-            <Image
-              src="/medicalbadge1.svg"
-              alt="badge1"
-              width={250}
-              height={200}
-              className="w-7 h-7 md:w-10 md:h-10"
-            />
-            <Image
-              src="/medicalbadge2.svg"
-              alt="badge2"
-              width={250}
-              height={200}
-              className="w-10 h-7 md:w-10 md:h-10"
-            />
-            </div>           
+           {badges && badges.length > 0 && (
+              <div className="mt-8 flex flex-col md:flex-row items-center justify-center gap-2 px-4">
+                {badges.map((badge, idx) => (
+                  <Image
+                    key={idx}
+                    src={badge.url}
+                    alt={badge.alt}
+                    width={badge.width || 250}
+                    height={badge.height || 200}
+                    className="w-7 h-7 md:w-10 md:h-10"
+                  />
+                ))}
+              </div>
+            )}           
 
             <div className="flex-1"></div>
           </motion.div>
-        ))}
-      </div>
-
+          ))}
+        </div>
+      )}
 
       {/* ========================================================
           SPONSORS (AFTER EVERYTHING)
       ========================================================= */}
-      <div className="mt-20 flex flex-wrap items-center justify-center gap-6 px-4">
-        {[1, 2, 3, 4, 5].map((num) => (
-          <Image
-            key={num}
-            src={`/medicalsponsors${num}.svg`}
-            alt={`sponsor-${num}`}
-            width={170}
-            height={170}
-            className="w-15 md:w-20 h-auto opacity-90"
-          />
-        ))}
-      </div>
+      {sponsors && sponsors.length > 0 && (
+        <div className="mt-20 flex flex-wrap items-center justify-center gap-6 px-4">
+          {sponsors.map((sponsor, idx) => (
+            <Image
+              key={idx}
+              src={sponsor.url}
+              alt={sponsor.alt}
+              width={sponsor.width || 170}
+              height={sponsor.height || 170}
+              className="w-15 md:w-20 h-auto opacity-90"
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

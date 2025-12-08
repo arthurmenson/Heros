@@ -1,5 +1,6 @@
 import { BASE_URL, Token } from "@/var/cms";
 import Home_Main from "./home";
+import { DynamicData } from "@/types";
 
 async function getData() {
   const headers = {
@@ -19,14 +20,14 @@ async function getData() {
     }),
   ]);
 
-  const home = await homeRes.json();
+  const { data }: DynamicData = await homeRes.json();
   const global = await globalRes.json();
 
-  return { home, global: global.data };
+  return { home: data, global: global.data };
 }
 
 export default async function Home() {
   const { home: data, global } = await getData();
 
-  return <Home_Main global={global} />
+  return <Home_Main blocks={data.blocks} global={global} />
 }

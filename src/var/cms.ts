@@ -1,4 +1,4 @@
-import { HeaderProps, FooterProps, FooterFormData } from "@/types";
+import { HeaderProps, FooterProps, FooterFormData, Component } from "@/types";
 
 export const BASE_URL =
   process.env.NODE_ENV === "production" ? 
@@ -7,6 +7,7 @@ export const BASE_URL =
 export const Token = process.env.STRAPI_API_TOKEN;
 
 export interface CmsMainProps {
+  blocks: Component[];
   global: {
     header: HeaderProps;
     footer: FooterProps;

@@ -21,8 +21,9 @@ import MedicalTeam from "@/components/system/home/MedicalTeam";
 import HowItWorksMobile from "@/components/system/home/HowItWorksMobile";
 import Footer from "@/components/system/Footer";
 import { CmsMainProps } from "@/var/cms";
+import renderComponents from "@/lib/renderComponents";
 
-export default function Home_Main({ global }: CmsMainProps) {
+export default function Home_Main({ global, blocks }: CmsMainProps) {
   const heroLeftSolutions = "flex items-center gap-2 text-sm mb-3 font-medium";
 
   const phrases = [
@@ -98,6 +99,8 @@ export default function Home_Main({ global }: CmsMainProps) {
             </motion.ul>
           </div>
         </motion.div>
+        {renderComponents(blocks)}
+        {/*
         <Products />
         <WeightLoss />
         <MobileOnly />
@@ -112,6 +115,7 @@ export default function Home_Main({ global }: CmsMainProps) {
         <CustomerSays />
         <MedicalTeam />
         <HowItWorksMobile />
+        */}
         <Footer 
           showForm={false}
           footer={global.footer}

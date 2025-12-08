@@ -9,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious
 } from "@/components/ui/carousel";
+import { CustomerSaysProps } from "@/types";
 
 const fadePop: Variants = {
   hidden: { opacity: 0, y: 20, scale: 0.96 },
@@ -27,7 +28,9 @@ const stagger: Variants = {
   }
 };
 
-const cards = [
+const defaultProps: CustomerSaysProps = {
+  title: "What Customer Says",
+  cards: [
   {
     img: "/customersays1.svg",
     name: "Rebecca F.",
@@ -48,21 +51,35 @@ const cards = [
     name: "Samuel W.",
     text: `“Managing diabetes was overwhelming until I found this program. The personalized approach and ongoing support helped me get my blood sugar under control for the first time in years.”`
   }
-];
+  ],
+  bottomImage: {
+    url: "/mybestself.svg",
+    alt: "mybestself",
+    width: 700,
+    height: 700
+  }
+};
 
-export default function CustomerSays() {
+export default function CustomerSays({
+  title = defaultProps.title,
+  cards = defaultProps.cards,
+  bottomImage = defaultProps.bottomImage
+}: CustomerSaysProps = defaultProps) {
   return (
     <div className="mt-20 w-full">
 
       {/* ---------------- HEADER ---------------- */}
-      <h4 className="text-center font-bold text-3xl md:text-5xl">
-        What Customer Says
-      </h4>
+      {title && (
+        <h4 className="text-center font-bold text-3xl md:text-5xl">
+          {title}
+        </h4>
+      )}
 {/* ---------------- MOBILE CAROUSEL ---------------- */}
-<div className="md:hidden mt-10 px-2">
-  <Carousel className="w-full">
-    <CarouselContent className="-ml-3 pb-10">
-      {cards.map((card, i) => (
+{cards && cards.length > 0 && (
+  <div className="md:hidden mt-10 px-2">
+    <Carousel className="w-full">
+      <CarouselContent className="-ml-3 pb-10">
+        {cards.map((card, i) => (
         <CarouselItem key={i} className="pl-3 basis-[85%]">
           <motion.div
             variants={fadePop}
@@ -95,23 +112,25 @@ export default function CustomerSays() {
             <div className="flex-1"></div>
           </motion.div>
         </CarouselItem>
-      ))}
-    </CarouselContent>
-  </Carousel>
-</div>
+        ))}
+      </CarouselContent>
+    </Carousel>
+  </div>
+)}
 
 
 
 
       {/* ---------------- DESKTOP GRID ---------------- */}
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="hidden md:grid grid-cols-4 gap-8 mt-16 px-10"
-      >
-        {cards.map((card, i) => (
+      {cards && cards.length > 0 && (
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="hidden md:grid grid-cols-4 gap-8 mt-16 px-10"
+        >
+          {cards.map((card, i) => (
           <motion.div
             key={i}
             variants={fadePop}
@@ -131,19 +150,22 @@ export default function CustomerSays() {
               {card.text}
             </p>
           </motion.div>
-        ))}
-      </motion.div>
+          ))}
+        </motion.div>
+      )}
 
       {/* ---------------- Desktop only bottom banner ---------------- */}
-      <div className="hidden md:flex mt-24">
-        <Image
-          src="/mybestself.svg"
-          alt="mybestself"
-          width={700}
-          height={700}
-          className="w-full h-auto"
-        />
-      </div>
+      {bottomImage && (
+        <div className="hidden md:flex mt-24">
+          <Image
+            src={bottomImage.url}
+            alt={bottomImage.alt}
+            width={bottomImage.width || 700}
+            height={bottomImage.height || 700}
+            className="w-full h-auto"
+          />
+        </div>
+      )}
     </div>
   );
 }
