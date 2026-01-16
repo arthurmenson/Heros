@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Rethink_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import { BASE_URL, Token } from "@/var/cms";
+import type { GlobalProps } from "@/types";
+import Container from "@/components/system/Container";
+import Header from "@/components/system/Header";
+import Footer from "@/components/system/Footer";
+import { generateMetadata as generateSEOMetadata, generateOrganizationStructuredData, StructuredData } from "@/lib/seo";
 
 const basic = Rethink_Sans({
   subsets: ["latin"],
@@ -14,37 +20,55 @@ const heading = localFont({
   variable: "--font-heading",
 });
 
-export const metadata: Metadata = {
-  title: "Fix the skin‍ Personalized. Powerful.",
+export const metadata: Metadata = generateSEOMetadata({
+  title: "Fix the skin Personalized. Powerful.",
   description: "All science. No shame. All HEROS.",
-  openGraph: {
-    title: "Fix the skin‍ Personalized. Powerful.",
-    description: "All science. No shame. All HEROS.",
-    images: [
-      "https://cdn.prod.website-files.com/682f5a8cf58ac9034f80ba80/690efb47328a3e0af978004d_New%20Project%20(15).png",
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fix the skin‍ Personalized. Powerful.",
-    description: "All science. No shame. All HEROS.",
-    images: [
-      "https://cdn.prod.website-files.com/682f5a8cf58ac9034f80ba80/690efb47328a3e0af978004d_New%20Project%20(15).png",
-    ],
-  },
-};
+  keywords: ["personalized healthcare", "medical treatments", "skincare", "health solutions", "HEROS"],
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://heros.com",
+  type: "website",
+});
 
-export default function RootLayout({
+async function getGlobalData() {
+  const headers = {
+    Authorization: `Bearer ${Token}`,
+  };
+
+  const globalRes = await fetch(`${BASE_URL}/api/global`, {
+    method: "GET",
+    headers,
+    cache: "force-cache", // Enable static generation (prerendering)
+    next: { revalidate: 3600 }, // Revalidate every hour (ISR)
+  });
+
+  const { data: globalData }: GlobalProps = await globalRes.json();
+
+  return globalData;
+}
+
+// Force static generation for the layout
+export const dynamic = 'force-static';
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const global = await getGlobalData();
+  const organizationStructuredData = generateOrganizationStructuredData();
+
   return (
     <html lang="en" className={`${basic.variable} ${heading.variable}`}>
       <head>
         <link rel="icon" href="/icon.png" sizes="any" />
+        <StructuredData data={organizationStructuredData} />
       </head>      
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <Header header={global.header} />
+        <Container>
+          {children}
+          <Footer footer={global.footer} />
+        </Container>
+      </body>
     </html>
   );
 }

@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         hostname: "heros-core.onrender.com",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "honorable-action-cc81d924ff.media.strapiapp.com",
+        pathname: "/**",
+      }
     ],
   },
 };

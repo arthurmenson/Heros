@@ -1,8 +1,33 @@
+import { CustomerReviewsProps } from "@/components/system/CustomerReviews";
+import { FaqsProps } from "@/components/system/Faqs";
+import { HeroProps } from "@/components/system/Hero";
+import { Hero2Props } from "@/components/system/Hero2";
+import { HighlightedFeaturesProps } from "@/components/system/HighlightedFeatures";
+import { HighlightedProductProps } from "@/components/system/HighlightedProduct";
+import { HowitWorksProps } from "@/components/system/HowItWorks";
+import { HowItWorks2Props } from "@/components/system/HowItWorks2";
+import { ImageWithFeaturesProps } from "@/components/system/ImageWithFeatures";
+import { IngredientsProps } from "@/components/system/Ingredients";
+import { ResultsProps } from "@/components/system/Results";
+import { SectionContentProps } from "@/components/system/SectionContent";
+import { ShowcaseProps } from "@/components/system/Showcase";
+import { SubscribeFormProps } from "@/components/system/SubscribeForm";
+import { SuccessStoriesProps } from "@/components/system/SuccessStories";
+import { CustomerSaysProps } from "@/components/system/CustomerSays";
+import { HeroAnimatedPhrasesProps } from "@/components/system/HeroAnimatedPhrases";
+import { MedicalTeamProps } from "@/components/system/MedicalTeam";
+import { MobileBMIProps } from "@/components/system/MobileBMI";
+import { OurSolutionsProps } from "@/components/system/OurSolutions";
+import { PersonalSolutionsProps } from "@/components/system/PersonalSolutions";
+import { RechargeMobileProps } from "@/components/system/RechargeMobile";
+import { TestimonialsProps } from "@/components/system/Testimonials";
+import { TransformProps } from "@/components/system/Transform";
+import { ConsultationProcessProps } from "@/components/system/ConsultationProcess";
+import { FaqsInlineProps } from "@/components/system/FaqsInline";
+
 // Header Types
 export interface MarqueeItem {
-  Image: {
-    url: string;
-  };
+  Image: Image;
   Text: string;
 }
 
@@ -21,10 +46,6 @@ export interface HeaderProps {
 }
 
 // Footer Types
-export interface FAQItem {
-  Question: string;
-  Answer: string;
-}
 
 export interface SocialMediaIcon {
   name: string;
@@ -49,12 +70,6 @@ export interface FooterLinkSection {
 export interface FooterProps {
   Links: FooterLinkSection[];
   Medias: SocialMediaItem[];
-  Faqs: FAQItem[];
-}
-
-export interface FooterFormData {
-  title: string;
-  desc: string;
 }
 
 export interface Image {
@@ -65,9 +80,39 @@ export interface Image {
   alternativeText: string;
   width?: number;
   height?: number;
+  ext?: string;
+  caption?: string;
 }
 
-export type ComponentType = "block.sermoreline";
+export type ComponentType =
+  | "block.sermoreline"
+  | "block.hero-animated-phrases"
+  | "block.products"
+  | "block.bmi"
+  | "block.section-content"
+  | "block.recharge-section"
+  | "block.personal-solutions"
+  | "block.our-solutions"
+  | "block.customer-says"
+  | "block.medical-team"
+  | "block.hero"
+  | "block.highlighted-features"
+  | "block.results"
+  | "block.image-with-features"
+  | "block.how-it-works"
+  | "block.highlighted-product"
+  | "block.ingredients"
+  | "block.showcase"
+  | "block.faqs"
+  | "block.subscribe-form"
+  | "block.hero-2"
+  | "block.success-stories"
+  | "block.transform"
+  | "block.how-it-works-2"
+  | "block.testimonials"
+  | "block.customer-reviews"
+  | "block.consultation-process"
+  | "block.cta-banner";
 
 interface Base<T extends ComponentType> {
   __component: T;
@@ -76,13 +121,322 @@ interface Base<T extends ComponentType> {
   updatedAt: string;
 }
 
-export interface SermoreLine extends Base<"block.sermoreline">, SermorelineProps {}
+export interface HeroAnimatedPhrases
+  extends Base<"block.hero-animated-phrases">,
+    HeroAnimatedPhrasesProps {}
+export interface Products extends Base<"block.products">, ProductsProps {}
+export interface BMI extends Base<"block.bmi">, MobileBMIProps {}
+export interface SectionContent
+  extends Base<"block.section-content">,
+    SectionContentProps {}
+export interface RechargeSection
+  extends Base<"block.recharge-section">,
+    RechargeMobileProps {}
+export interface PersonalSolutions
+  extends Base<"block.personal-solutions">,
+    PersonalSolutionsProps {}
+export interface OurSolutions
+  extends Base<"block.our-solutions">,
+    OurSolutionsProps {}
+export interface CustomerSays
+  extends Base<"block.customer-says">,
+    CustomerSaysProps {}
+export interface MedicalTeam
+  extends Base<"block.medical-team">,
+    MedicalTeamProps {}
+export interface Hero extends Base<"block.hero">, HeroProps {}
+export interface HighlightedFeatures
+  extends Base<"block.highlighted-features">,
+    HighlightedFeaturesProps {}
+export interface Results extends Base<"block.results">, ResultsProps {}
+export interface ImageWithFeatures
+  extends Base<"block.image-with-features">,
+    ImageWithFeaturesProps {}
+export interface HowItWorks
+  extends Base<"block.how-it-works">,
+    HowitWorksProps {}
+export interface HighlightedProduct
+  extends Base<"block.highlighted-product">,
+    HighlightedProductProps {}
+export interface Ingredients
+  extends Base<"block.ingredients">,
+    IngredientsProps {}
+export interface Showcase
+  extends Base<"block.showcase">,
+    ShowcaseProps {}
+export interface Faqs
+  extends Base<"block.faqs">,
+    FaqsProps {}
+export interface SubscribeForm
+  extends Base<"block.subscribe-form">,
+    SubscribeFormProps {}
+export interface Hero2
+  extends Base<"block.hero-2">,
+    Hero2Props {}
+export interface SuccessStories
+  extends Base<"block.success-stories">,
+    SuccessStoriesProps {}
+export interface Transform
+  extends Base<"block.transform">,
+    TransformProps {}
+export interface HowItWorks2
+  extends Base<"block.how-it-works-2">,
+    HowItWorks2Props {}
+export interface Testimonials
+  extends Base<"block.testimonials">,
+    TestimonialsProps {}
+export interface CustomerReviews
+  extends Base<"block.customer-reviews">,
+    CustomerReviewsProps {}
+export interface ConsultationProcess
+  extends Base<"block.consultation-process">,
+    ConsultationProcessProps {}
+export interface CTABanner
+  extends Base<"block.cta-banner">,
+    CTABannerProps {}
 
-export type Component = SermoreLine;
+export type Component =
+  | HeroAnimatedPhrases
+  | Products
+  | BMI
+  | SectionContent
+  | RechargeSection
+  | PersonalSolutions
+  | OurSolutions
+  | CustomerSays
+  | MedicalTeam
+  | Hero
+  | HighlightedFeatures
+  | Results
+  | ImageWithFeatures
+  | HowItWorks
+  | HighlightedProduct
+  | Ingredients
+  | Showcase
+  | Faqs
+  | SubscribeForm
+  | Hero2
+  | SuccessStories
+  | Transform
+  | HowItWorks2
+  | Testimonials
+  | CustomerReviews
+  | ConsultationProcess
+  | CTABanner;
+
+export interface ProductCategory {
+  id: number;
+  documentId: string;
+  slug: string;
+  title: string;
+}
+
+export interface ProductFeature {
+  id: number;
+  text: string;
+  icon: Image;
+}
+
+export interface ProductStep {
+  id: number;
+  num: number;
+  title: string;
+  desc: string;
+}
+
+export interface ProductScienceFeature {
+  id: number;
+  title: string;
+  description: string;
+  icon: Image;
+}
+
+export interface ProductIngredient {
+  id: number;
+  content: string;
+}
+
+export interface PricingFeature {
+  id: number;
+  text: string;
+  icon: Image | null;
+}
+
+export interface ProductPricing {
+  id: number;
+  title: string;
+  price: number;
+  frecuency: string | null;
+  description: string;
+  variant: string;
+  icon: Image | null;
+  features: PricingFeature[];
+}
+
+export interface ProductOverviewInformation {
+  pretitle: string;
+  title: string;
+  description: string;
+  features: ProductFeature[];
+  info_title: string;
+  info_content: string;
+  consultation_url: string;
+  faqs: {
+    Question: string;
+    Answer: string;
+  }[];
+  disclaimer: string;
+}
+
+export interface ProductCardsCTA {
+  title: string;
+  cards: {
+    image: Image | null;
+    description: string;
+    button: ButtonLink | null;
+    variant: "primary" | "secondary";
+  }[];
+}
+
+export interface ProductResults {
+  pretitle: string;
+  title: string;
+  description: string;
+  image: Image | null;
+  results: {
+    number: string;
+    title: string;
+    description: string;
+  }[];
+}
+
+export interface ProductReviews {
+  title: string;
+  reviews: {
+    stars: number;
+    content: string;
+    author_name: string;
+    role: string;
+  }[];
+}
+
+export interface CTABannerProps {
+  title: string;
+  description: string;
+  disclaimer: string;
+  button: ButtonLink;
+  bg_image: Image | null;
+}
+
+export interface RelatedProduct {
+  title: string;
+  description: string;
+  buy_url: string;
+  slug: string;
+  tag: string;
+  price: string;
+  frequency: string;
+  gallery: Image[];
+  category: {
+    slug: string;
+  };
+  category_as_treatment: {
+    slug: string;
+  };
+}
+
+export interface Product {
+  id: number;
+  documentId: string;
+  title: string;
+  description: string;
+  info: string;
+  buy_url: string;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+  slug: string;
+  tag: string;
+  members: string;
+  rating_score: string;
+  reviews: string;
+  price: number;
+  frequency: string;
+  original_price: number;
+  limited_text: string;
+  pay_info: string;
+  pay_details: string;
+  overview: string;
+  how_it_works: string;
+  whats_included: string;
+  thumbnail: Image;
+  gallery: Image[] | null;
+  category: ProductCategory;
+  category_as_treatment: ProductCategory;
+  short_features: ProductFeature[];
+  features: ProductFeature[];
+  more_features: ProductFeature[];
+  benefits: ProductFeature[];
+  steps: ProductStep[];
+  science_features: ProductScienceFeature[];
+  science_features_short: ProductFeature[];
+  ingredients: ProductIngredient[];
+  pricing: ProductPricing[];
+  overview_information?: ProductOverviewInformation;
+  product_cards_cta: ProductCardsCTA;
+  how_it_works_block: HowitWorksProps;
+  results: ProductResults;
+  product_reviews: ProductReviews;
+  cta_banner: CTABannerProps;
+  related_products: RelatedProduct[];
+  features_tabs: ImageWithFeaturesProps;
+  faqs: FaqsInlineProps;
+  for_women: boolean;
+}
+
+export interface HighlightedProductsData {
+  data: {
+    title: string;
+    description: string;
+    products: Product[];
+  };
+}
+
+export interface CategoryData {
+  data: {
+    tag: string;
+    title: string;
+    description: string;
+    consultation_url: string;
+    slug: string;
+    products: Product[];
+    treatments: Product[] | null;
+    short_features: Feature[] | null;
+    more_features: {
+      title: string;
+      description: string;
+      icon: Image | null;
+    }[] | null;
+    page_anchor: ButtonLink | null;
+    background_gradient_from: string;
+    background_gradient_to: string;
+  }
+}
 
 export interface DynamicData {
   data: {
     blocks: Component[];
+  };
+}
+
+export interface PageProps {
+  blocks: Component[];
+}
+
+export interface GlobalProps {
+  data: {
+    header: HeaderProps;
+    footer: FooterProps;
   };
 }
 
@@ -91,6 +445,7 @@ export interface ButtonLink {
   href: string;
   text: string;
   target?: string;
+  variant?: "primary" | "secondary" | "tertiary" | "quaternary" | "quinary";
 }
 
 export interface SocialProof {
@@ -99,187 +454,33 @@ export interface SocialProof {
   type?: "star" | "dot";
 }
 
+export interface Feature {
+  icon?: Image;
+  text: string;
+}
+
 export interface Badge {
   text: string;
   color?: string;
   bgColor?: string;
+  icon?: Image;
 }
 
 // Home Components Types
-export interface CellularProps {
-  badge?: Badge;
-  title?: string;
-  description?: string;
-  bulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-  socialProof?: SocialProof[];
-  disclaimer?: string;
-  image?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
-export interface ConfidenceProps {
-  title?: string;
-  description?: string;
-  badge?: {
-    icon?: string;
-    text: string;
-  };
-  images?: Array<{
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-    label?: string;
-  }>;
-  bulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-  socialProof?: SocialProof[];
-  disclaimer?: string;
-}
-
-export interface CustomerSaysProps {
-  title?: string;
-  cards?: Array<{
-    img: string;
-    name: string;
-    text: string;
-  }>;
-  bottomImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
 export interface ProductsProps {
   mainProducts?: Array<{
     title: string;
     subtitle?: string;
-    media: {
-      type: "video" | "image";
-      url: string;
-      alt?: string;
-    };
+    media: Image;
     button?: ButtonLink;
   }>;
   productCards?: Array<{
-    img: string;
-    imgAlt: string;
+    image: Image;
     title: string;
     hover?: string;
+    hover_from?: string;
+    hover_to?: string;
     href: string;
-  }>;
-}
-
-export interface WeightLossProps {
-  badge?: Badge;
-  title?: string;
-  description?: string;
-  bulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-  socialProof?: SocialProof[];
-  disclaimer?: string;
-  insuranceCheck?: {
-    icon?: string;
-    title: string;
-    description: string;
-  };
-  mobileImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  desktopImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
-export interface SermorelineProps {
-  badge?: Badge;
-  title?: string;
-  mobileTitle?: string;
-  description?: string;
-  bulletPoints?: string[];
-  mobileBulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-  socialProof?: SocialProof[];
-  disclaimer?: string;
-  logo?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  mobileImage?: Image;
-  desktopImage?: Image;
-}
-
-export interface OurSolutionsProps {
-  title?: string;
-  description?: string;
-  mobileCards?: Array<{
-    title: string;
-    text: string;
-    img: string;
-    buttonBg?: string;
-    buttonBorder?: string;
-  }>;
-  desktopCards?: Array<{
-    title: string;
-    text: string;
-    img: string;
-    buttonBg?: string;
-    buttonBorder?: string;
-  }>;
-  bottomSection?: {
-    badge?: Badge;
-    title?: string;
-    description?: string;
-    primaryButton?: ButtonLink;
-    secondaryButton?: ButtonLink;
-    image?: {
-      url: string;
-      alt: string;
-      width?: number;
-      height?: number;
-    };
-  };
-}
-
-export interface MedicalTeamProps {
-  title?: string;
-  description?: string;
-  doctors?: Array<{
-    img: string;
-    name: string;
-    title: string;
-    desc: string;
-  }>;
-  badges?: Array<{
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  }>;
-  sponsors?: Array<{
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
   }>;
 }
 
@@ -356,148 +557,5 @@ export interface MobileOnlyProps {
       image?: string;
       role?: string;
     };
-  };
-}
-
-export interface HowItWorksMobileProps {
-  title?: string;
-  steps?: Array<{
-    num: number;
-    title: string;
-    desc: string;
-  }>;
-  button?: ButtonLink;
-}
-
-export interface MobilePersonalSolutionsProps {
-  logo?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  title?: string;
-  products?: Array<{
-    id: number;
-    title: string;
-    sub: string;
-    href: string;
-  }>;
-}
-
-export interface RechargeMobileProps {
-  logo?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  image?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  bulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-}
-
-export interface Pt141Props {
-  badge?: Badge;
-  title?: string;
-  mobileTitle?: string;
-  description?: string;
-  bulletPoints?: string[];
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink & {
-    mobileText?: string;
-    desktopText?: string;
-  };
-  socialProof?: SocialProof[];
-  disclaimer?: string;
-  image?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
-// Hair Regrowth Types
-export interface HairRegrowthFirstProps {
-  title?: string;
-  description?: string;
-  button?: ButtonLink;
-  mobileImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  desktopImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
-// Men ED Types
-export interface MenEDConfidenceProps {
-  title?: string;
-  description?: string;
-  button?: ButtonLink;
-  images?: Array<{
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-    label?: string;
-  }>;
-}
-
-// Skin Care Types
-export interface SkinCareFirstProps {
-  title?: string;
-  description?: string;
-  disclaimer?: string;
-  button?: ButtonLink;
-  mobileImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  desktopImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-}
-
-// Weight Loss Types
-export interface WeightLossFirstProps {
-  title?: string;
-  bulletPoints?: string[];
-  disclaimer?: string;
-  clinicalNote?: string;
-  primaryButton?: ButtonLink;
-  secondaryButton?: ButtonLink;
-  mobileImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
-  };
-  desktopImage?: {
-    url: string;
-    alt: string;
-    width?: number;
-    height?: number;
   };
 }

@@ -121,6 +121,11 @@
   }
 }
 
+/* Add smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
 .marquee-track {
   display: flex;
   gap: 3rem;
@@ -149,4 +154,226 @@ html {
 h1, h2, h3, h4, h5, em {
   font-family: var(--font-heading);
   line-height: 1.1;
+}
+
+.transform-section {
+  position: relative;
+}
+.transform-section * {
+  position: relative;
+  z-index: 2;
+}
+.transform-section::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100%;
+  background: linear-gradient(101.03deg, #1A1A1A 0%, #2C2C2C 100%);
+}
+
+.category-header {
+  position: relative;
+}
+.category-header * {
+  position: relative;
+  z-index: 2;
+}
+.category-header::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100%;
+  background-image: linear-gradient(to bottom right, var(--gradient-from, #eff6ff), var(--gradient-to, #dbeafe));
+}
+.product-tabs-information {
+  position: relative;
+}
+.product-tabs-information * {
+  position: relative;
+  z-index: 2;
+}
+.product-tabs-information::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  height: 100%;
+  width: 100vw;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #f8f9fa;
+}
+
+.pricing-item--primary {
+  background-image: linear-gradient(to bottom right, #fef3c7, #fde68a);
+  border: 1px solid #fbbf24;
+}
+.pricing-item--secondary {
+  background-image: linear-gradient(to bottom right, #FFF, #f9fafb);
+  border: 1px solid #e5e7eb;
+}
+.pricing-item--primary .pricing-description {
+  color: #92400e;
+}
+.pricing-item--primary .pricing-features {
+  color: #92400e;
+}
+.pricing-item--secondary .pricing-description {
+  color: #515c6b;
+}
+.pricing-item--secondary .pricing-features {
+  color: #515c6b;
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+.product-card * {
+  position: relative;
+  z-index: 2;
+}
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, var(--gradient-from), var(--gradient-to));
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 0;
+}
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-cards-cta {
+  position: relative;
+}
+.product-cards-cta * {
+  position: relative;
+  z-index: 2;
+}
+.product-cards-cta::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translate(-50%);
+  background-color: #f8f9fa;
+}
+
+.how-it-works-block {
+  position: relative;
+}
+.how-it-works-block * {
+  position: relative;
+  z-index: 2;
+}
+.how-it-works-block::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translate(-50%);
+  background-color: #f0e9e0;
+}
+
+.cta-banner {
+  position: relative;
+}
+.cta-banner__content {
+  position: relative;
+  z-index: 3;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translate(-50%);
+  background: linear-gradient(to bottom right, #ee8330, #a66d3b);
+}
+.cta-banner__bg-image-container {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translate(-50%);
+  display: flex;
+}
+.cta-banner__bg-image-container::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+.cta-banner__bg-image {
+  width: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.more-features {
+  position: relative;
+}
+.more-features * {
+  position: relative;
+  z-index: 2;
+}
+.more-features::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translate(-50%);
+  background: #e5e7eb
+}
+
+.how-it-works {
+  position: relative;
+}
+.how-it-works * {
+  position: relative;
+  z-index: 2;
+}
+.how-it-works::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translate(-50%);
+  background-color: #f8f9fa;
 }

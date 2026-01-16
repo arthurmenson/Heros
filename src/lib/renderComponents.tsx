@@ -1,29 +1,133 @@
 import type React from "react";
 import type { Component } from "@/types";
-import { Sermoreline } from "@/components/system/home";
+import HeroAnimatedPhrases from "@/components/system/HeroAnimatedPhrases";
+import Products from "@/components/system/Products";
+import BMI from "@/components/system/MobileBMI";
+import SectionContent from "@/components/system/SectionContent";
+import Hero from "@/components/system/Hero";
+import RechargeMobile from "@/components/system/RechargeMobile";
+import PersonalSolutions from "@/components/system/PersonalSolutions";
+import OurSolutions from "@/components/system/OurSolutions";
+import CustomerSays from "@/components/system/CustomerSays";
+import MedicalTeam from "@/components/system/MedicalTeam";
+import HighlightedFeatures from "@/components/system/HighlightedFeatures";
+import Results from "@/components/system/Results";
+import ImageWithFeatures from "@/components/system/ImageWithFeatures";
+import HowitWorks from "@/components/system/HowItWorks";
+import HighlightedProduct from "@/components/system/HighlightedProduct";
+import Ingredients from "@/components/system/Ingredients";
+import Showcase from "@/components/system/Showcase";
+import Faqs from "@/components/system/Faqs";
+import SubscribeForm from "@/components/system/SubscribeForm";
+import Hero2 from "@/components/system/Hero2";
+import SuccessStories from "@/components/system/SuccessStories";
+import Transform from "@/components/system/Transform";
+import HowItWorks2 from "@/components/system/HowItWorks2";
+import Testimonials from "@/components/system/Testimonials";
+import CustomerReviews from "@/components/system/CustomerReviews";
+import ConsultationProcess from "@/components/system/ConsultationProcess";
+import { CTABanner } from "@/components/system/CTABanner";
 
-function renderComponent(component: Component) {
+function renderComponent(component: Component, i: number) {
   let RenderComponent: React.ElementType;
 
   switch (component.__component) {
-    case "block.sermoreline":
-      RenderComponent = Sermoreline;
+    case "block.hero-animated-phrases":
+      RenderComponent = HeroAnimatedPhrases;
+      break;
+    case "block.products":
+      RenderComponent = Products;
+      break;
+    case "block.bmi":
+      RenderComponent = BMI;
+      break;
+    case "block.section-content":
+      RenderComponent = SectionContent;
+      break;
+    case "block.recharge-section":
+      RenderComponent = RechargeMobile;
+      break;
+    case "block.personal-solutions":
+      RenderComponent = PersonalSolutions;
+      break;
+    case "block.our-solutions":
+      RenderComponent = OurSolutions;
+      break;
+    case "block.customer-says":
+      RenderComponent = CustomerSays;
+      break;
+    case "block.medical-team":
+      RenderComponent = MedicalTeam;
+      break;
+    case "block.hero":
+      RenderComponent = Hero;
+      break;
+    case "block.highlighted-features":
+      RenderComponent = HighlightedFeatures;
+      break;
+    case "block.results":
+      RenderComponent = Results;
+      break;
+    case "block.image-with-features":
+      RenderComponent = ImageWithFeatures;
+      break;
+    case "block.how-it-works":
+      RenderComponent = HowitWorks;
+      break;
+    case "block.highlighted-product":
+      RenderComponent = HighlightedProduct;
+      break;
+    case "block.ingredients":
+      RenderComponent = Ingredients;
+      break;
+    case "block.showcase":
+      RenderComponent = Showcase;
+      break;
+    case "block.faqs":
+      RenderComponent = Faqs;
+      break;
+    case "block.subscribe-form":
+      RenderComponent = SubscribeForm;
+      break;
+    case "block.hero-2":
+      RenderComponent = Hero2;
+      break;
+    case "block.success-stories":
+      RenderComponent = SuccessStories;
+      break;
+    case "block.transform":
+      RenderComponent = Transform;
+      break;
+    case "block.how-it-works-2":
+      RenderComponent = HowItWorks2;
+      break;
+    case "block.testimonials":
+      RenderComponent = Testimonials;
+      break;
+    case "block.customer-reviews":
+      RenderComponent = CustomerReviews;
+      break;
+    case "block.consultation-process":
+      RenderComponent = ConsultationProcess;
+      break;
+    case "block.cta-banner":
+      RenderComponent = CTABanner;
       break;
     default:
       return null;
   }
 
   // Extract metadata fields and spread the rest as props
-  const { __component, id, createdAt, updatedAt, ...props } = component;
+  const { __component, createdAt, updatedAt, ...props } = component;
 
-  return <RenderComponent key={id} {...props} />;
+  return <RenderComponent key={i} {...props} />;
 }
 
 function renderComponents(components: Component[]): React.ReactNode[] {
   const renderedBlocks: React.ReactNode[] = [];
 
   for (let i = 0; i < components.length; i++) {
-    renderedBlocks.push(renderComponent(components[i]));
+    renderedBlocks.push(renderComponent(components[i], i));
   }
 
   return renderedBlocks;
