@@ -8,6 +8,7 @@ import Container from "@/components/system/Container";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
 import { generateMetadata as generateSEOMetadata, generateOrganizationStructuredData, StructuredData } from "@/lib/seo";
+import { GoogleTagManager } from '@next/third-parties/google'
 
 const basic = Rethink_Sans({
   subsets: ["latin"],
@@ -61,7 +62,9 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/icon.png" sizes="any" />
         <StructuredData data={organizationStructuredData} />
-      </head>      
+      </head>
+      {/* Include the GTM component in the head or body */}
+      <GoogleTagManager gtmId="GTM-KLCMBDG5" />
       <body className="antialiased">
         <Header header={global.header} />
         <Container>
