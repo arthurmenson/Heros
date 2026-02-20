@@ -20,6 +20,7 @@ export interface CategoryHeaderProps {
   page_anchor: ButtonLink | null;
   background_gradient_from: string;
   background_gradient_to: string;
+  hero_enabled: boolean;
 }
 
 export default function CategoryHeader({
@@ -32,11 +33,17 @@ export default function CategoryHeader({
   page_anchor,
   background_gradient_from,
   background_gradient_to,
+  hero_enabled,
 }: CategoryHeaderProps) {
   const style = {
     "--gradient-from": background_gradient_from ?? "",
     "--gradient-to": background_gradient_to ?? "",
   } as React.CSSProperties;
+
+  if (!hero_enabled) {
+    return null;
+  }
+
   return (
     <>
       <section className="category-header py-12 md:py-24" style={style}>

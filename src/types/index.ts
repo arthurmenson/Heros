@@ -417,6 +417,7 @@ export interface CategoryData {
       description: string;
       icon: Image | null;
     }[] | null;
+    hero_enabled: boolean;
     page_anchor: ButtonLink | null;
     background_gradient_from: string;
     background_gradient_to: string;

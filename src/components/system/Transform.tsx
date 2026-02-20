@@ -11,6 +11,7 @@ export interface TransformProps {
   description: string;
   primaryButton?: ButtonLink;
   secondaryButton?: ButtonLink;
+  enabled?: boolean;
   features?: Feature[];
 }
 
@@ -27,8 +28,13 @@ export default function Transform({
   description,
   primaryButton,
   secondaryButton,
+  enabled = true,
   features,
 }: TransformProps) {
+  if (!enabled) {
+    return null;
+  }
+
   return (
     <motion.div
       variants={headerContainer}
