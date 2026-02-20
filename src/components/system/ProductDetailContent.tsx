@@ -9,7 +9,7 @@ import paymentImage from "../../app/payment-methods.jpg";
 import Image from "next/image";
 
 export function ProductDetailContent({ product }: { product: Product }) {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [selectedImageIndex] = useState(0);
   const allImages =
     product.gallery && product.gallery.length > 0
       ? product.gallery
@@ -40,7 +40,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
     <section className="my-8 md:my-16 px" id="product-overview">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
         {/* Left Column - Images */}
-        <div>
+        <div className="hidden md:block">
           <div className="lg:sticky lg:top-24">
             {/* Main Image */}
             <div className="relative rounded-3xl overflow-hidden mb-6 bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5] shadow-xl">
@@ -52,36 +52,6 @@ export function ProductDetailContent({ product }: { product: Product }) {
                 />
               )}
             </div>
-
-            {/* Thumbnail Gallery */}
-            {allImages.length > 1 && (
-              <div className="grid grid-cols-4 gap-3 mb-6">
-                {allImages.map((image, index) => (
-                  <button
-                    key={image?.id || index}
-                    onClick={() => setSelectedImageIndex(index)}
-                    className={`group aspect-square rounded-2xl border-2 transition-all duration-300 overflow-hidden shadow-xl ${
-                      index === selectedImageIndex
-                        ? "border-black scale-105"
-                        : "border-gray-200 hover:border-gray-400 hover:shadow-lg"
-                    }`}
-                  >
-                    <div className="w-full h-full bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5] p-2">
-                      {image && (
-                        <StrapiImage
-                          url={image.url}
-                          alternativeText={`${product.title} - Image ${
-                            index + 1
-                          }`}
-                          className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
-                        />
-                      )}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-
             {/* Trust Badges - Desktop */}
             <div className="hidden md:flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-200">
               {product.more_features.map((feature, index) => (
@@ -118,6 +88,41 @@ export function ProductDetailContent({ product }: { product: Product }) {
             </div>
           )}
 
+          {/* Rating and Members */}
+          <div className="flex md:hidden flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-gray-200">
+            {product.members && (
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#e6b591] to-[#d6a172] border-2 border-white"></div>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#b8a89a] to-[#9a8b7e] border-2 border-white"></div>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#c9b5a3] to-[#b5a090] border-2 border-white"></div>
+                </div>
+                <div className="text-sm">
+                  <p className="font-semibold">{product.members} members</p>
+                  <p className="text-gray-600 text-xs">using this treatment</p>
+                </div>
+              </div>
+            )}
+            {product.rating_score && (
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-[18px] h-[18px] text-[#e6b591] fill-[#e6b591]"
+                  />
+                ))}
+                <span className="ml-2 text-sm font-semibold">
+                  {product.rating_score}/5
+                </span>
+                {product.reviews && (
+                  <span className="text-xs text-gray-600 ml-1">
+                    ({product.reviews} reviews)
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Title */}
           <h1
             className="text-3xl md:text-5xl mb-3 leading-tight"
@@ -132,7 +137,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
           </p>
 
           {/* Rating and Members */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-gray-200">
+          <div className="hidden md:flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-gray-200">
             {product.members && (
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
@@ -271,6 +276,15 @@ export function ProductDetailContent({ product }: { product: Product }) {
           )}
 
           {/* Trust Badges - Mobile */}
+          <div className="relative rounded-3xl overflow-hidden mb-6 bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5] shadow-xl md:hidden">
+            {selectedImage && (
+              <StrapiImage
+                url={selectedImage.url}
+                alternativeText={product.title}
+                className="w-full h-[450px] md:h-[650px] object-contain object-center p-8"
+              />
+            )}
+          </div>
           <div className="grid grid-cols-3 gap-4 py-6 border-y border-gray-200 md:hidden">
             {product.more_features.map((feature, index) => (
               <React.Fragment key={index}>
