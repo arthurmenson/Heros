@@ -120,7 +120,7 @@ export default function SuccessStories({
                 <div className="text-sm md:text-base font-bold">
                   {card.name}
                 </div>
-                <div className="text-xs md:text-sm text-[#4CAF50]">
+                <div className="text-xs md:text-sm text-[#6d3722]">
                   {card.details}
                 </div>
               </div>
@@ -139,7 +139,7 @@ export default function SuccessStories({
       >
         {digits.map((digit, i) => (
           <motion.div key={i} variants={fadePop}>
-            <div className="text-center text-lg md:text-2xl font-[800] text-[#2E7D32]">
+            <div className="text-center text-lg md:text-2xl font-[800] text-[#6d3722]">
               {digit.title}
             </div>
             <div className="text-center text-sm text[#666666]">{digit.value}</div>
