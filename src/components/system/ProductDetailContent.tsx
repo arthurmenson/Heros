@@ -48,7 +48,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
                 <StrapiImage
                   url={selectedImage.url}
                   alternativeText={product.title}
-                  className="w-full h-[450px] md:h-[650px] object-contain object-center p-8"
+                  className="w-full h-[450px] md:h-[650px] object-cover"
                 />
               )}
             </div>
@@ -181,12 +181,6 @@ export function ProductDetailContent({ product }: { product: Product }) {
                 <p className="text-gray-600 text-base md:text-lg">
                   /{product.frequency || "month"}
                 </p>
-                {product.original_price &&
-                  product.original_price > product.price && (
-                    <p className="text-sm text-gray-500 line-through">
-                      {formatPrice(product.original_price)}
-                    </p>
-                  )}
               </div>
             </div>
             {discount > 0 && (
@@ -281,7 +275,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
               <StrapiImage
                 url={selectedImage.url}
                 alternativeText={product.title}
-                className="w-full h-[450px] md:h-[650px] object-contain object-center p-8"
+                className="w-full h-[450px] md:h-[650px] object-cover"
               />
             )}
           </div>

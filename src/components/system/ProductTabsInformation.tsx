@@ -11,16 +11,46 @@ interface ProductTabsInformationProps {
 export function ProductTabsInformation({
   product,
 }: ProductTabsInformationProps) {
-  const [activeTab, setActiveTab] = useState("overview");
+  const hasText = (value?: string | null) => Boolean(value?.trim());
+
+  const hasOverviewContent =
+    hasText(product.overview) || hasText(product.description);
+  const hasBenefitsContent =
+    !!product.benefits?.length &&
+    product.benefits.some((benefit) => hasText(benefit.text) || !!benefit.icon);
+  const hasHowItWorksContent =
+    hasText(product.how_it_works) || !!product.steps?.length;
+  const hasPricingContent = !!product.pricing?.length;
+  const hasScienceContent =
+    !!product.science_features?.length || !!product.science_features_short?.length;
+  const hasIngredientsContent =
+    !!product.ingredients?.length &&
+    product.ingredients.some((ingredient) => hasText(ingredient.content));
 
   const tabs = [
-    { id: "overview", label: "overview" },
-    { id: "benefits", label: "benefits" },
-    { id: "how-it-works", label: "how it works" },
-    { id: "pricing", label: "pricing" },
-    { id: "science", label: "science" },
-    { id: "ingredients", label: "ingredients" },
+    { id: "overview", label: "overview", visible: hasOverviewContent },
+    { id: "benefits", label: "benefits", visible: hasBenefitsContent },
+    {
+      id: "how-it-works",
+      label: "how it works",
+      visible: hasHowItWorksContent,
+    },
+    { id: "pricing", label: "pricing", visible: hasPricingContent },
+    { id: "science", label: "science", visible: hasScienceContent },
+    { id: "ingredients", label: "ingredients", visible: hasIngredientsContent },
   ];
+
+  const visibleTabs = tabs.filter((tab) => tab.visible);
+
+  const [activeTab, setActiveTab] = useState(visibleTabs[0]?.id || "");
+
+  if (visibleTabs.length === 0) {
+    return null;
+  }
+
+  const currentActiveTab = visibleTabs.some((tab) => tab.id === activeTab)
+    ? activeTab
+    : visibleTabs[0].id;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -52,8 +82,8 @@ export function ProductTabsInformation({
             data-orientation="horizontal"
             style={{ outline: "none" }}
           >
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
+            {visibleTabs.map((tab) => {
+              const isActive = currentActiveTab === tab.id;
               return (
                 <button
                   key={tab.id}
@@ -112,7 +142,7 @@ export function ProductTabsInformation({
           {/* Tab Panels */}
           {/* Overview Tab */}
           <div
-            data-state={activeTab === "overview" ? "active" : "inactive"}
+            data-state={currentActiveTab === "overview" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-overview"
@@ -120,7 +150,7 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "overview" ? "hidden" : ""
+              currentActiveTab !== "overview" ? "hidden" : ""
             }`}
           >
             <div>
@@ -133,7 +163,7 @@ export function ProductTabsInformation({
 
           {/* Benefits Tab */}
           <div
-            data-state={activeTab === "benefits" ? "active" : "inactive"}
+            data-state={currentActiveTab === "benefits" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-benefits"
@@ -141,11 +171,11 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "benefits" ? "hidden" : ""
+              currentActiveTab !== "benefits" ? "hidden" : ""
             }`}
           >
             <div>
-              <h2 className="text-3xl mb-6">Key benefits</h2>
+              <h2 className="text-3xl mb-6">{`What's included`}</h2>
               {product.benefits && product.benefits.length > 0 ? (
                 <div className="space-y-4">
                   {product.benefits.map((benefit, index) => (
@@ -176,7 +206,7 @@ export function ProductTabsInformation({
 
           {/* How It Works Tab */}
           <div
-            data-state={activeTab === "how-it-works" ? "active" : "inactive"}
+            data-state={currentActiveTab === "how-it-works" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-how-it-works"
@@ -184,7 +214,7 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "how-it-works" ? "hidden" : ""
+              currentActiveTab !== "how-it-works" ? "hidden" : ""
             }`}
           >
             <div>
@@ -221,7 +251,7 @@ export function ProductTabsInformation({
 
           {/* Pricing Tab */}
           <div
-            data-state={activeTab === "pricing" ? "active" : "inactive"}
+            data-state={currentActiveTab === "pricing" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-pricing"
@@ -229,14 +259,14 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "pricing" ? "hidden" : ""
+              currentActiveTab !== "pricing" ? "hidden" : ""
             }`}
           >
             <div>
               <h2 className="text-3xl mb-6">Pricing & Investment</h2>
               <div className="grid grid-cols-2 gap-8 mb-8">
                 {/* First Month Card */}
-                {product.pricing.map((pricing, index) => (
+                {product.pricing?.map((pricing, index) => (
                   <div
                     key={index}
                     className={`pricing-item--${pricing.variant} p-8 rounded-2xl`}
@@ -280,11 +310,11 @@ export function ProductTabsInformation({
                 ))}
               </div>
 
-              {/* What's Included Section */}
+              {/* Included Section */}
               {product.whats_included && (
                 <div className="p-6 bg-blue-50 rounded-xl border border-blue-200">
                   <h4 className="font-semibold mb-2 text-blue-900">
-                    What's Included
+                    What is Included
                   </h4>
                   <p className="text-sm text-blue-900 leading-relaxed">
                     {product.whats_included}
@@ -296,7 +326,7 @@ export function ProductTabsInformation({
 
           {/* Science Tab */}
           <div
-            data-state={activeTab === "science" ? "active" : "inactive"}
+            data-state={currentActiveTab === "science" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-science"
@@ -304,15 +334,14 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "science" ? "hidden" : ""
+              currentActiveTab !== "science" ? "hidden" : ""
             }`}
           >
             <div>
               <h2 className="text-3xl mb-6">The Science</h2>
-              {product.science_features &&
-              product.science_features.length > 0 ? (
+              {hasScienceContent ? (
                 <div className="space-y-6">
-                  {product.science_features.map((feature, index) => {
+                  {product.science_features?.map((feature, index) => {
                     const isEven = index % 2 === 0;
                     return (
                       <div
@@ -341,7 +370,7 @@ export function ProductTabsInformation({
 
                   {/* Badges Grid */}
                   <div className="grid grid-cols-3 gap-4">
-                    {product.science_features_short.map((feature, index) => (
+                    {product.science_features_short?.map((feature, index) => (
                       <div key={index} className="p-4 bg-white border-2 border-gray-200 rounded-xl text-center">
                         {feature.icon && (
                           <StrapiImage
@@ -365,7 +394,7 @@ export function ProductTabsInformation({
 
           {/* Ingredients Tab */}
           <div
-            data-state={activeTab === "ingredients" ? "active" : "inactive"}
+            data-state={currentActiveTab === "ingredients" ? "active" : "inactive"}
             data-orientation="horizontal"
             role="tabpanel"
             aria-labelledby="radix-:r0:-trigger-ingredients"
@@ -373,7 +402,7 @@ export function ProductTabsInformation({
             tabIndex={0}
             data-slot="tabs-content"
             className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
-              activeTab !== "ingredients" ? "hidden" : ""
+              currentActiveTab !== "ingredients" ? "hidden" : ""
             }`}
           >
             <div>

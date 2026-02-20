@@ -95,7 +95,7 @@ export default function TreatmentGrid({
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between pt-6 border-t border-gray-200 gap-4">
                 <div>
                   <p
-                    className="text-2xl md:text-3xl"
+                    className="text-xl"
                     style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
                   >
                     ${treatment.price}
