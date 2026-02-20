@@ -6,6 +6,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HeaderProps } from "@/types";
 import { StrapiImage } from "./StrapiImage";
+import logoImage from "../../app/heros_logo.jpeg";
 // ...existing code...
 
 export default function Header({ header }: { header: HeaderProps }) {
@@ -44,7 +45,7 @@ export default function Header({ header }: { header: HeaderProps }) {
             style={{ fontFamily: "var(--font-heading)" }}
             className="text-[2rem] md:text-[2.5rem] font-extrabold tracking-tight"
           >
-            {header.LogoText}
+            <img src={logoImage.src} alt={header.LogoText} className="h-6 md:h-8" />
           </Link>
 
           <nav className="hidden lg:flex items-center font-medium gap-10 font-basic">

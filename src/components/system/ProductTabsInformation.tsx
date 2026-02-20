@@ -149,7 +149,7 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-overview"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "overview" ? "hidden" : ""
             }`}
           >
@@ -170,37 +170,30 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-benefits"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white lg:p-4 p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "benefits" ? "hidden" : ""
             }`}
           >
             <div>
               <h2 className="text-3xl mb-6">{`What's included`}</h2>
               {product.benefits && product.benefits.length > 0 ? (
-                <div className="space-y-4">
-                  {product.benefits.map((benefit, index) => (
-                    <div
-                      key={benefit.id || index}
-                      className="flex items-start gap-4 p-5 bg-gradient-to-r from-white to-gray-50 rounded-xl border border-gray-200 hover:shadow-md transition-shadow"
-                    >
-                      <div className="mt-1">
+                <div className="p-2 lg:p-6 bg-gray-50 rounded-xl border border-gray-200">
+                  <ul className="space-y-3">
+                    {product.benefits.map((benefit, index) => (
+                      <li key={benefit.id || index} className="flex items-start gap-3">
                         {benefit.icon && (
                           <StrapiImage
                             url={benefit.icon.url}
                             alternativeText={benefit.text}
-                            className="w-6 h-6"
+                            className="w-5 h-5 mt-1"
                           />
                         )}
-                      </div>
-                      <span className="text-lg">{benefit.text}</span>
-                    </div>
-                  ))}
+                        <span className="text-lg">{benefit.text}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ) : (
-                <p className="text-lg text-gray-700 leading-relaxed">
-                  No benefits information available.
-                </p>
-              )}
+              ) : null}
             </div>
           </div>
 
@@ -213,7 +206,7 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-how-it-works"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "how-it-works" ? "hidden" : ""
             }`}
           >
@@ -258,7 +251,7 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-pricing"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "pricing" ? "hidden" : ""
             }`}
           >
@@ -333,7 +326,7 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-science"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "science" ? "hidden" : ""
             }`}
           >
@@ -401,7 +394,7 @@ export function ProductTabsInformation({
             id="radix-:r0:-content-ingredients"
             tabIndex={0}
             data-slot="tabs-content"
-            className={`flex-1 outline-none bg-white p-12 rounded-2xl ${
+            className={`flex-1 outline-none bg-white p-4 lg:p-12 rounded-2xl ${
               currentActiveTab !== "ingredients" ? "hidden" : ""
             }`}
           >

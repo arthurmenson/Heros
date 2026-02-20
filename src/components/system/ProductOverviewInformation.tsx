@@ -58,7 +58,7 @@ export function ProductOverviewInformation({
   };
 
   return (
-    <section className="bg-white my-32 rounded-2xl shadow-lg border border-gray-200 p-12">
+    <section className="bg-white my-12 lg:my-32 rounded-2xl shadow-lg border border-gray-200 p-4 lg:p-12">
       {/* Header Section */}
       <div className="mb-12">
         {overview.pretitle && (
