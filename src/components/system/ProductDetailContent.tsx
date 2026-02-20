@@ -112,7 +112,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
                   />
                 ))}
                 <span className="ml-2 text-sm font-semibold">
-                  {product.rating_score}/5
+                  {product.rating_score}
                 </span>
                 {product.reviews && (
                   <span className="text-xs text-gray-600 ml-1">
@@ -160,7 +160,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
                   />
                 ))}
                 <span className="ml-2 text-sm font-semibold">
-                  {product.rating_score}/5
+                  {product.rating_score}
                 </span>
                 {product.reviews && (
                   <span className="text-xs text-gray-600 ml-1">
