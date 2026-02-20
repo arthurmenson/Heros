@@ -205,7 +205,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
                   >
                     {feature.icon && (
                       <div className="flex-shrink-0 mt-0.5">
-                        <div className="w-7 h-7 rounded-full border-2 border-[#e6b591] flex items-center justify-center">
+                        <div className="w-7 h-7 flex items-center justify-center">
                           <StrapiImage
                             url={feature.icon.url}
                             alternativeText={feature.text}
