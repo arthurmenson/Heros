@@ -12,6 +12,7 @@ import { CTABanner } from "@/components/system/CTABanner";
 import { RelatedProducts } from "@/components/system/RelatedProducts";
 import ImageWithFeatures from "@/components/system/ImageWithFeatures";
 import FaqsInline from "@/components/system/FaqsInline";
+import CategoryProducts from "@/components/system/CategoryProducts";
 import { generateProductMetadata, generateProductStructuredData, StructuredData, generateBreadcrumbStructuredData } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -32,6 +33,20 @@ async function getProduct(slug: string) {
   }
 
   const { data }: { data: Product } = await res.json();
+  return data;
+}
+
+async function getCategoryData(categorySlug: string) {
+  const res = await fetch(`${BASE_URL}/api/category-by-slug/${categorySlug}`, {
+    method: "GET",
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const { data }: CategoryData = await res.json();
   return data;
 }
 
@@ -109,10 +124,32 @@ export default async function ProductPage({ params }: ProductPageProps) {
     { name: product.title, url: `${baseUrl}/sexual-health/${product.slug}` },
   ]);
 
+  // Get category data for related products
+  const categorySlug = product.category?.slug || product.category_as_treatment?.slug;
+  let categoryProducts: Product[] = [];
+  
+  if (categorySlug) {
+    const categoryData = await getCategoryData(categorySlug);
+    if (categoryData) {
+      categoryProducts = [
+        ...(categoryData.products || []),
+        ...(categoryData.treatments || []),
+      ];
+    }
+  }
+
   return (
     <>
       <StructuredData data={[productStructuredData, breadcrumbStructuredData]} />
       <ProductDetailContent product={product} />
+      {categoryProducts.length > 0 && (
+        <CategoryProducts
+          currentProductId={product.id}
+          products={categoryProducts}
+          categorySlug={categorySlug || "sexual-health"}
+          title="Other treatment options"
+        />
+      )}
       <ProductTabsInformation product={product} />
       <ProductOverviewInformation product={product} />
       <ProductCardsCTA product={product} />
