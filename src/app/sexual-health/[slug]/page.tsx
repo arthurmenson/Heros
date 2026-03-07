@@ -56,9 +56,11 @@ export async function generateStaticParams() {
       return [];
     }
 
-    return categoryData.products.map((product) => ({
-      slug: product.slug,
-    }));
+    return categoryData.products
+      .filter((product) => product && product.slug)
+      .map((product) => ({
+        slug: product.slug,
+      }));
   } catch (error) {
     console.error("Error generating static params:", error);
     return [];

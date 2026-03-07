@@ -48,7 +48,7 @@ export default function PersonalSolutions({
 }: PersonalSolutionsProps = defaultProps) {
   return (
     <motion.div
-      className="w-full md:hidden px-2"
+      className="w-full px-2"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.25 }}

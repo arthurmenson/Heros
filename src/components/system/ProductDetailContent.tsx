@@ -279,10 +279,10 @@ export function ProductDetailContent({ product }: { product: Product }) {
               />
             )}
           </div>
-          <div className="grid grid-cols-3 gap-4 py-6 border-y border-gray-200 md:hidden">
+          <div className="flex justify-between items-center py-6 border-y border-gray-200 md:hidden">
             {product.more_features.map((feature, index) => (
               <React.Fragment key={index}>
-                <div>
+                <div className="flex flex-col items-center flex-1">
                   {feature.icon && (
                     <StrapiImage
                       url={feature.icon.url}
