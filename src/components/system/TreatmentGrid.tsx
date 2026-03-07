@@ -26,7 +26,9 @@ export default function TreatmentGrid({
         {title || "Available Treatments"}
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-        {treatments.map((treatment) => (
+        {treatments
+          .filter((t) => t && t.slug && ((t.category && t.category.slug) || (t.category_as_treatment && t.category_as_treatment.slug)))
+          .map((treatment) => (
           <div
             key={treatment.id || treatment.documentId}
             className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow bg-white"

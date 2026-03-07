@@ -15,6 +15,19 @@ export function RelatedProducts({ product }: RelatedProductsProps) {
     return null;
   }
 
+  // ensure each related product has slug and a valid category slug before rendering
+  const validRelated = related_products.filter(
+    (rp) =>
+      rp &&
+      rp.slug &&
+      ((rp.category && rp.category.slug) ||
+        (rp.category_as_treatment && rp.category_as_treatment.slug))
+  );
+
+  if (validRelated.length === 0) {
+    return null;
+  }
+
   return (
     <section className="related-products py-12 md:py-16">
       <div>
@@ -31,12 +44,13 @@ export function RelatedProducts({ product }: RelatedProductsProps) {
           Enhance your results with these complementary treatments
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {related_products.map((relatedProduct, index) => {
+          {validRelated.map((relatedProduct, index) => {
             const firstImage = relatedProduct.gallery && relatedProduct.gallery.length > 0
               ? relatedProduct.gallery[0]
               : null;
 
             const category = relatedProduct.category ? relatedProduct.category : relatedProduct.category_as_treatment;
+            if (!category || !category.slug) return null; // extra guard
 
             return (
               <div

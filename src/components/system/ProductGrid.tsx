@@ -24,10 +24,13 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
         </h2>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-        {products.map((product) => {
+        {products
+          .filter((p) => p && p.slug && ((p.category && p.category.slug) || (p.category_as_treatment && p.category_as_treatment.slug)))
+          .map((product) => {
           const category = product.category
             ? product.category
             : product.category_as_treatment;
+          if (!category || !category.slug) return null; // guard
           return (
             <div key={product.id || product.documentId} className="group">
               <div className="relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">

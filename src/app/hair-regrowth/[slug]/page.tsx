@@ -61,6 +61,7 @@ export async function generateStaticParams() {
 
     return categoryData.products
       .concat(categoryData.treatments)
+      .filter((product) => product && product.slug)
       .map((product) => ({
         slug: product.slug,
       }));
