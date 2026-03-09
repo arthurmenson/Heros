@@ -148,7 +148,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductDetailContent product={product} />
       
       <ProductTabsInformation product={product} />
-      <ProductOverviewInformation product={product} />
       {categoryProducts.length > 0 && (
         <CategoryProducts
           currentProductId={product.id}
@@ -157,6 +156,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           title="Available Options"
         />
       )}
+      <ProductOverviewInformation product={product} />
       <ProductCardsCTA product={product} />
       <HowItWorksBlock product={product} />
       <ProductResults product={product} />
