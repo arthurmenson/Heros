@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Product } from "@/types";
 import { StrapiImage } from "./StrapiImage";
+import { useRef, useEffect, useState } from "react";
 
 interface ProductGridProps {
   products: Product[];
@@ -9,6 +12,56 @@ interface ProductGridProps {
 }
 
 export default function ProductGrid({ products, title }: ProductGridProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  useEffect(() => {
+    const scrollContainer = scrollContainerRef.current;
+    if (!scrollContainer) return;
+
+    const handleMouseDown = (e: MouseEvent) => {
+      setIsDragging(true);
+      setStartX(e.pageX - scrollContainer.offsetLeft);
+      setScrollLeft(scrollContainer.scrollLeft);
+      scrollContainer.style.cursor = 'grabbing';
+    };
+
+    const handleMouseLeave = () => {
+      setIsDragging(false);
+      if (scrollContainer) scrollContainer.style.cursor = 'grab';
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      if (scrollContainer) scrollContainer.style.cursor = 'grab';
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - scrollContainer.offsetLeft;
+      const walk = (x - startX) * 2; // Scroll speed multiplier
+      scrollContainer.scrollLeft = scrollLeft - walk;
+    };
+
+    scrollContainer.addEventListener("mousedown", handleMouseDown);
+    scrollContainer.addEventListener("mouseleave", handleMouseLeave);
+    scrollContainer.addEventListener("mouseup", handleMouseUp);
+    scrollContainer.addEventListener("mousemove", handleMouseMove);
+
+    // Set initial cursor
+    scrollContainer.style.cursor = 'grab';
+
+    return () => {
+      scrollContainer.removeEventListener("mousedown", handleMouseDown);
+      scrollContainer.removeEventListener("mouseleave", handleMouseLeave);
+      scrollContainer.removeEventListener("mouseup", handleMouseUp);
+      scrollContainer.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [isDragging, startX, scrollLeft]);
+
   if (!products || products.length === 0) {
     return null;
   }
@@ -23,7 +76,23 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
           {title}
         </h2>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+      <div 
+        className="w-full overflow-x-auto" 
+        ref={scrollContainerRef} 
+        style={{ 
+          scrollBehavior: 'smooth',
+          scrollbarWidth: 'none', // Firefox
+          msOverflowStyle: 'none', // IE and Edge
+        }}
+      >
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            #products-grid .overflow-x-auto::-webkit-scrollbar {
+              display: none;
+            }
+          `
+        }} />
+        <div className="flex gap-6 md:gap-8 pb-4 px-4 md:px-8 min-w-min">
         {products
           .filter((p) => p && p.slug && ((p.category && p.category.slug) || (p.category_as_treatment && p.category_as_treatment.slug)))
           .map((product) => {
@@ -32,7 +101,7 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
             : product.category_as_treatment;
           if (!category || !category.slug) return null; // guard
           return (
-            <div key={product.id || product.documentId} className="group">
+            <div key={product.id || product.documentId} className="group flex-shrink-0 w-80">
               <div className="relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
                 {/* thumbnail */}
                 {product.thumbnail && (
@@ -127,6 +196,7 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
             </div>
           );
         })}
+        </div>
       </div>
     </section>
   );

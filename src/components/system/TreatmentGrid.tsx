@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { Product } from "@/types";
 import { StrapiImage } from "./StrapiImage";
 import { Check } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
 
 interface TreatmentGridProps {
   treatments: Product[] | null;
@@ -13,6 +16,11 @@ export default function TreatmentGrid({
   treatments,
   title,
 }: TreatmentGridProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
   if (!treatments || treatments.length === 0) {
     return null;
   }
@@ -21,17 +29,33 @@ export default function TreatmentGrid({
     <section className="my-12 md:my-20" id="treatments">
       <h2
         className={`text-3xl md:text-4xl mb-8 md:mb-12 ${title ? "text-center" : ""}`}
-        style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
+        style={{ fontFamily:"'Recoleta', serif", fontWeight: 600 }}
       >
         {title || "Available Treatments"}
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+      <div 
+        className="w-full overflow-x-auto" 
+        ref={scrollContainerRef} 
+        style={{ 
+          scrollBehavior: 'smooth',
+          scrollbarWidth: 'none', // Firefox
+          msOverflowStyle: 'none', // IE and Edge
+        }}
+      >
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            #treatments .overflow-x-auto::-webkit-scrollbar {
+              display: none;
+            }
+          `
+        }} />
+        <div className="flex gap-6 md:gap-8 pb-4 px-4 md:px-8 min-w-min">
         {treatments
           .filter((t) => t && t.slug && ((t.category && t.category.slug) || (t.category_as_treatment && t.category_as_treatment.slug)))
           .map((treatment) => (
           <div
             key={treatment.id || treatment.documentId}
-            className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow bg-white"
+            className="flex-shrink-0 w-80 border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow bg-white"
           >
             <div className="h-64 md:h-80 overflow-hidden bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5]">
               {treatment.thumbnail && (
@@ -71,7 +95,7 @@ export default function TreatmentGrid({
               )}
               <h3
                 className="text-xl md:text-2xl mb-3"
-                style={{ fontFamily: "'Recoleta', serif", fontWeight: 400 }}
+                style={{ fontFamily:"'Recoleta', serif", fontWeight: 400 }}
               >
                 {treatment.title}
               </h3>
@@ -113,7 +137,7 @@ export default function TreatmentGrid({
                 <div>
                   <p
                     className="text-xl"
-                    style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
+                    style={{ fontFamily:"'Recoleta', serif", fontWeight: 600 }}
                   >
                     ${treatment.price}
                     {treatment.frequency &&
@@ -130,7 +154,7 @@ export default function TreatmentGrid({
                     Starting price
                   </p>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                <div className="flex gap-3">
                   <Link
                     href={`/${treatment.category_as_treatment.slug}/${treatment.slug}`}
                     className="border border-gray-300 px-4 md:px-6 py-2.5 md:py-3 rounded-full hover:bg-gray-50 transition-colors text-sm md:text-base text-center"
@@ -170,8 +194,7 @@ export default function TreatmentGrid({
               </div>
             </div>
           </div>
-        ))}
-      </div>
+        ))}        </div>      </div>
     </section>
   );
 }

@@ -90,14 +90,17 @@ export default function CategoryProducts({
   return (
     <section id="category-products" className="my-12 md:my-20">
       <div className="max-w-7xl mx-auto px-4 md:px-0">
-        {title && (
+        <div className="mb-12 md:mb-16 text-center">
           <h2
-            className="text-3xl md:text-4xl mb-8 md:mb-12 text-center font-bold"
+            className="text-3xl md:text-4xl mb-3 md:mb-4 text-center font-bold"
             style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
           >
-            {title}
+            {title || "You may also like"}
           </h2>
-        )}
+          <p className="text-lg text-gray-600">
+            Enhance your results with these complementary treatments
+          </p>
+        </div>
       </div>
       <div 
         className="w-full overflow-x-auto" 
@@ -124,90 +127,105 @@ export default function CategoryProducts({
             if (!category || !category.slug) return null;
 
             return (
-              <Link
-                key={product.id || product.documentId}
-                href={`/${category.slug}/${product.slug}`}
-              >
-                <div className="group flex-shrink-0 w-80 border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 bg-white cursor-pointer hover:border-gray-300">
-                  {/* Product Image */}
-                  <div className="h-64 overflow-hidden bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5]">
-                    {product.thumbnail && (
-                      <StrapiImage
-                        url={product.thumbnail.url}
-                        alternativeText={product.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                      />
-                    )}
-                  </div>
+              <div key={product.id || product.documentId} className="group relative flex-shrink-0 w-80 border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 bg-white cursor-pointer hover:border-gray-300">
+                {/* Product Image */}
+                <div className="h-48 md:h-64 overflow-hidden bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5]">
+                  {product.thumbnail && (
+                    <StrapiImage
+                      url={product.thumbnail.url}
+                      alternativeText={product.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
+                </div>
 
-                  {/* Product Info */}
-                  <div className="p-6 md:p-8">
-                    {/* Tag */}
-                    {product.tag && (
-                      <div className="inline-flex items-center gap-2 bg-black text-white text-xs px-3 py-1 rounded-full mb-3">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-3 h-3 fill-current"
-                        >
-                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
-                        </svg>
-                        <span>{product.tag}</span>
-                      </div>
-                    )}
+                {/* Product Info */}
+                <div className="p-5 md:p-6">
+                  {/* Tag Badge */}
+                  {product.tag && (
+                    <span
+                      className="inline-block bg-[#e6b591] text-white text-xs px-3 py-1 rounded-full mb-2"
+                      style={{ fontFamily: "'Rethink Sans', sans-serif", fontWeight: 600 }}
+                    >
+                      {product.tag}
+                    </span>
+                  )}
 
-                    {/* Title */}
-                    <h3
-                      className="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-700 transition-colors line-clamp-2"
+                  {/* Title */}
+                  <h3
+                    className="text-lg md:text-xl mb-2"
+                    style={{
+                      fontFamily: "'Recoleta', serif",
+                      fontWeight: 400,
+                    }}
+                  >
+                    {product.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm text-gray-600 mb-4">
+                    {product.description}
+                  </p>
+
+                  {/* For Women Badge */}
+                  {product.for_women && (
+                    <div className="mb-3">
+                      <span
+                        className="inline-block px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs font-bold"
+                        style={{
+                          fontFamily: "'Rethink Sans', sans-serif",
+                          letterSpacing: "0.08em",
+                        }}
+                      >
+                        FOR WOMEN
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Info */}
+                  {product.info && (
+                    <p
+                      className="text-xs text-gray-500 uppercase tracking-wider font-bold mb-4"
                       style={{
-                        fontFamily: "'Recoleta', serif",
+                        fontFamily: "'Rethink Sans', sans-serif",
+                      }}
+                    >
+                      {product.info}
+                    </p>
+                  )}
+
+                  {/* Price Section with Border */}
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-4 border-t border-gray-200 gap-3">
+                    <span
+                      className="text-xl md:text-2xl"
+                      style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
+                    >
+                      ${product.price}
+                      {product.frequency && (
+                        <span className="text-gray-600 text-sm">
+                          /{product.frequency}
+                        </span>
+                      )}
+                    </span>
+                    
+                    {/* Learn More Button */}
+                    <button
+                      className="bg-black text-white px-5 md:px-6 py-2 rounded-full hover:bg-gray-800 transition-colors text-sm w-full sm:w-auto text-center"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        // Navigate on click
+                        window.location.href = `/${category.slug}/${product.slug}`;
+                      }}
+                      style={{
+                        fontFamily: "'Rethink Sans', sans-serif",
                         fontWeight: 600,
                       }}
                     >
-                      {product.title}
-                    </h3>
-
-                    {/* For Women Badge */}
-                    {product.for_women && (
-                      <div className="mb-3">
-                        <span
-                          className="inline-block px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs font-bold"
-                          style={{
-                            fontFamily: "'Rethink Sans', sans-serif",
-                            letterSpacing: "0.08em",
-                          }}
-                        >
-                          FOR WOMEN
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Description */}
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                      {product.description}
-                    </p>
-
-                    {/* Info */}
-                    {product.info && (
-                      <p
-                        className="text-xs text-gray-500 uppercase tracking-wider font-bold"
-                        style={{
-                          fontFamily: "'Rethink Sans', sans-serif",
-                        }}
-                      >
-                        {product.info}
-                      </p>
-                    )}
+                      Learn more
+                    </button>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

@@ -2,6 +2,7 @@ import { BASE_URL, Token } from "@/var/cms";
 import type { CategoryData, DynamicData } from "@/types";
 import renderComponents from "@/lib/renderComponents";
 import CategoryHeader from "@/components/system/CategoryHeader";
+import { CategoryDetailContent } from "@/components/system/CategoryDetailContent";
 import { generateCategoryMetadata, generateBreadcrumbStructuredData, StructuredData } from "@/lib/seo";
 import type { Metadata } from "next";
 import ProductGrid from "@/components/system/ProductGrid";
@@ -52,6 +53,7 @@ export default async function Main() {
       <StructuredData data={breadcrumbStructuredData} />
       <div>
         <CategoryHeader {...categoryData} />
+        <CategoryDetailContent category={categoryData} />
         <ProductGrid
           products={categoryData.treatments}
           consultationUrl={categoryData.consultation_url}

@@ -146,16 +146,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <>
       <StructuredData data={[productStructuredData, breadcrumbStructuredData]} />
       <ProductDetailContent product={product} />
+      
+      <ProductTabsInformation product={product} />
+      <ProductOverviewInformation product={product} />
       {categoryProducts.length > 0 && (
         <CategoryProducts
           currentProductId={product.id}
           products={categoryProducts}
           categorySlug={categorySlug || "vitality-boost"}
-          title="Other treatment options"
+          title="Available Options"
         />
       )}
-      <ProductTabsInformation product={product} />
-      <ProductOverviewInformation product={product} />
       <ProductCardsCTA product={product} />
       <HowItWorksBlock product={product} />
       <ProductResults product={product} />
