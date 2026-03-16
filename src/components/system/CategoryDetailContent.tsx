@@ -11,8 +11,8 @@ export function CategoryDetailContent({ category }: { category: any }) {
   return (
     <section className="my-8 md:my-16 px-4" id="product-overview">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-        {/* Left Column - Images (Desktop Only) */}
-        <div className="hidden md:block">
+        {/* Left Column - Images (Desktop Only ≥1024px) */}
+        <div className="hidden lg:block">
           <div className="lg:sticky lg:top-24">
             {/* Logo Image - Desktop */}
             <Image
@@ -34,7 +34,7 @@ export function CategoryDetailContent({ category }: { category: any }) {
             </div>
             {/* Trust Badges - Desktop */}
             {category.more_features && category.more_features.length > 0 && (
-              <div className="hidden md:flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-200">
+              <div className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-200">
                 {category.more_features?.map((feature: any, index: number) => (
                   <React.Fragment key={index}>
                     <div className="text-center flex-1">
@@ -62,8 +62,7 @@ export function CategoryDetailContent({ category }: { category: any }) {
 
         {/* Right Column - Info */}
         <div>
-
-          {/* Rating and Members - Mobile Only (at top) */}
+          {/* Rating and Members - Mobile/Tablet Only */}
           <div className="flex md:hidden flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 pb-6 border-b border-gray-200">
             {category.members && (
               <div className="flex items-center gap-2">
@@ -146,20 +145,16 @@ export function CategoryDetailContent({ category }: { category: any }) {
             )}
           </div>
 
-          {/* Static Pricing (matches ProductDetailContent layout) */}
+          {/* Static Pricing */}
           <div className="mb-6 md:mb-8">
             <div className="flex items-baseline gap-1 mb-3">
-              <p className="text-gray-600 text-base md:text-lg">
-                Starting at
-              </p>
+              <p className="text-gray-600 text-base md:text-lg">Starting at</p>
               <span className="text-3xl md:text-5xl tracking-tight">$199</span>
               <span className="text-gray-600 text-base md:text-lg">/month</span>
             </div>
             <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-lg border border-red-200 text-sm">
               <Clock className="w-4 h-4" />
-              <span className="font-semibold">
-                Limited time offer - Save $50 on your first month
-              </span>
+              <span className="font-semibold">Limited time offer - Save $50 on your first month</span>
             </div>
           </div>
 
@@ -194,9 +189,9 @@ export function CategoryDetailContent({ category }: { category: any }) {
             </a>
           </div>
 
-          {/* Mobile Specific Elements (at the end of right column, following ProductDetailContent) */}
-          <div className="md:hidden">
-            {/* Logo Image - Mobile */}
+          {/* Tablet + Mobile Elements (now visible  < 1024px) */}
+          <div className="lg:hidden">
+            {/* Logo Image - Tablet/Mobile (before main image & badges) */}
             <div className="mb-6">
               <Image
                 src={staticImage}
@@ -207,7 +202,7 @@ export function CategoryDetailContent({ category }: { category: any }) {
               />
             </div>
 
-            {/* Main Image - Mobile */}
+            {/* Main Image - Tablet/Mobile */}
             <div className="relative rounded-3xl overflow-hidden mb-6 bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5] shadow-xl">
               {category.thumbnail && (
                 <StrapiImage
@@ -218,7 +213,7 @@ export function CategoryDetailContent({ category }: { category: any }) {
               )}
             </div>
 
-            {/* Trust Badges - Mobile */}
+            {/* Trust Badges - Tablet/Mobile */}
             {category.more_features && category.more_features.length > 0 && (
               <div className="flex justify-between items-center py-6 border-y border-gray-200">
                 {category.more_features?.map((feature: any, index: number) => (
