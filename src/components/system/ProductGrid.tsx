@@ -21,21 +21,41 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
     const scrollContainer = scrollContainerRef.current;
     if (!scrollContainer) return;
 
+    const handleWheel = (e: WheelEvent) => {
+      // Only apply horizontal scroll for vertical wheel movement
+      // and only if the container actually has horizontal overflow
+      if (
+        Math.abs(e.deltaY) > Math.abs(e.deltaX) &&
+        scrollContainer.scrollWidth > scrollContainer.clientWidth
+      ) {
+        e.preventDefault();
+        scrollContainer.scrollLeft += e.deltaY;
+      }
+    };
+
     const handleMouseDown = (e: MouseEvent) => {
       setIsDragging(true);
       setStartX(e.pageX - scrollContainer.offsetLeft);
       setScrollLeft(scrollContainer.scrollLeft);
-      scrollContainer.style.cursor = 'grabbing';
+      scrollContainer.style.cursor = "grabbing";
+      // Disable smooth scroll during drag for better performance
+      scrollContainer.style.scrollBehavior = "auto";
     };
 
     const handleMouseLeave = () => {
       setIsDragging(false);
-      if (scrollContainer) scrollContainer.style.cursor = 'grab';
+      if (scrollContainer) {
+        scrollContainer.style.cursor = "grab";
+        scrollContainer.style.scrollBehavior = "smooth";
+      }
     };
 
     const handleMouseUp = () => {
       setIsDragging(false);
-      if (scrollContainer) scrollContainer.style.cursor = 'grab';
+      if (scrollContainer) {
+        scrollContainer.style.cursor = "grab";
+        scrollContainer.style.scrollBehavior = "smooth";
+      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -46,15 +66,17 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
       scrollContainer.scrollLeft = scrollLeft - walk;
     };
 
+    scrollContainer.addEventListener("wheel", handleWheel, { passive: false });
     scrollContainer.addEventListener("mousedown", handleMouseDown);
     scrollContainer.addEventListener("mouseleave", handleMouseLeave);
     scrollContainer.addEventListener("mouseup", handleMouseUp);
     scrollContainer.addEventListener("mousemove", handleMouseMove);
 
     // Set initial cursor
-    scrollContainer.style.cursor = 'grab';
+    scrollContainer.style.cursor = "grab";
 
     return () => {
+      scrollContainer.removeEventListener("wheel", handleWheel);
       scrollContainer.removeEventListener("mousedown", handleMouseDown);
       scrollContainer.removeEventListener("mouseleave", handleMouseLeave);
       scrollContainer.removeEventListener("mouseup", handleMouseUp);
@@ -102,37 +124,48 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
           if (!category || !category.slug) return null; // guard
           return (
             <div key={product.id || product.documentId} className="group flex-shrink-0 w-80">
-              <div className="relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                {/* thumbnail */}
-                {product.thumbnail && (
-                  <div className="flex flex-col items-center justify-center mb-8 py-6">
-                    <StrapiImage
-                      url={product.thumbnail.url}
-                      alternativeText={product.title}
-                    />
+              <div className="relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg flex flex-col h-full">
+                {/* Header: Title and Price at the top */}
+                <div className="p-6 flex flex-col min-h-[100px] md:min-h-[110px]">
+                  <div className="flex justify-between items-start gap-4">
+                    <h3
+                      className="text-xl md:text-2xl leading-tight flex-1"
+                      style={{
+                        fontFamily: "'Recoleta', serif",
+                        fontWeight: 400,
+                      }}
+                    >
+                      {product.title}
+                    </h3>
+                    {product.price && (
+                      <div className="text-right flex-shrink-0">
+                        <p
+                          className="text-xl md:text-2xl font-bold flex items-baseline justify-end"
+                          style={{ fontFamily: "'Rethink Sans', sans-serif", fontWeight: 700 }}
+                        >
+                          ${product.price}
+                          {product.frequency && (
+                            <span className="text-sm font-normal text-gray-400 ml-0.5">
+                              /{product.frequency === "month" ? "mo" : product.frequency}
+                            </span>
+                          )}
+                        </p>
+                        <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold leading-[1.1] mt-1">
+                          STARTING<br />PRICE
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
 
-                {/* Product info */}
-                <div className="text-center mb-6">
-                  <h3
-                    className="text-2xl mb-3"
-                    style={{
-                      fontFamily: "'Recoleta', serif",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {product.title}
-                  </h3>
                   {product.for_women && (
-                    <div className="mb-3">
+                    <div className="mt-2">
                       <span
-                        className="inline-block px-4 py-1.5 bg-pink-100 text-pink-700 rounded-full"
+                        className="inline-block px-3 py-1 bg-pink-50 text-pink-600 rounded-full border border-pink-100"
                         style={{
                           fontFamily: "'Rethink Sans', sans-serif",
                           fontWeight: 600,
-                          fontSize: "11px",
-                          letterSpacing: "0.08em",
+                          fontSize: "10px",
+                          letterSpacing: "0.05em",
                           textTransform: "uppercase",
                         }}
                       >
@@ -140,57 +173,55 @@ export default function ProductGrid({ products, title }: ProductGridProps) {
                       </span>
                     </div>
                   )}
-                  <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-2">
-                    {product.description}
-                  </p>
-                  <div
-                    className="text-xs uppercase tracking-wider text-gray-500 mb-1"
-                    style={{
-                      fontFamily: "'Rethink Sans', sans-serif",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {product.info}
-                  </div>
                 </div>
 
+                {/* thumbnail */}
+                {product.thumbnail && (
+                  <div className="flex flex-col items-center justify-center bg-gradient-to-br from-[#faf8f5] to-[#f0ebe5] relative h-64 md:h-72 overflow-hidden">
+                    <StrapiImage
+                      url={product.thumbnail.url}
+                      alternativeText={product.title}
+                      className="w-full h-full object-contain p-8"
+                    />
+                  </div>
+                )}
+
                 {/* Action buttons */}
-                <div className="flex gap-2 justify-center">
-                  {product.buy_url ? (
+                <div className="p-6 mt-auto">
+                  <div className="flex gap-2 justify-center">
+                    {product.buy_url ? (
+                      <Link
+                        href={product.buy_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 bg-black text-white px-4 py-3 rounded-full hover:bg-gray-800 transition-all text-sm font-bold text-center"
+                        style={{
+                          fontFamily: "'Rethink Sans', sans-serif",
+                        }}
+                      >
+                        Get Started
+                      </Link>
+                    ) : (
+                      <button
+                        disabled
+                        className="flex-1 bg-gray-400 text-white px-4 py-3 rounded-full text-sm font-bold cursor-not-allowed text-center"
+                        style={{
+                          fontFamily: "'Rethink Sans', sans-serif",
+                        }}
+                      >
+                        Out of stock
+                      </button>
+                    )}
                     <Link
-                      href={product.buy_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-black text-white px-5 py-2.5 rounded-full hover:bg-gray-800 transition-all text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
+                      href={`/${category.slug}/${product.slug}`}
+                      className="flex-1 border border-gray-200 text-black px-4 py-3 rounded-full hover:bg-gray-50 transition-all text-sm font-bold text-center"
                       style={{
                         fontFamily: "'Rethink Sans', sans-serif",
-                        fontWeight: 600,
                       }}
                     >
-                      Get Started
+                      Learn More
                     </Link>
-                  ) : (
-                    <button
-                      disabled
-                      className="bg-gray-400 text-white px-5 py-2.5 rounded-full text-sm shadow-lg cursor-not-allowed"
-                      style={{
-                        fontFamily: "'Rethink Sans', sans-serif",
-                        fontWeight: 600,
-                      }}
-                    >
-                      Out of stock
-                    </button>
-                  )}
-                  <Link
-                    href={`/${category.slug}/${product.slug}`}
-                    className="border border-black text-black px-5 py-2.5 rounded-full hover:bg-black hover:text-white transition-all text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
-                    style={{
-                      fontFamily: "'Rethink Sans', sans-serif",
-                      fontWeight: 600,
-                    }}
-                  >
-                    Learn More
-                  </Link>
+                  </div>
                 </div>
               </div>
             </div>

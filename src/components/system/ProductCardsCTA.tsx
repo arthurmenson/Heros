@@ -32,7 +32,7 @@ export function ProductCardsCTA({ product }: ProductCardsCTAProps) {
             return (
               <div
                 key={index}
-                className="bg-gradient-to-br from-[#1a1a1a] to-[#2d2d2d] rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 text-white"
+                className="bg-gradient-to-br from-[#1a1a1a] to-[#2d2d2d] rounded-3xl overflow-hidden shadow-lg text-white"
               >
                 <div className="p-8 md:p-10 flex flex-col justify-center h-full min-h-[520px] md:min-h-[580px]">
                   <div className="space-y-6">
@@ -58,7 +58,7 @@ export function ProductCardsCTA({ product }: ProductCardsCTAProps) {
             return (
               <div
                 key={index}
-                className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+                className="bg-white rounded-3xl overflow-hidden shadow-lg"
               >
                 <div className="relative h-80 md:h-96 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
                   {card.image ? (

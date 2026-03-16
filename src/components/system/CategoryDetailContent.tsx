@@ -4,7 +4,7 @@ import React from "react";
 import { StrapiImage } from "./StrapiImage";
 import { Star, Clock, ArrowRight, Check } from "lucide-react";
 
-import staticImage from "../../app/heros_logo.jpeg";
+import staticImage from "../../app/category.jpg";
 import Image from "next/image";
 
 export function CategoryDetailContent({ category }: { category: any }) {
@@ -62,13 +62,6 @@ export function CategoryDetailContent({ category }: { category: any }) {
 
         {/* Right Column - Info */}
         <div>
-          {/* Badge */}
-          {category.tag && (
-            <div className="inline-flex items-center gap-2 bg-black text-white text-sm px-5 py-2 rounded-full mb-4 shadow-md">
-              <Star className="w-4 h-4 fill-current" />
-              <span>{category.tag}</span>
-            </div>
-          )}
 
           {/* Rating and Members - Mobile Only (at top) */}
           <div className="flex md:hidden flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 pb-6 border-b border-gray-200">
@@ -155,11 +148,12 @@ export function CategoryDetailContent({ category }: { category: any }) {
 
           {/* Static Pricing (matches ProductDetailContent layout) */}
           <div className="mb-6 md:mb-8">
-            <div className="flex items-baseline gap-3 mb-3">
-              <span className="text-4xl md:text-6xl tracking-tight">$199</span>
-              <div>
-                <p className="text-gray-600 text-base md:text-lg">/month</p>
-              </div>
+            <div className="flex items-baseline gap-1 mb-3">
+              <p className="text-gray-600 text-base md:text-lg">
+                Starting at
+              </p>
+              <span className="text-3xl md:text-5xl tracking-tight">$199</span>
+              <span className="text-gray-600 text-base md:text-lg">/month</span>
             </div>
             <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-lg border border-red-200 text-sm">
               <Clock className="w-4 h-4" />

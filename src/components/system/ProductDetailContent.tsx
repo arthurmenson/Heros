@@ -173,15 +173,13 @@ export function ProductDetailContent({ product }: { product: Product }) {
 
           {/* Pricing */}
           <div className="mb-6 md:mb-8">
-            <div className="flex items-baseline gap-3 mb-3">
+            <div className="flex items-baseline gap-1 mb-3">
               <span className="text-4xl md:text-6xl tracking-tight">
                 {formatPrice(product.price)}
               </span>
-              <div>
-                <p className="text-gray-600 text-base md:text-lg">
-                  /{product.frequency || "month"}
-                </p>
-              </div>
+              <span className="text-gray-600 text-base md:text-lg">
+                /{product.frequency || "month"}
+              </span>
             </div>
             {discount > 0 && (
               <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-lg border border-red-200 text-sm">
