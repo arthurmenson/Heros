@@ -125,7 +125,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
 
           {/* Title */}
           <h1
-            className="text-3xl md:text-5xl mb-3 leading-tight"
+            className="text-3xl md:text-6xl mb-3 leading-tight"
             style={{ fontFamily: "'Recoleta', serif", fontWeight: 400 }}
           >
             {product.title}
