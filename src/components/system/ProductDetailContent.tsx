@@ -89,7 +89,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
           )}
 
           {/* Rating and Members */}
-          <div className="flex md:hidden flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-gray-200">
+          <div className="flex md:hidden flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-5 md:pb-5">
             {product.members && (
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
@@ -137,7 +137,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
           </p>
 
           {/* Rating and Members */}
-          <div className="hidden md:flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-gray-200">
+          <div className="hidden md:flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8 pb-5 md:pb-5">
             {product.members && (
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
