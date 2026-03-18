@@ -67,7 +67,7 @@ export function ProductOverviewInformation({
         {overview.title && (
           <h2
             className="text-4xl mb-4"
-            style={{ fontFamily: "'Recoleta', serif", fontWeight: 600 }}
+            style={{ fontFamily: "'Recoleta', serif", fontWeight: 400 }}
           >
             {renderTitle(overview.title)}
           </h2>
