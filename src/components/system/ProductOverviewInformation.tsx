@@ -112,23 +112,23 @@ export function ProductOverviewInformation({
       )}
 
       {/* Consultation Button */}
-      <div className="flex gap-4 mb-16">
-        {overview.consultation_url ? (
-          <Link
-            href={overview.consultation_url}
-            className="flex-1 bg-black text-white py-4 px-6 rounded-full hover:bg-gray-800 transition-colors font-medium text-center"
-          >
-            Start now
-          </Link>
-        ) : (
-          <button
-            disabled
-            className="flex-1 bg-gray-400 text-white py-4 px-6 rounded-full cursor-not-allowed font-medium text-center"
-          >
-            Coming soon
-          </button>
-        )}
-      </div>
+     <div className="flex gap-4 mb-16">
+      {overview.consultation_url ? (
+        <Link
+          href={overview.consultation_url}
+          className="flex-1 bg-[#b39477] text-black py-4 px-6 rounded-full hover:bg-[#a07e63] transition-colors font-medium text-center shadow-md"
+        >
+          Start now
+        </Link>
+      ) : (
+       <button
+          disabled
+          className="flex-1 bg-[#d2c0b0] text-gray-700 py-4 px-6 rounded-full cursor-not-allowed font-medium text-center opacity-70"
+        >
+          Coming soon
+        </button>
+      )}
+    </div>
 
       {/* FAQs Section */}
       {overview.faqs && overview.faqs.length > 0 && (
