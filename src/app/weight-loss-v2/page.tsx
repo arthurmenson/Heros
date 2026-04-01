@@ -256,13 +256,6 @@ function GLP1Section() {
       </div>
 
       <div className={styles["wlv2__glp1-content"]}>
-        <Image
-          className={styles["wlv2__glp1-content-background"]}
-          src="/wlv2-bg-product.svg"
-          alt=""
-          width={1340}
-          height={720}
-        />
         <div className={styles["wlv2__glp1-image"]}>
           <Image
             src="/wlv2-glp1.png"
