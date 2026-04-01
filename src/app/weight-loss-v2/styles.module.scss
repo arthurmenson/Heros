@@ -795,3 +795,336 @@ $color-gray-light: #f8f9fa;
     }
   }
 }
+
+// =========================================
+// Responsive — Tablet (≤ 1100px)
+// =========================================
+@media (max-width: 1100px) {
+  .wlv2 {
+    &__process {
+      padding: 60px 60px;
+    }
+
+    &__footer-content {
+      column-gap: 80px;
+    }
+  }
+}
+
+// =========================================
+// Responsive — Mobile (≤ 768px)
+// =========================================
+@media (max-width: 768px) {
+  .wlv2 {
+    // ── Header ──────────────────────────
+    &__header {
+      padding: 16px;
+    }
+
+    // ── Hero ────────────────────────────
+    &__hero {
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+      padding: 0 16px;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      gap: 24px;
+    }
+
+    &__hero-content {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    &__hero-headline {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    &__hero-subtext {
+      font-size: 16px;
+      max-width: 100%;
+      margin-bottom: 12px;
+    }
+
+    &__hero-price-container {
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    &__hero-price-number {
+      font-size: 32px;
+    }
+
+    &__checklist {
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    &__checklist-item {
+      font-size: 14px;
+    }
+
+    &__hero-cta {
+      width: 100%;
+      align-self: stretch;
+      font-size: 16px;
+    }
+
+    &__hero-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+    }
+
+    // ── Process ─────────────────────────
+    &__process {
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+      padding: 40px 20px;
+      border-radius: 20px;
+      gap: 32px;
+    }
+
+    &__process-content-container {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    &__process-heading {
+      font-size: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+      line-height: normal;
+    }
+
+    &__process-step-title {
+      font-size: 18px;
+    }
+
+    &__process-step-description {
+      font-size: 14px;
+    }
+
+    &__process-cta {
+      width: 100%;
+      font-size: 16px;
+    }
+
+    &__process-image {
+      border-radius: 16px;
+      overflow: hidden;
+      max-height: 480px;
+
+      img {
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+        object-position: top;
+      }
+    }
+
+    // ── GLP-1 ───────────────────────────
+    &__glp1 {
+      margin: 60px 0;
+    }
+
+    &__glp1-header {
+      width: calc(100% - 32px);
+    }
+
+    &__glp1-heading {
+      font-size: 28px;
+    }
+
+    &__glp1-description {
+      font-size: 16px;
+    }
+
+    &__glp1-content {
+      height: 565px;
+      width: calc(100% - 32px);
+      border-radius: 20px;
+    }
+
+    &__glp1-outline {
+      width: calc(100% - 40px);
+      font-size: 14px;
+      line-height: 1.5;
+      bottom: 16px;
+      padding: 12px 16px;
+    }
+
+    &__glp1-callout {
+      // Reduces food cravings — upper left
+      &:nth-child(1) {
+        top: 12%;
+        left: 28%;
+
+        .wlv2__glp1-callout-icon-container {
+          transform: rotate(-10deg) translateX(50px) translateY(30px);
+        }
+      }
+
+      // Helps feel full longer — upper right
+      &:nth-child(2) {
+        top: 6%;
+        left: 60%;
+
+        .wlv2__glp1-callout-icon-container {
+          transform: scaleX(-1) rotate(-10deg) translateX(50px) translateY(30px);
+        }
+      }
+
+      // Helps control appetite — mid right
+      &:nth-child(3) {
+        top: 26%;
+        left: 62%;
+
+        .wlv2__glp1-callout-icon-container {
+          transform: scaleX(-1) rotate(-50deg) translateX(40px) translateY(40px);
+        }
+      }
+
+      // Improves blood sugar response — lower left
+      &:nth-child(4) {
+        top: 32%;
+        left: 20%;
+
+        .wlv2__glp1-callout-icon-container {
+          transform: rotate(-30deg) translateX(40px) translateY(30px);
+        }
+      }
+    }
+
+    &__glp1-callout-text {
+      font-size: 12px;
+      max-width: 110px;
+    }
+
+    // ── Comparison ──────────────────────
+    &__comparison {
+      padding: 40px 0;
+      padding-bottom: 0;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    &__comparison-heading {
+      font-size: 26px;
+      margin-bottom: 24px;
+      padding: 0 16px;
+    }
+
+    &__comparison-container {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    &__comparison-table {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    &__comparison-col-headers {
+      grid-template-columns: 1fr 80px 80px;
+    }
+
+    &__comparison-row {
+      grid-template-columns: 1fr 80px 80px;
+      min-height: 64px;
+    }
+
+    &__comparison-cell {
+      padding: 30px 12px;
+      font-size: 14px;
+
+      &:nth-child(2),
+      &:nth-child(3) {
+        padding: 14px 0;
+      }
+    }
+
+    // ── FAQ ─────────────────────────────
+    &__faq {
+      flex-direction: column;
+      width: calc(100% - 32px);
+      margin: 60px auto;
+      gap: 32px;
+    }
+
+    &__faq-left {
+      width: 100%;
+      flex-shrink: 1;
+      gap: 24px;
+    }
+
+    &__faq-heading {
+      font-size: 28px;
+    }
+
+    &__faq-cta {
+      width: 100%;
+    }
+
+    &__faq-list {
+      width: 100%;
+      flex-shrink: 1;
+    }
+
+    &__faq-question {
+      font-size: 16px;
+    }
+
+    // ── Footer ──────────────────────────
+    &__footer {
+      width: calc(100% - 32px);
+      padding-top: 120px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    &__footer-watermark {
+      img {
+        width: 100%;
+      }
+    }
+
+    &__footer-separator {
+      margin: 0 20px;
+    }
+
+    &__footer-content {
+      flex-direction: column-reverse;
+      column-gap: 0;
+      row-gap: 24px;
+      padding: 24px 20px;
+    }
+
+    &__footer-tagline {
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 100%;
+    }
+
+    &__footer-links {
+      gap: 12px;
+    }
+
+    &__footer-link {
+      font-size: 14px;
+    }
+  }
+}
