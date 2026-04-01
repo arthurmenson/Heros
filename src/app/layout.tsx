@@ -7,6 +7,7 @@ import type { GlobalProps } from "@/types";
 import Container from "@/components/system/Container";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
+import ConditionalWrapper from "@/components/system/ConditionalWrapper";
 import { generateMetadata as generateSEOMetadata, generateOrganizationStructuredData, StructuredData } from "@/lib/seo";
 import { GoogleTagManager } from '@next/third-parties/google'
 
@@ -66,11 +67,12 @@ export default async function RootLayout({
       {/* Include the GTM component in the head or body */}
       <GoogleTagManager gtmId="GTM-KLCMBDG5" />
       <body className="antialiased">
-        <Header header={global.header} />
-        <Container>
+        <ConditionalWrapper
+          header={<Header header={global.header} />}
+          footer={<Footer footer={global.footer} />}
+        >
           {children}
-          <Footer footer={global.footer} />
-        </Container>
+        </ConditionalWrapper>
       </body>
     </html>
   );
