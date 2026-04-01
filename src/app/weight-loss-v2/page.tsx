@@ -73,7 +73,6 @@ function WLV2Header() {
           priority
         />
       </div>
-      <button className={styles["wlv2__header-cta"]}>Get Started</button>
     </header>
   );
 }
@@ -534,43 +533,33 @@ function FAQSection() {
 function WLV2Footer() {
   return (
     <footer className={styles["wlv2__footer"]}>
-      <div className={styles["wlv2__footer-content"]}>
-        <div className={styles["wlv2__footer-logo"]}>
-          <Image
-            src="/wlv2-footer-logo.svg"
-            alt="Heros Logo"
-            width={120}
-            height={50}
-          />
-        </div>
+      <div className={styles["wlv2__footer-watermark"]} aria-hidden="true">
+        <Image
+          src="/heros-footer.svg"
+          alt=""
+          width={1089}
+          height={614}
+        />
+      </div>
 
+      <div className={styles["wlv2__footer-separator"]} />
+
+      <div className={styles["wlv2__footer-content"]}>
         <p className={styles["wlv2__footer-tagline"]}>
-          Heros provides personalized, clinician-guided GLP-1 medications for
-          sustainable weight loss. All treatments are prescribed by licensed
-          medical professionals and monitored throughout your journey.
+          {`GLP-1 Daily Support+ features 10 clinically-studied ingredients to support your body's natural GLP-1 pathways, reduce hunger, balance blood sugar, and promote sustainable weight loss—without synthetic hormones or injections.`}
+          <br />
+          <br />
+          {`Unlike trendy "miracle" pills, we target the real systems behind cravings, metabolism, and fat storage.`}
         </p>
 
-        <div className={styles["wlv2__footer-links"]}>
-          <a href="#" className={styles["wlv2__footer-link"]}>
-            Shipping Policy
-          </a>
-          <span className={styles["wlv2__footer-divider"]}></span>
-          <a href="#" className={styles["wlv2__footer-link"]}>
-            SMS Privacy Policy
-          </a>
-          <span className={styles["wlv2__footer-divider"]}></span>
-          <a href="#" className={styles["wlv2__footer-link"]}>
-            HIPAA Privacy Policy
-          </a>
-          <span className={styles["wlv2__footer-divider"]}></span>
-          <a href="#" className={styles["wlv2__footer-link"]}>
-            Privacy Policy
-          </a>
-          <span className={styles["wlv2__footer-divider"]}></span>
-          <a href="#" className={styles["wlv2__footer-link"]}>
-            Terms & Conditions
-          </a>
-        </div>
+        <nav className={styles["wlv2__footer-links"]}>
+          <a href="#" className={styles["wlv2__footer-link"]}>Links</a>
+          <a href="#" className={styles["wlv2__footer-link"]}>Terms &amp; Conditions</a>
+          <a href="#" className={styles["wlv2__footer-link"]}>Privacy Policy</a>
+          <a href="#" className={styles["wlv2__footer-link"]}>HIPPA Privacy Policy</a>
+          <a href="#" className={styles["wlv2__footer-link"]}>SMS Privacy Policy</a>
+          <a href="#" className={styles["wlv2__footer-link"]}>Shipping Policy</a>
+        </nav>
       </div>
     </footer>
   );
