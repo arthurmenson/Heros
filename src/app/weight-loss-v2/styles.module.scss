@@ -439,10 +439,10 @@ $color-gray-light: #f8f9fa;
   &__glp1-callouts {
     position: absolute;
     z-index: 5;
-    top: 0;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 40px);
     pointer-events: none;
   }
 
@@ -465,10 +465,11 @@ $color-gray-light: #f8f9fa;
 
     // Reduces food cravings - upper left
     &:nth-child(1) {
-      top: 10%;
-      left: 0;
+      top: 0;
+      left: 50%;
       align-items: flex-end;
       text-align: right;
+      transform: translateX(calc(-50% - 180px)) translateY(-40px);
 
       .wlv2__glp1-callout-icon-container {
         transform: rotate(-10deg) translateX(80px) translateY(40px);
@@ -477,9 +478,10 @@ $color-gray-light: #f8f9fa;
 
     // Helps feel full longer - upper right
     &:nth-child(2) {
-      top: 5%;
-      left: 100%;
-      transform: translateX(calc(-100% + 30px));
+      top: 0;
+      left: 50%;
+      transform: translateX(calc(-50% + 200px)) translateY(-35px);
+
       .wlv2__glp1-callout-icon-container {
         transform: scaleX(-1) rotate(-10deg) translateX(80px) translateY(40px);
       }
@@ -488,7 +490,7 @@ $color-gray-light: #f8f9fa;
     // Helps control appetite - mid right
     &:nth-child(3) {
       top: 25%;
-      left: 90%;
+      left: 100%;
       .wlv2__glp1-callout-icon-container {
         transform: scaleX(-1) rotate(-50deg) translateX(50px) translateY(50px);
       }
@@ -496,9 +498,9 @@ $color-gray-light: #f8f9fa;
 
     // Improves blood sugar response - lower left
     &:nth-child(4) {
-      top: 30%;
+      top: 22%;
       left: 0;
-      transform: translateX(-90px);
+      transform: translateX(-100px);
       align-items: flex-end;
       text-align: right;
       .wlv2__glp1-callout-icon-container {
@@ -808,6 +810,10 @@ $color-gray-light: #f8f9fa;
     &__footer-content {
       column-gap: 80px;
     }
+
+    &__glp1-content {
+      height: 650px;
+    }
   }
 }
 
@@ -977,6 +983,8 @@ $color-gray-light: #f8f9fa;
     }
 
     &__glp1-callouts {
+      top: 0;
+      bottom: initial;
       left: 50%;
       transform: translateY(-90px) translateX(-50%);
       max-width: 500px;
@@ -985,8 +993,9 @@ $color-gray-light: #f8f9fa;
     &__glp1-callout {
       // Reduces food cravings — upper left
       &:nth-child(1) {
-        top: 9%;
-        left: 0;
+        top: 0;
+        left: 50%;
+        transform: translateX(calc(-50% - 110px)) translateY(30px);
 
         .wlv2__glp1-callout-icon-container {
           transform: rotate(-20deg)translateX(21px)translateY(27px);
@@ -995,8 +1004,9 @@ $color-gray-light: #f8f9fa;
 
       // Helps feel full longer — upper right
       &:nth-child(2) {
-        top: 11%;
-        left: 74%;
+        top: 0;
+        left: 50%;
+        transform: translateX(calc(-50% + 120px)) translateY(40px);
 
         .wlv2__glp1-callout-icon-container {
           transform: scaleX(-1)rotate(-30deg)translateX(30px)translateY(35px);
@@ -1006,7 +1016,8 @@ $color-gray-light: #f8f9fa;
       // Helps control appetite — right
       &:nth-child(3) {
         top: 35%;
-        left: 72%;
+        left: 50%;
+        transform: translateX(calc(-50% + 140px));
 
         .wlv2__glp1-callout-icon-container {
           transform: scaleX(-1) rotate(-60deg) translateX(40px) translateY(25px);
@@ -1016,7 +1027,8 @@ $color-gray-light: #f8f9fa;
       // Improves blood sugar response — left
       &:nth-child(4) {
         top: 30%;
-        left: 0%;
+        left: 50%;
+        transform: translateX(calc(-50% - 130px));
 
         .wlv2__glp1-callout-icon-container {
           transform: rotate(-50deg) translateX(40px) translateY(40px);
@@ -1070,6 +1082,7 @@ $color-gray-light: #f8f9fa;
 
     &__comparison-cell {
       padding: 30px 12px;
+      padding-left: 20px;
       font-size: 14px;
 
       &:nth-child(2),
