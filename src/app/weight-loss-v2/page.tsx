@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, X, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import styles from "./styles.module.scss";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -24,7 +25,7 @@ const faqItems: FAQItem[] = [
     id: 1,
     question: "How do GLP-1 medications work?",
     answer:
-      "GLP-1 medications work by mimicking the glucagon-like peptide-1 hormone, which helps regulate blood sugar levels and appetite. They signal your brain that you're full, reduce food cravings, and slow gastric emptying, helping you eat less and feel satisfied longer.",
+      "They mimic natural hormones that regulate appetite and blood sugar, helping you eat less and feel fuller longer.",
   },
   {
     id: 2,
@@ -467,7 +468,7 @@ function ComparisonSection() {
 
 // FAQ Section Component
 function FAQSection() {
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openId, setOpenId] = useState<number | null>(1);
 
   const toggleFAQ = (id: number) => {
     setOpenId(openId === id ? null : id);
@@ -475,34 +476,55 @@ function FAQSection() {
 
   return (
     <section className={styles["wlv2__faq"]}>
-      <h2 className={styles["wlv2__faq-heading"]}>
-        Frequently Asked Questions
-      </h2>
-
-      <div className={styles["wlv2__faq-list"]}>
-        {faqItems.map((item) => (
-          <div
-            key={item.id}
-            className={`${styles["wlv2__faq-item"]} ${
-              openId === item.id ? styles["wlv2__faq-item--open"] : ""
-            }`}
-          >
-            <button
-              className={styles["wlv2__faq-question"]}
-              onClick={() => toggleFAQ(item.id)}
-            >
-              {item.question}
-              <span className={styles["wlv2__faq-toggle"]}>
-                <ChevronDown size={20} />
-              </span>
-            </button>
-            <div className={styles["wlv2__faq-answer"]}>{item.answer}</div>
-          </div>
-        ))}
+      <div className={styles["wlv2__faq-left"]}>
+        <h2 className={styles["wlv2__faq-heading"]}>
+          Frequently Asked Questions
+        </h2>
+        <Link className={styles["wlv2__faq-cta"]} href="/">
+          Start Your Weight Loss Journey Today
+        </Link>
       </div>
 
-      <div className={styles["wlv2__faq-cta"]}>
-        <button>Get Started Today</button>
+      <div className={styles["wlv2__faq-list"]}>
+        {faqItems.map((item, index) => (
+          <div key={item.id} className={styles["wlv2__faq-item-wrapper"]}>
+            <div
+              className={`${styles["wlv2__faq-item"]} ${
+                openId === item.id ? styles["wlv2__faq-item--open"] : ""
+              }`}
+            >
+              <button
+                className={styles["wlv2__faq-question"]}
+                onClick={() => toggleFAQ(item.id)}
+              >
+                {item.question}
+                <motion.span
+                  className={styles["wlv2__faq-toggle"]}
+                  animate={{ rotate: openId === item.id ? 180 : 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <ChevronDown size={20} />
+                </motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {openId === item.id && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    style={{ overflow: "hidden" }}
+                  >
+                    <div className={styles["wlv2__faq-answer"]}>{item.answer}</div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+            {index < faqItems.length - 1 && (
+              <div className={styles["wlv2__faq-divider"]} />
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

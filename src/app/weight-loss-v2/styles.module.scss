@@ -615,111 +615,129 @@ $color-gray-light: #f8f9fa;
 // FAQ section
 .wlv2 {
   &__faq {
-    padding: 80px 48px;
-    background-color: $color-bg-warm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    margin: 100px auto;
+    background-color: $color-white;
 
-    @media (max-width: 768px) {
-      padding: 60px 24px;
+    @media (max-width: 1024px) {
+      flex-direction: column;
+      gap: 48px;
+    }
+  }
+
+  &__faq-left {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 339px;
+    flex-shrink: 0;
+
+    @media (max-width: 1024px) {
+      width: 100%;
     }
   }
 
   &__faq-heading {
-    font-family: var(--font-heading), serif;
-    font-size: 48px;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 60px;
-    color: $color-brown-dark;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: $color-brown-text;
+    line-height: normal;
+  }
 
-    @media (max-width: 768px) {
-      font-size: 32px;
-      margin-bottom: 40px;
+  &__faq-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    width: 339px;
+    border-radius: 104px;
+    background: linear-gradient(180deg, #705246 0%, #463028 100%);
+    color: $color-white;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.32px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 1024px) {
+      width: 100%;
     }
   }
 
   &__faq-list {
-    max-width: 700px;
-    margin: 0 auto 60px;
+    display: flex;
+    flex-direction: column;
+    width: 698px;
+    flex-shrink: 0;
+
+    @media (max-width: 1024px) {
+      width: 100%;
+    }
+  }
+
+  &__faq-item-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    &:not(:first-child) {
+      margin-top: 26px;
+    }
   }
 
   &__faq-item {
-    border: 1px solid $color-gray-light;
-    border-radius: 4px;
-    margin-bottom: 12px;
-    background-color: $color-white;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   &__faq-question {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px;
     cursor: pointer;
     user-select: none;
-    font-weight: 600;
-    font-size: 16px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
     color: $color-brown-text;
-    background-color: $color-white;
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: $color-gray-light;
-    }
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    width: 100%;
   }
 
   &__faq-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
     flex-shrink: 0;
-    transition: transform 0.3s ease;
-    color: $color-gold;
-    font-size: 18px;
-
-    .wlv2__faq-item--open & {
-      transform: rotate(180deg);
-    }
+    color: $color-brown-text;
   }
 
   &__faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition:
-      max-height 0.3s ease,
-      padding 0.3s ease;
-    padding: 0 20px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: $color-brown-text;
-
-    .wlv2__faq-item--open & {
-      max-height: 500px;
-      padding: 0 20px 20px 20px;
-    }
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    color: #555555;
+    padding-top: 16px;
   }
 
-  &__faq-cta {
-    text-align: center;
-    margin-top: 40px;
-
-    button {
-      background-color: $color-brown-dark;
-      color: $color-white;
-      padding: 14px 40px;
-      border: none;
-      border-radius: 4px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-
-      &:hover {
-        background-color: $color-brown-mid;
-      }
-    }
+  &__faq-divider {
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+    width: 100%;
   }
 }
 
