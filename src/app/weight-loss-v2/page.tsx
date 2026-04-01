@@ -395,40 +395,71 @@ function ComparisonSection() {
         What Makes Heros Different
       </h2>
 
-      <div className={styles["wlv2__comparison-table"]}>
-        <div className={styles["wlv2__comparison-row"]}>
-          <div className={styles["wlv2__comparison-cell"]}>Feature</div>
-          <div className={styles["wlv2__comparison-cell"]}>Heros</div>
-          <div className={styles["wlv2__comparison-cell"]}>Others</div>
+      <div className={styles["wlv2__comparison-container"]}>
+        <div className={styles["wlv2__comparison-col-headers"]}>
+          <div />
+          <div className={styles["wlv2__comparison-col-header"]}>
+            <Image
+              src="/white_heros.svg"
+              alt="Heros"
+              width={65}
+              height={37}
+            />
+          </div>
+          <div className={styles["wlv2__comparison-col-header"]}>
+            Others
+          </div>
         </div>
 
-        {comparisonData.map((row, idx) => (
-          <div key={idx} className={styles["wlv2__comparison-row"]}>
-            <div className={styles["wlv2__comparison-cell"]}>{row.feature}</div>
-            <div className={styles["wlv2__comparison-cell"]}>
-              {row.heros ? (
-                <span className={styles["wlv2__comparison-icon"]}>
-                  <Check size={20} color="#463028" />
-                </span>
-              ) : (
-                <span className={styles["wlv2__comparison-icon"]}>
-                  <X size={20} color="#999" />
-                </span>
-              )}
+        <div className={styles["wlv2__comparison-table"]}>
+          {comparisonData.map((row, idx) => (
+            <div key={idx} className={styles["wlv2__comparison-row"]}>
+              <div className={styles["wlv2__comparison-cell"]}>{row.feature}</div>
+              <div className={styles["wlv2__comparison-cell"]}>
+                {row.heros ? (
+                  <span className={styles["wlv2__comparison-icon"]}>
+                    <Image
+                      src="/wlv2-checkmark-2.svg"
+                      width={32}
+                      height={32}
+                      alt="checkmark"
+                    />
+                  </span>
+                ) : (
+                  <span className={styles["wlv2__comparison-icon"]}>
+                    <Image
+                      src="/wlv2-x.svg"
+                      width={32}
+                      height={32}
+                      alt="x"
+                    />
+                  </span>
+                )}
+              </div>
+              <div className={styles["wlv2__comparison-cell"]}>
+                {row.others ? (
+                  <span className={styles["wlv2__comparison-icon"]}>
+                    <Image
+                      src="/wlv2-checkmark-2.svg"
+                      width={32}
+                      height={32}
+                      alt="checkmark"
+                    />
+                  </span>
+                ) : (
+                  <span className={styles["wlv2__comparison-icon"]}>
+                    <Image
+                      src="/wlv2-x.svg"
+                      width={32}
+                      height={32}
+                      alt="x"
+                    />
+                  </span>
+                )}
+              </div>
             </div>
-            <div className={styles["wlv2__comparison-cell"]}>
-              {row.others ? (
-                <span className={styles["wlv2__comparison-icon"]}>
-                  <Check size={20} color="#463028" />
-                </span>
-              ) : (
-                <span className={styles["wlv2__comparison-icon"]}>
-                  <X size={20} color="#999" />
-                </span>
-              )}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

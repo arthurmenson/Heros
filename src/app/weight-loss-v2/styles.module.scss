@@ -542,56 +542,61 @@ $color-gray-light: #f8f9fa;
     color: #FFF;
   }
 
-  &__comparison-table {
+  &__comparison-container {
     width: 710px;
-    max-width: 100%;
+    max-width: calc(100% - 48px);
     margin: 0 auto;
+  }
+
+  &__comparison-col-headers {
+    display: grid;
+    grid-template-columns: 1fr 100px 100px;
+    margin-bottom: 12px;
+    padding: 0 0 0 4px;
+  }
+
+  &__comparison-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Satoshi", "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFF;
+  }
+
+  &__comparison-table {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
   }
 
   &__comparison-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 24px;
-    padding: 20px;
-    border-bottom: 1px solid $color-gray-light;
+    grid-template-columns: 1fr 100px 100px;
     align-items: center;
+    min-height: 80px;
 
-    &:first-child {
-      font-weight: 600;
-      font-size: 14px;
-      color: $color-gold;
-      padding: 16px 20px;
-      border-bottom: 2px solid $color-brown-dark;
-    }
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding: 16px;
-
-      &:first-child {
-        display: none;
-      }
+    &:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
   }
 
   &__comparison-cell {
-    font-size: 14px;
-    color: $color-brown-text;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    height: 100%;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFF;
 
-    &:first-child {
-      text-align: left;
-    }
-
-    @media (max-width: 768px) {
-      &:first-child {
-        font-weight: 500;
-        margin-bottom: 8px;
-      }
-
-      display: flex;
-      justify-content: space-between;
+    &:nth-child(2),
+    &:nth-child(3) {
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      justify-content: center;
+      padding: 20px 0;
     }
   }
 
@@ -599,12 +604,10 @@ $color-gray-light: #f8f9fa;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: $color-brown-dark;
-    font-size: 18px;
 
     svg {
-      width: 20px;
-      height: 20px;
+      width: 32px;
+      height: 32px;
     }
   }
 }
