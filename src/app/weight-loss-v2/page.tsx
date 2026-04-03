@@ -62,7 +62,7 @@ function HeroSection() {
         <div className={styles["wlv2__hero-price-container"]}>
           <div className={styles["wlv2__hero-price"]}>
             Starting at{" "}
-            <span className={styles["wlv2__hero-price-number"]}>$199</span>/mo
+            <span className={styles["wlv2__hero-price-number"]}>$119</span>/mo
           </div>
           <div className={styles["wlv2__hero-payment-providers"]}>
             <Image src="/wlv2-klarna.svg" width={28} height={28} alt="Klarna" />
