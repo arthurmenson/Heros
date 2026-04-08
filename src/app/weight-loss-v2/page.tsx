@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./styles.module.scss";
 import { BASE_URL, Token } from "@/var/cms";
-import type { GlobalProps, FooterLinkItem } from "@/types";
+import type { GlobalProps, FooterLinkItem, DynamicData, Component } from "@/types";
 import FAQSection from "./FAQSection";
+import renderComponents from "@/lib/renderComponents";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -454,7 +455,19 @@ function WLV2Footer({ legalLinks }: { legalLinks: FooterLinkItem[] }) {
           <br />
           {`Unlike trendy "miracle" pills, we target the real systems behind cravings, metabolism, and fat storage.`}
         </p>
-
+        <Link
+          href="https://www.legitscript.com/websItes/?checker%20keywords=heroshealth.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles["wlv2__footer-certificate"]}
+        >
+          <Image
+            src="/certificate.svg"
+            width={70}
+            height={70}
+            alt="certified"
+          />
+        </Link>
         <nav className={styles["wlv2__footer-links"]}>
           {legalLinks.map((link, idx) => (
             <a key={idx} href={link.href ?? "#"} className={styles["wlv2__footer-link"]}>
@@ -480,6 +493,17 @@ export default async function WLV2Page() {
     (section) => section.title === "Legal"
   );
 
+  const homeRes = await fetch(`${BASE_URL}/api/home`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${Token}` },
+    cache: "force-cache",
+    next: { revalidate: 3600 },
+  });
+  const { data: homeData }: DynamicData = await homeRes.json();
+  const medicalTeamBlock = homeData.blocks.filter(
+    (block: Component) => block.__component === "block.medical-team"
+  );
+
   return (
     <div className={`${styles.wlv2} ${plusJakartaSans.variable}`}>
       <WLV2Header />
@@ -488,6 +512,7 @@ export default async function WLV2Page() {
       <GLP1Section />
       <ComparisonSection />
       <FAQSection />
+      {renderComponents(medicalTeamBlock)}
       <WLV2Footer legalLinks={legalSection?.items ?? []} />
     </div>
   );

@@ -4,7 +4,6 @@ import { Rethink_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { BASE_URL, Token } from "@/var/cms";
 import type { GlobalProps } from "@/types";
-import Container from "@/components/system/Container";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
 import ConditionalWrapper from "@/components/system/ConditionalWrapper";

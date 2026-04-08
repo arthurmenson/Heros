@@ -230,7 +230,83 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              7. Prohibited Uses
+              7. Refund & Cancellation Policy
+            </h3>
+            <div className="space-y-4">
+              <div>
+                <h4 className="heading-3 text-xl font-semibold text-gray-800 mb-2">
+                  Prescription Medications
+                </h4>
+                <p className="paragraph text-gray-600">
+                  All compounded prescription medications dispensed through our
+                  pharmacy partners are custom-prepared for individual patients
+                  and cannot be returned or resold. All sales of prescription
+                  medications are final. No refunds will be issued for dispensed
+                  medications except where required by applicable law.
+                </p>
+              </div>
+              <div>
+                <h4 className="heading-3 text-xl font-semibold text-gray-800 mb-2">
+                  Subscription Cancellation
+                </h4>
+                <p className="paragraph text-gray-600">
+                  You may cancel your subscription at any time through your
+                  account settings at patient.heroshealth.com or by contacting
+                  us at info@heroshealth.com. To avoid being charged for the next
+                  billing cycle, cancellation must be completed at least 48 hours
+                  before your next renewal date. You will retain access to your
+                  current treatment plan through the end of the paid billing period.
+                </p>
+              </div>
+              <div>
+                <h4 className="heading-3 text-xl font-semibold text-gray-800 mb-2">
+                  Consultation Fees
+                </h4>
+                <p className="paragraph text-gray-600">
+                  Consultation fees are non-refundable once a licensed provider
+                  has reviewed your intake form or initiated a clinical evaluation,
+                  regardless of whether a prescription is issued.
+                </p>
+              </div>
+              <div>
+                <h4 className="heading-3 text-xl font-semibold text-gray-800 mb-2">
+                  Exceptions
+                </h4>
+                <p className="paragraph text-gray-600">
+                  Refunds may be considered at our sole discretion in the
+                  following circumstances:
+                </p>
+                <ul
+                  role="list"
+                  className="list list-disc list-inside text-gray-600 space-y-2 py-2"
+                >
+                  <li className="list-item">You were charged in error</li>
+                  <li className="list-item">
+                    Your order was never shipped or delivered
+                  </li>
+                  <li className="list-item">
+                    A product was damaged or defective upon arrival
+                  </li>
+                </ul>
+                <p className="paragraph text-gray-600">
+                  To request a refund under these exceptions, contact us at
+                  info@heroshealth.com within 7 days of the issue.
+                </p>
+              </div>
+              <div>
+                <h4 className="heading-3 text-xl font-semibold text-gray-800 mb-2">
+                  Chargebacks
+                </h4>
+                <p className="paragraph text-gray-600">
+                  Initiating a chargeback outside of this refund process may result
+                  in suspension of your account pending review.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="content">
+            <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
+              8. Prohibited Uses
             </h3>
             <p className="paragraph text-gray-600">
               You may not use our Service:
@@ -276,7 +352,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              8. Intellectual Property Rights
+              9. Intellectual Property Rights
             </h3>
             <p className="paragraph text-gray-600">
               The Service and its original content, features, and functionality
@@ -289,7 +365,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              9. Termination
+              10. Termination
             </h3>
             <p className="paragraph text-gray-600">
               We may terminate or suspend your account and bar access to the
@@ -312,7 +388,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              10. Disclaimer of Warranties
+              11. Disclaimer of Warranties
             </h3>
             <p className="paragraph text-gray-600">
               THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR
@@ -334,7 +410,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              11. Limitation of Liability
+              12. Limitation of Liability
             </h3>
             <p className="paragraph capital-para text-gray-600">
               IN NO EVENT SHALL HEROS HEALTH, ITS OFFICERS, DIRECTORS,
@@ -378,7 +454,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              12. Indemnification
+              13. Indemnification
             </h3>
             <p className="paragraph text-gray-600">
               You agree to defend, indemnify, and hold harmless Heros Health,
@@ -409,7 +485,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              13. Governing Law
+              14. Governing Law
             </h3>
             <p className="paragraph text-gray-600">
               These Terms shall be interpreted and governed by the laws of the
@@ -420,7 +496,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              14. Changes to Terms
+              15. Changes to Terms
             </h3>
             <p className="paragraph text-gray-600">
               We reserve the right, at our sole discretion, to modify or replace
@@ -438,7 +514,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              15. Severability
+              16. Severability
             </h3>
             <p className="paragraph text-gray-600">
               If any provision of these Terms is held to be unenforceable or
@@ -450,7 +526,7 @@ const TermsOfService = () => {
           </div>
           <div className="content">
             <h3 className="heading-2 text-2xl font-semibold text-gray-800 mb-4">
-              16. Entire Agreement
+              17. Entire Agreement
             </h3>
             <p className="paragraph text-gray-600">
               These Terms, together with our Privacy Policy and any other legal
@@ -460,7 +536,7 @@ const TermsOfService = () => {
           </div>
           <div className="contact-information">
             <h3 className="_17-contact text-2xl font-semibold text-gray-800 mb-4">
-              17. Contact Information
+              18. Contact Information
             </h3>
             <div className="text-block-2 text-gray-600">
               <strong>
