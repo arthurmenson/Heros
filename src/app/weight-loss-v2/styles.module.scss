@@ -723,6 +723,15 @@ $color-gray-light: #f8f9fa;
   }
 }
 
+// Medical team
+.wlv2 {
+  &__medical-team {
+    width: 1290px;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+  }
+}
+
 // Footer section
 .wlv2 {
   &__footer {

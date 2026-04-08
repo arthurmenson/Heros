@@ -512,7 +512,9 @@ export default async function WLV2Page() {
       <GLP1Section />
       <ComparisonSection />
       <FAQSection />
-      {renderComponents(medicalTeamBlock)}
+      <div className={styles["wlv2__medical-team"]}>
+        {renderComponents(medicalTeamBlock)}
+      </div>
       <WLV2Footer legalLinks={legalSection?.items ?? []} />
     </div>
   );
