@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./styles.module.scss";
 import { BASE_URL, Token } from "@/var/cms";
-import type { GlobalProps, FooterLinkItem, DynamicData, Component } from "@/types";
+import type { GlobalProps, FooterProps, DynamicData, Component } from "@/types";
 import FAQSection from "./FAQSection";
 import renderComponents from "@/lib/renderComponents";
+import { Socials } from "@/components/system/Footer";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -434,7 +435,7 @@ function ComparisonSection() {
 }
 
 // Footer Component
-function WLV2Footer({ legalLinks }: { legalLinks: FooterLinkItem[] }) {
+function WLV2Footer({ footer }: { footer: FooterProps }) {
   return (
     <footer className={styles["wlv2__footer"]}>
       <div className={styles["wlv2__footer-watermark"]} aria-hidden="true">
@@ -449,12 +450,26 @@ function WLV2Footer({ legalLinks }: { legalLinks: FooterLinkItem[] }) {
       <div className={styles["wlv2__footer-separator"]} />
 
       <div className={styles["wlv2__footer-content"]}>
-        <p className={styles["wlv2__footer-tagline"]}>
-          {`GLP-1 Daily Support+ features 10 clinically-studied ingredients to support your body's natural GLP-1 pathways, reduce hunger, balance blood sugar, and promote sustainable weight loss—without synthetic hormones or injections.`}
-          <br />
-          <br />
-          {`Unlike trendy "miracle" pills, we target the real systems behind cravings, metabolism, and fat storage.`}
-        </p>
+        <nav className={styles["wlv2__footer-nav"]}>
+          {footer.Links.flatMap((section, sectionIndex) => (
+            <div key={sectionIndex} className={styles["wlv2__footer-section"]}>
+              <span className={styles["wlv2__footer-section-title"]}>
+                {section.title}
+              </span>
+              <div className={styles["wlv2__footer-section-links"]}>
+                {section.items.map((link, idx) => (
+                  <a key={idx} href={link.href ?? "#"} className={styles["wlv2__footer-link"]}>
+                    {link.text}
+                  </a>
+                ))}
+              </div>
+              {section.title === "Contacts" && (
+                <Socials media={footer.Medias} />
+              )}
+            </div>
+          ))}
+        </nav>
+
         <Link
           href="https://www.legitscript.com/websItes/?checker%20keywords=heroshealth.com"
           target="_blank"
@@ -468,13 +483,6 @@ function WLV2Footer({ legalLinks }: { legalLinks: FooterLinkItem[] }) {
             alt="certified"
           />
         </Link>
-        <nav className={styles["wlv2__footer-links"]}>
-          {legalLinks.map((link, idx) => (
-            <a key={idx} href={link.href ?? "#"} className={styles["wlv2__footer-link"]}>
-              {link.text}
-            </a>
-          ))}
-        </nav>
       </div>
     </footer>
   );
@@ -489,9 +497,6 @@ export default async function WLV2Page() {
     next: { revalidate: 3600 },
   });
   const { data: globalData }: GlobalProps = await globalRes.json();
-  const legalSection = globalData.footer.Links.find(
-    (section) => section.title === "Legal"
-  );
 
   const homeRes = await fetch(`${BASE_URL}/api/home`, {
     method: "GET",
@@ -515,7 +520,7 @@ export default async function WLV2Page() {
       <div className={styles["wlv2__medical-team"]}>
         {renderComponents(medicalTeamBlock)}
       </div>
-      <WLV2Footer legalLinks={legalSection?.items ?? []} />
+      <WLV2Footer footer={globalData.footer} />
     </div>
   );
 }
