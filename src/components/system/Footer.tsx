@@ -7,7 +7,7 @@ import { FooterProps, SocialMediaItem } from "@/types";
 import { StrapiImage } from "./StrapiImage";
 import { slideIn } from "@/lib/motions";
 
-function Socials({ media }: { media: SocialMediaItem[] }) {
+export function Socials({ media }: { media: SocialMediaItem[] }) {
   return (
     <div className="mt-3 flex items-center gap-2 flex-wrap">
       {media.map((m, k: number) => (
