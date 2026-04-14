@@ -27,6 +27,11 @@ import Testimonials from "@/components/system/Testimonials";
 import CustomerReviews from "@/components/system/CustomerReviews";
 import ConsultationProcess from "@/components/system/ConsultationProcess";
 import { CTABanner } from "@/components/system/CTABanner";
+import WLV2Hero from "@/components/system/WLV2Hero";
+import WLV2Process from "@/components/system/WLV2Process";
+import WLV2GLP1Benefits from "@/components/system/WLV2GLP1Benefits";
+import WLV2Comparison from "@/components/system/WLV2Comparison";
+import WLV2FAQ from "@/components/system/WLV2FAQ";
 
 function renderComponent(component: Component, i: number) {
   let RenderComponent: React.ElementType;
@@ -112,6 +117,21 @@ function renderComponent(component: Component, i: number) {
       break;
     case "block.cta-banner":
       RenderComponent = CTABanner;
+      break;
+    case "block.wlv2-hero":
+      RenderComponent = WLV2Hero;
+      break;
+    case "block.wlv2-process":
+      RenderComponent = WLV2Process;
+      break;
+    case "block.wlv2-glp1-benefits":
+      RenderComponent = WLV2GLP1Benefits;
+      break;
+    case "block.wlv2-comparison":
+      RenderComponent = WLV2Comparison;
+      break;
+    case "block.wlv2-faq":
+      RenderComponent = WLV2FAQ;
       break;
     default:
       return null;

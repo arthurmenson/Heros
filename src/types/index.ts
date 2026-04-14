@@ -24,6 +24,11 @@ import { TestimonialsProps } from "@/components/system/Testimonials";
 import { TransformProps } from "@/components/system/Transform";
 import { ConsultationProcessProps } from "@/components/system/ConsultationProcess";
 import { FaqsInlineProps } from "@/components/system/FaqsInline";
+import { WLV2HeroProps } from "@/components/system/WLV2Hero";
+import { WLV2ProcessProps } from "@/components/system/WLV2Process";
+import { WLV2GLP1BenefitsProps } from "@/components/system/WLV2GLP1Benefits";
+import { WLV2ComparisonProps } from "@/components/system/WLV2Comparison";
+import { WLV2FAQProps } from "@/components/system/WLV2FAQ";
 
 // Header Types
 export interface MarqueeItem {
@@ -112,7 +117,12 @@ export type ComponentType =
   | "block.testimonials"
   | "block.customer-reviews"
   | "block.consultation-process"
-  | "block.cta-banner";
+  | "block.cta-banner"
+  | "block.wlv2-hero"
+  | "block.wlv2-process"
+  | "block.wlv2-glp1-benefits"
+  | "block.wlv2-comparison"
+  | "block.wlv2-faq";
 
 interface Base<T extends ComponentType> {
   __component: T;
@@ -194,6 +204,21 @@ export interface ConsultationProcess
 export interface CTABanner
   extends Base<"block.cta-banner">,
     CTABannerProps {}
+export interface WLV2Hero
+  extends Base<"block.wlv2-hero">,
+    WLV2HeroProps {}
+export interface WLV2Process
+  extends Base<"block.wlv2-process">,
+    WLV2ProcessProps {}
+export interface WLV2GLP1Benefits
+  extends Base<"block.wlv2-glp1-benefits">,
+    WLV2GLP1BenefitsProps {}
+export interface WLV2Comparison
+  extends Base<"block.wlv2-comparison">,
+    WLV2ComparisonProps {}
+export interface WLV2FAQ
+  extends Base<"block.wlv2-faq">,
+    WLV2FAQProps {}
 
 export type Component =
   | HeroAnimatedPhrases
@@ -222,7 +247,12 @@ export type Component =
   | Testimonials
   | CustomerReviews
   | ConsultationProcess
-  | CTABanner;
+  | CTABanner
+  | WLV2Hero
+  | WLV2Process
+  | WLV2GLP1Benefits
+  | WLV2Comparison
+  | WLV2FAQ;
 
 export interface ProductCategory {
   id: number;
