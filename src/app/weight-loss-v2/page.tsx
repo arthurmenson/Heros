@@ -105,7 +105,7 @@ export default async function WLV2Page() {
     }),
     fetch(`${BASE_URL}/api/home`, {
       method: "GET",
-      headers: { Authorization: `Bearer ${Token}` },
+      headers,
       cache: "force-cache",
       next: { revalidate: 3600 },
     })
@@ -116,10 +116,6 @@ export default async function WLV2Page() {
   const { data: homeData }: DynamicData = await homeRes.json();
   const medicalTeamBlock = homeData.blocks.filter(
     (block: Component) => block.__component === "block.medical-team"
-  );
-
-  const legalSection = globalData.footer.Links.find(
-    (section) => section.title === "Legal"
   );
 
   return (
