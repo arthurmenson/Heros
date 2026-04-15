@@ -141,8 +141,8 @@ export default function SectionContent({
                 mobileImage && mobileImage.url
                   ? mobileImage.url
                   : desktopImage && desktopImage.url
-                  ? desktopImage.url
-                  : ""
+                    ? desktopImage.url
+                    : ""
               }
               alternativeText={title}
               className="w-full max-w-[400px] h-auto mx-auto mt-5 rounded-lg"
@@ -155,9 +155,8 @@ export default function SectionContent({
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
-            className={`w-full mt-5 border-t-gray-800 rounded-2xl ${
-              boxShadow ? "shadow-lg p-3" : ""
-            }`}
+            className={`w-full mt-5 border-t-gray-800 rounded-2xl ${boxShadow ? "shadow-lg p-3" : ""
+              }`}
           >
             {/* Bullets */}
             {features && features.length > 0 && (
@@ -271,9 +270,8 @@ export default function SectionContent({
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.25 }}
-          className={`hidden md:flex items-start justify-between gap-10 lg:gap-20 rounded-3xl ${
-            boxShadow ? "shadow-md p-10 border-t" : ""
-          } ${variant === "secondary" ? "flex-row-reverse" : ""}`}
+          className={`hidden md:flex items-center justify-between gap-10 lg:gap-20 rounded-3xl ${boxShadow ? "shadow-md p-10 border-t" : ""
+            } ${variant === "secondary" ? "flex-row-reverse" : ""}`}
         >
           <div className="flex-1 max-w-[550px]">
             <motion.div

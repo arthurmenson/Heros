@@ -9,7 +9,7 @@ interface ConditionalWrapperProps {
   footer: React.ReactNode;
 }
 
-const AB_PATHS = ["/weight-loss-v2"];
+const AB_PATHS = ["/weight-loss-v2", "/weight-loss-v3"];
 
 export default function ConditionalWrapper({
   children,
@@ -19,7 +19,7 @@ export default function ConditionalWrapper({
   const pathname = usePathname();
 
   // Check if current path is an A/B test page
-  const isABPage = AB_PATHS.some((path) => pathname.startsWith(path));
+  const isABPage = AB_PATHS.some((path) => pathname?.startsWith(path));
 
   if (isABPage) {
     // For A/B pages, render children without global header/footer/container
