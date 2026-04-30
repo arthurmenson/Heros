@@ -29,6 +29,9 @@ import { WLV2ProcessProps } from "@/components/system/WLV2Process";
 import { WLV2GLP1BenefitsProps } from "@/components/system/WLV2GLP1Benefits";
 import { WLV2ComparisonProps } from "@/components/system/WLV2Comparison";
 import { WLV2FAQProps } from "@/components/system/WLV2FAQ";
+import { SHV2HeroProps } from "@/components/system/SHV2Hero";
+import { SHV2BenefitsProps } from "@/components/system/SHV2Benefits";
+import { SHV2ComparisonProps } from "@/components/system/SHV2Comparison";
 
 // Header Types
 export interface MarqueeItem {
@@ -122,7 +125,10 @@ export type ComponentType =
   | "block.wlv2-process"
   | "block.wlv2-glp1-benefits"
   | "block.wlv2-comparison"
-  | "block.wlv2-faq";
+  | "block.wlv2-faq"
+  | "block.shv2-hero"
+  | "block.shv2-benefits"
+  | "block.shv2-comparison";
 
 interface Base<T extends ComponentType> {
   __component: T;
@@ -219,6 +225,15 @@ export interface WLV2Comparison
 export interface WLV2FAQ
   extends Base<"block.wlv2-faq">,
     WLV2FAQProps {}
+export interface SHV2Hero
+  extends Base<"block.shv2-hero">,
+    SHV2HeroProps {}
+export interface SHV2Benefits
+  extends Base<"block.shv2-benefits">,
+    SHV2BenefitsProps {}
+export interface SHV2Comparison
+  extends Base<"block.shv2-comparison">,
+    SHV2ComparisonProps {}
 
 export type Component =
   | HeroAnimatedPhrases
@@ -252,7 +267,10 @@ export type Component =
   | WLV2Process
   | WLV2GLP1Benefits
   | WLV2Comparison
-  | WLV2FAQ;
+  | WLV2FAQ
+  | SHV2Hero
+  | SHV2Benefits
+  | SHV2Comparison;
 
 export interface ProductCategory {
   id: number;

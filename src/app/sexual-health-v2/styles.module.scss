@@ -1,0 +1,416 @@
+// Color palette
+$color-brown-dark: #463028;
+$color-brown-mid: #705246;
+$color-brown-text: #32231d;
+$color-gold: #ae966d;
+$color-bg-warm: #fff9ef;
+$color-white: #ffffff;
+$color-gray-light: #f8f9fa;
+
+// Root wrapper
+.shv2 {
+  font-family: var(--font-basic), sans-serif;
+  color: $color-brown-text;
+  background-color: $color-white;
+
+  // Hero section
+  &__hero {
+    display: flex;
+    justify-content: space-between;
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+    background-color: $color-white;
+    align-items: center;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    margin-top: 50px;
+    margin-bottom: 125px;
+  }
+
+  &__hero-content {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    max-width: calc(50% - 20px);
+  }
+
+  &__hero-meta {
+    display: flex;
+    column-gap: 7px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  &__hero-ratings {
+    display: flex;
+    column-gap: 4px;
+  }
+  &__hero-ratings-number {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c2c2c;
+  }
+  &__hero-reviews {
+    color: #8B8B8B;
+    font-size: 14px;
+  }
+
+  &__hero-headline {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    margin-bottom: 20px;
+  }
+
+  &__hero-subtext {
+    font-size: 20px;
+    line-height: 1.6;
+    color: $color-brown-text;
+    max-width: 460px;
+    margin-bottom: 18px;
+  }
+
+  &__hero-price-container {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  &__hero-price {
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-brown-text;
+  }
+
+  &__hero-payment-providers {
+    display: flex;
+    column-gap: 10px;
+    transform: translateY(5px);
+    margin-bottom: 20px;
+  }
+
+  &__hero-price-number {
+    font-family: "Plus Jakarta Sans";
+    color: #000;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: -0.76px;
+    transform: translateY(5px);
+    display: inline-block;
+  }
+
+  &__hero-payment-tag {
+    padding: 8px 6px;
+    border-radius: 7px;
+    background: #f0f0f0;
+    font-size: 10px;
+    color: #000;
+    font-weight: 500;
+  }
+
+  &__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  &__checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 500;
+    color: $color-brown-text;
+  }
+
+  &__hero-cta {
+    background-color: $color-brown-dark;
+    color: $color-white;
+    padding: 12px 10px;
+    font-size: 18px;
+    font-weight: 600;
+    min-width: 200px;
+    display: inline-flex;
+    justify-content: center;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: $color-brown-mid;
+    }
+
+    border-radius: 84px;
+    background: linear-gradient(180deg, #291E1A 0%, #000 100%);
+  }
+
+  &__hero-image {
+    display: flex;
+    width: 575px;
+    max-width: calc(50% - 20px);
+    position: relative;
+    padding-bottom: 120px;
+    background-color: #f3e9df;
+    border-radius: 20px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+  }
+  &__hero-image-overlay {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  &__hero-image-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #AD8D71;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  &__hero-image-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: #502C21;
+  }
+
+  // Benefits section
+  &__benefits {
+    background-color: #877774;
+    position: relative;
+    padding-top: 60px;
+    @media (max-width: 575px) {
+      padding-top: 0;
+    }
+  }
+  &__benefits-header {
+    position: absolute;
+    z-index: 2;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 12px;
+    width: 600px;
+    max-width: calc(100% - 34px);
+    @media (max-width: 575px) {
+      top: 40px;
+    }
+  }
+  &__benefits-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #FFF;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  &__benefits-description {
+    font-size: 16px;
+    color: #FFEBD6;
+    font-weight: 400;
+  }
+  &__benefits-image-container {
+    position: relative;
+    z-index: 1;
+    width: 300px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    @media (max-width: 575px) {
+      width: 100%;
+    }
+    img {
+      max-height: 100%;
+    }
+  }
+
+  &__comparison {
+    width: 800px;
+    max-width: calc(100% - 40px);
+    margin: 30px auto;
+  }
+  &__comparison-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 24px;
+    margin-bottom: 20px;
+  }
+  &__comparison-heading {
+    font-size: 24px;
+    color: #000;
+    font-weight: 600;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  &__comparison-description {
+    font-size: 15px;
+    color: #502C21;
+    font-weight: 500;
+  }
+  &__comparison-rows {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+  }
+  &__comparison-row {
+    border-radius: 14px;
+    background-color: #F2E9DF;
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    padding: 20px;
+  }
+  &__comparison-row-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+  }
+  &__comparison-row-title {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #32231D;
+  }
+  &__comparison-row-description {
+    font-size: 12px;
+    font-weight: 400;
+    color: #502C21;
+  }
+  &__comparison-footer {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #502C21;
+    text-align: center;
+  }
+
+  &__footer {
+    width: 1340px;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+    margin-bottom: 25px;
+    position: relative;
+    border-radius: 40px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+      linear-gradient(0deg, #8F624B 0%, #4D3529 100%);
+    color: $color-white;
+    padding-top: 440px;
+  }
+}
+
+// =========================================
+// Responsive — Tablet (≤ 1100px)
+// =========================================
+@media (max-width: 1100px) {
+  .wlv2 {
+    &__footer {
+      padding-top: 200px;
+    }
+  }
+}
+
+// =========================================
+// Responsive — Mobile (≤ 768px)
+// =========================================
+@media (max-width: 768px) {
+  .shv2 {
+
+    // ── Hero ────────────────────────────
+    &__hero {
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+      padding: 0 16px;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      gap: 24px;
+    }
+
+    &__hero-content {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    &__hero-headline {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    &__hero-subtext {
+      font-size: 16px;
+      max-width: 100%;
+      margin-bottom: 12px;
+    }
+
+    &__hero-price-container {
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    &__hero-price-number {
+      font-size: 32px;
+    }
+
+    &__checklist {
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    &__checklist-item {
+      font-size: 14px;
+    }
+
+    &__hero-cta {
+      width: 100%;
+      align-self: stretch;
+      font-size: 16px;
+    }
+
+    &__hero-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      padding-bottom: 80px;
+      background-color: #f3e9df;
+
+      img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+    }
+
+    &__footer {
+      width: calc(100% - 32px);
+      padding-top: 120px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+  }
+}

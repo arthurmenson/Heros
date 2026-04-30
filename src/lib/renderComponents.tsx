@@ -32,6 +32,9 @@ import WLV2Process from "@/components/system/WLV2Process";
 import WLV2GLP1Benefits from "@/components/system/WLV2GLP1Benefits";
 import WLV2Comparison from "@/components/system/WLV2Comparison";
 import WLV2FAQ from "@/components/system/WLV2FAQ";
+import SHV2Hero from "@/components/system/SHV2Hero";
+import SHV2Benefits from "@/components/system/SHV2Benefits";
+import SHV2Comparison from "@/components/system/SHV2Comparison";
 
 function renderComponent(component: Component, i: number) {
   let RenderComponent: React.ElementType;
@@ -132,6 +135,15 @@ function renderComponent(component: Component, i: number) {
       break;
     case "block.wlv2-faq":
       RenderComponent = WLV2FAQ;
+      break;
+    case "block.shv2-hero":
+      RenderComponent = SHV2Hero;
+      break;
+    case "block.shv2-benefits":
+      RenderComponent = SHV2Benefits;
+      break;
+    case "block.shv2-comparison":
+      RenderComponent = SHV2Comparison;
       break;
     default:
       return null;
