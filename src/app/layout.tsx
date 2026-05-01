@@ -7,8 +7,13 @@ import type { GlobalProps } from "@/types";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
 import ConditionalWrapper from "@/components/system/ConditionalWrapper";
-import { generateMetadata as generateSEOMetadata, generateOrganizationStructuredData, StructuredData } from "@/lib/seo";
-import { GoogleTagManager } from '@next/third-parties/google'
+import IntercomClient from "@/components/system/IntercomClient";
+import {
+  generateMetadata as generateSEOMetadata,
+  generateOrganizationStructuredData,
+  StructuredData,
+} from "@/lib/seo";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const basic = Rethink_Sans({
   subsets: ["latin"],
@@ -24,7 +29,13 @@ const heading = localFont({
 export const metadata: Metadata = generateSEOMetadata({
   title: "Fix the skin Personalized. Powerful.",
   description: "All science. No shame. All HEROS.",
-  keywords: ["personalized healthcare", "medical treatments", "skincare", "health solutions", "HEROS"],
+  keywords: [
+    "personalized healthcare",
+    "medical treatments",
+    "skincare",
+    "health solutions",
+    "HEROS",
+  ],
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://heros.com",
   type: "website",
 });
@@ -47,7 +58,7 @@ async function getGlobalData() {
 }
 
 // Force static generation for the layout
-export const dynamic = 'force-static';
+export const dynamic = "force-static";
 
 export default async function RootLayout({
   children,
@@ -66,6 +77,7 @@ export default async function RootLayout({
       {/* Include the GTM component in the head or body */}
       <GoogleTagManager gtmId="GTM-KLCMBDG5" />
       <body className="antialiased">
+        <IntercomClient />
         <ConditionalWrapper
           header={<Header header={global.header} />}
           footer={<Footer footer={global.footer} />}
