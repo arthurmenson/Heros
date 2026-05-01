@@ -7,13 +7,13 @@ import type { GlobalProps } from "@/types";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
 import ConditionalWrapper from "@/components/system/ConditionalWrapper";
-import IntercomClient from "@/components/system/IntercomClient";
 import {
   generateMetadata as generateSEOMetadata,
   generateOrganizationStructuredData,
   StructuredData,
 } from "@/lib/seo";
 import { GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 
 const basic = Rethink_Sans({
   subsets: ["latin"],
@@ -77,13 +77,18 @@ export default async function RootLayout({
       {/* Include the GTM component in the head or body */}
       <GoogleTagManager gtmId="GTM-KLCMBDG5" />
       <body className="antialiased">
-        <IntercomClient />
         <ConditionalWrapper
           header={<Header header={global.header} />}
           footer={<Footer footer={global.footer} />}
         >
           {children}
         </ConditionalWrapper>
+        <Script
+          src="https://beta.leadconnectorhq.com/loader.js"
+          strategy="afterInteractive" // or "lazyOnload"
+          data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="69f4ec6b5ec722d7c2ce64c4"
+        />
       </body>
     </html>
   );
