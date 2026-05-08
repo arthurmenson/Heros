@@ -32,6 +32,15 @@ export default function WLV4PaymentInfo({
   others_description,
   button,
 }: WLV4PaymentInfoProps) {
+  let className = "";
+  let hovers = "";
+  let innerClassname = "";
+
+  className =
+    "w-full flex items-center gap-2 text-black text-xs md:text-sm px-0.5 py-0.5 rounded-full transition-transform duration-325 bg-linear-to-b from-[#FDD4A3] via-[#FB6FEC] via-[#FB6FEC] via-[#90DCF7] via-[#90DCF7] to-[#C7E9AB]";
+  hovers = "hover:-translate-y-0.5";
+  innerClassname =
+    "w-full bg-white rounded-full px-6 py-2 flex items-center justify-center";
   return (
     <section className={styles["wlv4__payment-info"]}>
       <h2 className={styles["wlv4__payment-info-title"]}>
@@ -101,12 +110,12 @@ export default function WLV4PaymentInfo({
       {button && (
         <div className={styles["wlv4__payment-info-cta-row"]}>
           <Link
-            className={styles["wlv4__payment-info-cta-button"]}
+            className={className.concat(" ", hovers)}
             href={button.href}
             target={button.target ?? "_blank"}
             rel="noopener noreferrer"
           >
-            {button.text}
+            <span className={innerClassname}>{button.text}</span>
           </Link>
         </div>
       )}

@@ -37,6 +37,12 @@ export default function WLV4Hero({
           />
         )}
 
+        {image && (
+          <div className={styles["wlv4__hero-mobile-image"]}>
+            <StrapiImage {...image} width={600} height={480} />
+          </div>
+        )}
+
         {button && (
           <Link
             className={styles["wlv4__hero-cta"]}
