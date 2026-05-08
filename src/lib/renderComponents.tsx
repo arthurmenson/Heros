@@ -35,6 +35,11 @@ import WLV2FAQ from "@/components/system/WLV2FAQ";
 import SHV2Hero from "@/components/system/SHV2Hero";
 import SHV2Benefits from "@/components/system/SHV2Benefits";
 import SHV2Comparison from "@/components/system/SHV2Comparison";
+import WLV4Hero from "@/components/system/WLV4Hero";
+import WLV4PaymentInfo from "@/components/system/WLV4PaymentInfo";
+import WLV4BannerCta from "@/components/system/WLV4BannerCta";
+import WLV4Map from "@/components/system/WLV4Map";
+import WLV4HowItWorks from "@/components/system/WLV4HowItWorks";
 
 function renderComponent(component: Component, i: number) {
   let RenderComponent: React.ElementType;
@@ -124,6 +129,13 @@ function renderComponent(component: Component, i: number) {
     case "block.wlv2-hero":
       RenderComponent = WLV2Hero;
       break;
+    case "block.wlv-4-payment-info":
+      RenderComponent = WLV4PaymentInfo;
+      break;
+      break;
+    case "block.wlv-4-map":
+      RenderComponent = WLV4Map;
+      break;
     case "block.wlv2-process":
       RenderComponent = WLV2Process;
       break;
@@ -144,6 +156,18 @@ function renderComponent(component: Component, i: number) {
       break;
     case "block.shv2-comparison":
       RenderComponent = SHV2Comparison;
+      break;
+    case "block.shv2-comparison":
+      RenderComponent = SHV2Comparison;
+      break;
+    case "block.wlv4-hero":
+      RenderComponent = WLV4Hero;
+      break;
+    case "block.wlv-4-how-it-works":
+      RenderComponent = WLV4HowItWorks;
+      break;
+    case "block.wlv-4-banner-cta":
+      RenderComponent = WLV4BannerCta;
       break;
     default:
       return null;

@@ -32,6 +32,8 @@ import { WLV2FAQProps } from "@/components/system/WLV2FAQ";
 import { SHV2HeroProps } from "@/components/system/SHV2Hero";
 import { SHV2BenefitsProps } from "@/components/system/SHV2Benefits";
 import { SHV2ComparisonProps } from "@/components/system/SHV2Comparison";
+import { WLV4HeroProps } from "@/components/system/WLV4Hero";
+import { WLV4BannerCtaProps } from "@/components/system/WLV4BannerCta";
 
 // Header Types
 export interface MarqueeItem {
@@ -128,7 +130,10 @@ export type ComponentType =
   | "block.wlv2-faq"
   | "block.shv2-hero"
   | "block.shv2-benefits"
-  | "block.shv2-comparison";
+  | "block.shv2-comparison"
+  | "block.wlv4-hero"
+  | "block.wlv-4-payment-info"
+  | "block.wlv-4-banner-cta";
 
 interface Base<T extends ComponentType> {
   __component: T;
@@ -234,6 +239,30 @@ export interface SHV2Benefits
 export interface SHV2Comparison
   extends Base<"block.shv2-comparison">,
     SHV2ComparisonProps {}
+export interface WLV4Hero
+  extends Base<"block.wlv4-hero">,
+    WLV4HeroProps {}
+export interface WLV4PaymentInfo
+  extends Base<"block.wlv-4-payment-info">,
+    WLV4PaymentInfoProps {}
+export interface WLV4BannerCta
+  extends Base<"block.wlv-4-banner-cta">,
+    WLV4BannerCtaProps {}
+
+export interface WLV4PaymentInfoProps {
+  title?: string;
+  plan_title?: string;
+  plan_monthly_price?: string;
+  plan_total?: string;
+  financing_title?: string;
+  financing_icons?: Image[];
+  comparison_title?: string;
+  heros_price?: string;
+  heros_description?: string;
+  others_price?: string;
+  others_description?: string;
+  button?: ButtonLink | null;
+}
 
 export type Component =
   | HeroAnimatedPhrases
@@ -270,7 +299,10 @@ export type Component =
   | WLV2FAQ
   | SHV2Hero
   | SHV2Benefits
-  | SHV2Comparison;
+  | SHV2Comparison
+  | WLV4Hero
+  | WLV4PaymentInfo
+  | WLV4BannerCta;
 
 export interface ProductCategory {
   id: number;
