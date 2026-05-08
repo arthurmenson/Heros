@@ -115,14 +115,14 @@ export default function MobileBMI({
                 <path
                   d="M15 115 A100 100 0 0 1 215 115"
                   fill="none"
-                  stroke="#79D1C4"
+                  stroke="#9A7C61"
                   strokeWidth="20"
                   strokeLinecap="round"
                 />
                 <path
                   d="M15 115 A100 100 0 0 1 215 115"
                   fill="none"
-                  stroke="#0E8279"
+                  stroke="#E6B591"
                   strokeWidth="20"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -219,7 +219,7 @@ export default function MobileBMI({
           viewport={{ once: true, amount: 0.2 }}
           className="w-full mt-8"
         >
-          <div className="bg-[#ADC9C4] rounded-3xl p-6 pb-14 relative overflow-hidden shadow-md">
+          <div className="bg-[#FFDCA7] rounded-3xl p-6 pb-14 relative overflow-hidden shadow-md">
             <motion.div
               variants={headerContainer}
               initial="hidden"

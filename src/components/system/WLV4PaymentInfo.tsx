@@ -34,19 +34,22 @@ export default function WLV4PaymentInfo({
 }: WLV4PaymentInfoProps) {
   return (
     <section className={styles["wlv4__payment-info"]}>
+      <h2 className={styles["wlv4__payment-info-title"]}>
+        {title}
+      </h2>
       <div className={styles["wlv4__payment-info-card"]}>
         <div className={styles["wlv4__payment-info-card-left"]}>
           {plan_title && <div className={styles["wlv4__payment-info-plan-title"]}>{plan_title}</div>}
+        </div>
+
+        <div className={styles["wlv4__payment-info-card-right"]}>
           {plan_monthly_price && (
             <div className={styles["wlv4__payment-info-price"]}>
               <span className={styles["wlv4__payment-info-price-amount"]}>{plan_monthly_price}</span>
               <span className={styles["wlv4__payment-info-price-per"]}> per month</span>
             </div>
           )}
-        </div>
-
-        <div className={styles["wlv4__payment-info-card-right"]}>
-          {plan_total && <div className={styles["wlv4__payment-info-total"]}>Just {plan_total} total</div>}
+          {plan_total && <div className={styles["wlv4__payment-info-total"]}>Just <strong>{plan_total}</strong> total</div>}
         </div>
       </div>
 
@@ -68,7 +71,10 @@ export default function WLV4PaymentInfo({
       <div className={styles["wlv4__payment-info-comparison-grid"]}>
         <div className={styles["wlv4__payment-info-comparison-card"]}>
           <div className={styles["wlv4__payment-info-comparison-card-header"]}>Heros</div>
-          <div className={styles["wlv4__payment-info-comparison-card-price"]}>{heros_price}</div>
+          <div className={styles["wlv4__payment-info-comparison-card-price"]}>
+            {heros_price}
+            <span className={styles["wlv4__payment-info-comparison-card-price-per"]}>/month</span>
+          </div>
           {heros_description && (
             <div
               className={styles["wlv4__payment-info-comparison-card-desc"]}
@@ -79,7 +85,10 @@ export default function WLV4PaymentInfo({
 
         <div className={`${styles["wlv4__payment-info-comparison-card"]} ${styles["wlv4__payment-info-comparison-card--muted"]}`}>
           <div className={styles["wlv4__payment-info-comparison-card-header"]}>Others</div>
-          <div className={styles["wlv4__payment-info-comparison-card-price-muted"]}>{others_price}</div>
+          <div className={styles["wlv4__payment-info-comparison-card-price-muted"]}>
+            {others_price}
+            <span className={styles["wlv4__payment-info-comparison-card-price-per"]}>/month</span>
+          </div>
           {others_description && (
             <div
               className={styles["wlv4__payment-info-comparison-card-desc"]}

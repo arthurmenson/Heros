@@ -27,33 +27,35 @@ export default function WLV4BannerCta({
           </div>
         )}
 
-        <div className={styles["wlv4__banner-cta-content"]}>
-          {icon && (
-            <div className={styles["wlv4__banner-cta-icon"]}>
-              <StrapiImage {...icon} width={34} height={34} />
+        <div className={styles["wlv4__banner-cta-content-container"]}>
+          <div className={styles["wlv4__banner-cta-content"]}>
+            {icon && (
+              <div className={styles["wlv4__banner-cta-icon"]}>
+                <StrapiImage {...icon} width={34} height={34} />
+              </div>
+            )}
+
+            <div className={styles["wlv4__banner-cta-body"]}>
+              {title && (
+                <div className={styles["wlv4__banner-cta-title"]}>{title}</div>
+              )}
+              {description && (
+                <div className={styles["wlv4__banner-cta-description"]}>{description}</div>
+              )}
             </div>
-          )}
-
-          <div className={styles["wlv4__banner-cta-body"]}>
-            {title && (
-              <div className={styles["wlv4__banner-cta-title"]}>{title}</div>
-            )}
-            {description && (
-              <div className={styles["wlv4__banner-cta-description"]}>{description}</div>
-            )}
           </div>
-        </div>
 
-        {button && (
-          <Link
-            href={button.href}
-            target={button.target ?? "_self"}
-            rel="noopener noreferrer"
-            className={styles["wlv4__banner-cta-button"]}
-          >
-            {button.text}
-          </Link>
-        )}
+          {button && (
+            <Link
+              href={button.href}
+              target={button.target ?? "_self"}
+              rel="noopener noreferrer"
+              className={styles["wlv4__banner-cta-button"]}
+            >
+              {button.text}
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );
