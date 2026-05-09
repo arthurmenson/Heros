@@ -16,7 +16,7 @@ export interface ZepBoundProps {
 export default function ZepBound({ title, subtitle, description, image, button, footer_text }: ZepBoundProps) {
   return (
     <section className={styles["wlv4__zepbound"]}>
-      <div className="bg-[#FFDCA7] rounded-3xl p-6 pb-[130px] relative overflow-hidden shadow-md">
+      <div className="bg-[#FFDCA7] rounded-3xl p-3 pt-6 pb-[160px] relative overflow-hidden shadow-md">
         <div className="text-center relative z-[3]">
           <h3
             className="text-[32px] font-semibold leading-tight text-white"
@@ -35,25 +35,27 @@ export default function ZepBound({ title, subtitle, description, image, button, 
               <StrapiImage
                 url={image.url}
                 alternativeText={image.alternativeText}
-                className="w-[100px] h-auto drop-shadow-md"
+                className={styles["zepbound__image"]}
               />
-              <p className="text-[24px] color-[#000000] w-[160px] leading-[1.1]">
+              <p className={styles["zepbound__description"]}>
                 {description}
               </p>
             </div>
           )}
-          <div className="absolute left-1/2 -translate-x-1/2 translate-y-[120px] flex flex-col items-center bottom-1">
+          <div className="absolute left-1/2 -translate-x-1/2 translate-y-[150px] flex flex-col items-center bottom-1">
             {button && (
               <Link
                 href={button.href}
                 target={button.target}
-                className="bg-black text-white px-5 py-2 rounded-full text-[15px] flex items-center gap-2 whitespace-nowrap"
+                className={styles["zepbound__cta"]}
               >
                 {button.text}
               </Link>
             )}
             {footer_text && (
-              <h4 className="text-[12px] font-normal text-[#1E293B] mt-6">{footer_text}</h4>
+              <span className={styles["zepbound__footer-text"]}>
+                {footer_text}
+              </span>
             )}
           </div>
         </div>

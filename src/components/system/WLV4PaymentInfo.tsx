@@ -43,31 +43,47 @@ export default function WLV4PaymentInfo({
     "w-full bg-white rounded-full px-6 py-2 flex items-center justify-center";
   return (
     <section className={styles["wlv4__payment-info"]}>
-      <h2 className={styles["wlv4__payment-info-title"]}>
-        {title}
-      </h2>
+      <h2 className={styles["wlv4__payment-info-title"]}>{title}</h2>
       <div className={styles["wlv4__payment-info-card"]}>
         <div className={styles["wlv4__payment-info-card-left"]}>
-          {plan_title && <div className={styles["wlv4__payment-info-plan-title"]}>{plan_title}</div>}
+          {plan_title && (
+            <div className={styles["wlv4__payment-info-plan-title"]}>
+              {plan_title}
+            </div>
+          )}
         </div>
 
         <div className={styles["wlv4__payment-info-card-right"]}>
           {plan_monthly_price && (
             <div className={styles["wlv4__payment-info-price"]}>
-              <span className={styles["wlv4__payment-info-price-amount"]}>{plan_monthly_price}</span>
-              <span className={styles["wlv4__payment-info-price-per"]}> per month</span>
+              <span className={styles["wlv4__payment-info-price-amount"]}>
+                {plan_monthly_price}
+              </span>
+              <span className={styles["wlv4__payment-info-price-per"]}>
+                {" "}
+                per month
+              </span>
             </div>
           )}
-          {plan_total && <div className={styles["wlv4__payment-info-total"]}>Just <strong>{plan_total}</strong> total</div>}
+          {plan_total && (
+            <div className={styles["wlv4__payment-info-total"]}>
+              Just <strong>{plan_total}</strong> total
+            </div>
+          )}
         </div>
       </div>
 
       {financing_title && (
         <div className={styles["wlv4__payment-info-financing-row"]}>
-          <div className={styles["wlv4__payment-info-financing-title"]}>{financing_title}</div>
+          <div className={styles["wlv4__payment-info-financing-title"]}>
+            {financing_title}
+          </div>
           <div className={styles["wlv4__payment-info-financing-icons"]}>
             {financing_icons?.map((icon) => (
-              <div key={icon.id} className={styles["wlv4__payment-info-financing-icon"]}>
+              <div
+                key={icon.id}
+                className={styles["wlv4__payment-info-financing-icon"]}
+              >
                 <StrapiImage {...icon} width={28} height={28} />
               </div>
             ))}
@@ -75,14 +91,24 @@ export default function WLV4PaymentInfo({
         </div>
       )}
 
-      {comparison_title && <h3 className={styles["wlv4__payment-info-comparison-title"]}>{comparison_title}</h3>}
+      {comparison_title && (
+        <h3 className={styles["wlv4__payment-info-comparison-title"]}>
+          {comparison_title}
+        </h3>
+      )}
 
       <div className={styles["wlv4__payment-info-comparison-grid"]}>
         <div className={styles["wlv4__payment-info-comparison-card"]}>
-          <div className={styles["wlv4__payment-info-comparison-card-header"]}>Heros</div>
+          <div className={styles["wlv4__payment-info-comparison-card-header"]}>
+            Heros
+          </div>
           <div className={styles["wlv4__payment-info-comparison-card-price"]}>
             {heros_price}
-            <span className={styles["wlv4__payment-info-comparison-card-price-per"]}>/month</span>
+            <span
+              className={styles["wlv4__payment-info-comparison-card-price-per"]}
+            >
+              /month
+            </span>
           </div>
           {heros_description && (
             <div
@@ -92,11 +118,21 @@ export default function WLV4PaymentInfo({
           )}
         </div>
 
-        <div className={`${styles["wlv4__payment-info-comparison-card"]} ${styles["wlv4__payment-info-comparison-card--muted"]}`}>
-          <div className={styles["wlv4__payment-info-comparison-card-header"]}>Others</div>
-          <div className={styles["wlv4__payment-info-comparison-card-price-muted"]}>
+        <div
+          className={`${styles["wlv4__payment-info-comparison-card"]} ${styles["wlv4__payment-info-comparison-card--muted"]}`}
+        >
+          <div className={styles["wlv4__payment-info-comparison-card-header"]}>
+            Others
+          </div>
+          <div
+            className={styles["wlv4__payment-info-comparison-card-price-muted"]}
+          >
             {others_price}
-            <span className={styles["wlv4__payment-info-comparison-card-price-per"]}>/month</span>
+            <span
+              className={styles["wlv4__payment-info-comparison-card-price-per"]}
+            >
+              /month
+            </span>
           </div>
           {others_description && (
             <div
@@ -110,12 +146,13 @@ export default function WLV4PaymentInfo({
       {button && (
         <div className={styles["wlv4__payment-info-cta-row"]}>
           <Link
-            className={className.concat(" ", hovers)}
+            className={styles["wlv4__payment-info-cta"]}
             href={button.href}
             target={button.target ?? "_blank"}
             rel="noopener noreferrer"
           >
-            <span className={innerClassname}>{button.text}</span>
+            <div className={styles["wlv4__payment-info-cta-bg"]}></div>
+            <span className={styles["wlv4__payment-info-cta-text"]}>{button.text}</span>
           </Link>
         </div>
       )}
