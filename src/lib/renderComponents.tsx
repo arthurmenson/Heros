@@ -40,6 +40,8 @@ import WLV4PaymentInfo from "@/components/system/WLV4PaymentInfo";
 import WLV4BannerCta from "@/components/system/WLV4BannerCta";
 import WLV4Map from "@/components/system/WLV4Map";
 import WLV4HowItWorks from "@/components/system/WLV4HowItWorks";
+import Zepbound from "@/components/system/Zepbound";
+import WLV4BMI from "@/components/system/WLV4BMI";
 
 function renderComponent(component: Component, i: number) {
   let RenderComponent: React.ElementType;
@@ -132,7 +134,6 @@ function renderComponent(component: Component, i: number) {
     case "block.wlv-4-payment-info":
       RenderComponent = WLV4PaymentInfo;
       break;
-      break;
     case "block.wlv-4-map":
       RenderComponent = WLV4Map;
       break;
@@ -157,9 +158,6 @@ function renderComponent(component: Component, i: number) {
     case "block.shv2-comparison":
       RenderComponent = SHV2Comparison;
       break;
-    case "block.shv2-comparison":
-      RenderComponent = SHV2Comparison;
-      break;
     case "block.wlv4-hero":
       RenderComponent = WLV4Hero;
       break;
@@ -168,6 +166,12 @@ function renderComponent(component: Component, i: number) {
       break;
     case "block.wlv-4-banner-cta":
       RenderComponent = WLV4BannerCta;
+      break;
+    case "block.zepbound-section":
+      RenderComponent = Zepbound;
+      break;
+    case "block.wlv4-bmi":
+      RenderComponent = WLV4BMI;
       break;
     default:
       return null;
