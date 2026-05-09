@@ -10,21 +10,24 @@ export interface ZepBoundProps {
   description: string;
   image: ImageType;
   button: ButtonLink;
+  footer_text: string;
 }
 
-export default function ZepBound({ title, subtitle, description, image, button }: ZepBoundProps) {
+export default function ZepBound({ title, subtitle, description, image, button, footer_text }: ZepBoundProps) {
   return (
     <section className={styles["wlv4__zepbound"]}>
-      <div className="bg-[#FFDCA7] rounded-3xl p-6 pb-20 relative overflow-hidden shadow-md">
+      <div className="bg-[#FFDCA7] rounded-3xl p-6 pb-[130px] relative overflow-hidden shadow-md">
         <div className="text-center relative z-[3]">
           <h3
             className="text-[32px] font-semibold leading-tight text-white"
             dangerouslySetInnerHTML={{ __html: title }}
           ></h3>
-          <h3
-            className="mt-8 text-[36px] font-bold text-black leading-tight"
-            dangerouslySetInnerHTML={{ __html: subtitle }}
-          ></h3>
+          {subtitle && (
+            <h3
+              className="mt-8 text-[36px] font-bold text-black leading-tight"
+              dangerouslySetInnerHTML={{ __html: subtitle }}
+            ></h3>
+          )}
         </div>
         <div className="flex justify-between items-end mt-10 relative z-[2]">
           {image && (
@@ -39,7 +42,7 @@ export default function ZepBound({ title, subtitle, description, image, button }
               </p>
             </div>
           )}
-          <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center bottom-8">
+          <div className="absolute left-1/2 -translate-x-1/2 translate-y-[120px] flex flex-col items-center bottom-1">
             {button && (
               <Link
                 href={button.href}
@@ -48,6 +51,9 @@ export default function ZepBound({ title, subtitle, description, image, button }
               >
                 {button.text}
               </Link>
+            )}
+            {footer_text && (
+              <h4 className="text-[12px] font-normal text-[#1E293B] mt-6">{footer_text}</h4>
             )}
           </div>
         </div>

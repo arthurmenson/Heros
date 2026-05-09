@@ -10,18 +10,19 @@
   }
 
   &-headline {
-    font-size: 2.25rem;
+    font-size: 32px;
     line-height: 1.05;
     color: #7b3f7b;
-    /* purple headline similar to design */
     font-weight: 700;
     margin: 0 0 1rem 0;
   }
 
   &-subtext {
-    font-size: 1.125rem;
-    color: #111111;
+    font-size: 20px;
+    color: #000;
+    font-weight: 500;
     margin-bottom: 1.5rem;
+    font-family: 'heading', sans-serif;
   }
 
   &-cta {
@@ -33,8 +34,9 @@
     padding: 0.9rem 1.6rem;
     border-radius: 999px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 400;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-size: 16px;
 
     @media (max-width: 768px) {
       width: 100%;
