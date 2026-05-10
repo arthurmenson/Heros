@@ -1127,7 +1127,7 @@
 }
 
 .wlv4__footer {
-  width: 100%;
+  width: 1290px;
   max-width: calc(100% - 40px);
   margin: 0 auto;
   padding: 20px;
@@ -1138,6 +1138,8 @@
   flex-direction: column;
   row-gap: 30px;
   position: relative;
+  margin-top: 40px;
+  margin-bottom: 20px;
   @media (min-width: 1024px) {
     padding: 50px;
     padding-bottom: 110px;
