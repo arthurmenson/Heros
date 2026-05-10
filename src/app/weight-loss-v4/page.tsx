@@ -33,100 +33,102 @@ function WLV3Header() {
 function FooterWLV4() {
   return (
     <footer className={wlv4Styles['wlv4__footer']}>
-      <div className={wlv4Styles['wlv4__footer-main-container']}>
-        <div className={wlv4Styles['wlv4__footer-logos']}>
-          <a
-            className={wlv4Styles['wlv4__footer-legitscript']}
-            href="https://www.legitscript.com/websItes/?checker%20keywords=heroshealth.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      <div className={wlv4Styles['wlv4__footer-contents']}>
+        <div className={wlv4Styles['wlv4__footer-main-container']}>
+          <div className={wlv4Styles['wlv4__footer-logos']}>
+            <a
+              className={wlv4Styles['wlv4__footer-legitscript']}
+              href="https://www.legitscript.com/websItes/?checker%20keywords=heroshealth.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="/certificate.svg"
+                alt="LegitScript"
+                width={100}
+                height={108}
+                loading="lazy"
+              />
+            </a>
             <Image
-              src="/certificate.svg"
-              alt="LegitScript"
-              width={100}
-              height={108}
+              className={wlv4Styles['wlv4__footer-usa']}
+              src="/made-in-usa.png"
+              alt="Made in USA"
+              width={142}
+              height={140}
               loading="lazy"
             />
-          </a>
-          <Image
-            className={wlv4Styles['wlv4__footer-usa']}
-            src="/made-in-usa.png"
-            alt="Made in USA"
-            width={142}
-            height={140}
-            loading="lazy"
-          />
-        </div>
-        <div className={wlv4Styles['wlv4__footer-content']}>
-          Compounded medications are not FDA-approved. The FDA does not verify the safety, effectiveness, or quality of compounded medications. Compounded drugs are prepared by state-licensed pharmacies for individual patients pursuant to a valid prescription. Individual results vary.
-        </div>
-      </div>
-      <div className={wlv4Styles['wlv4__footer-links-container']}>
-        <div className={wlv4Styles['wlv4__footer-links-section']}>
-          <span className={wlv4Styles['wlv4__footer-links-section-title']}>
-            Support
-          </span>
-          <div className={wlv4Styles['wlv4__footer-links']}>
-            <Link href="/contact" className={wlv4Styles['wlv4__footer-link']}>
-              Contact Us
-            </Link>
-            <Link href="/terms-and-conditions" className={wlv4Styles['wlv4__footer-link']}>
-              Returns & Refunds
-            </Link>
-            <Link href="/frequently-asked-questions" className={wlv4Styles['wlv4__footer-link']}>
-              FAQ
-            </Link>
+          </div>
+          <div className={wlv4Styles['wlv4__footer-content']}>
+            Compounded medications are not FDA-approved. The FDA does not verify the safety, effectiveness, or quality of compounded medications. Compounded drugs are prepared by state-licensed pharmacies for individual patients pursuant to a valid prescription. Individual results vary.
           </div>
         </div>
-        <div className={wlv4Styles['wlv4__footer-links-section']}>
-          <span className={wlv4Styles['wlv4__footer-links-section-title']}>
-            Contacts
-          </span>
-          <div className={wlv4Styles['wlv4__footer-links']}>
-            <Link href="mailto:info@heroshealth.com" className={wlv4Styles['wlv4__footer-link']}>
-              Info@heroshealth.com
-            </Link>
-            <div className={wlv4Styles['wlv4__footer-socials']}>
-              <Link
-                className={wlv4Styles['wlv4__footer-social-link']}
-                href="https://www.tiktok.com/@1heroshealth"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/social_tiktok.svg"
-                  alt="TikTok"
-                  width={20}
-                  height={20}
-                />
+        <div className={wlv4Styles['wlv4__footer-links-container']}>
+          <div className={wlv4Styles['wlv4__footer-links-section']}>
+            <span className={wlv4Styles['wlv4__footer-links-section-title']}>
+              Support
+            </span>
+            <div className={wlv4Styles['wlv4__footer-links']}>
+              <Link href="/contact" className={wlv4Styles['wlv4__footer-link']}>
+                Contact Us
               </Link>
-              <Link
-                className={wlv4Styles['wlv4__footer-social-link']}
-                href="https://www.instagram.com/1heroshealth"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/social_ig.svg"
-                  alt="Instagram"
-                  width={20}
-                  height={20}
-                />
+              <Link href="/terms-and-conditions" className={wlv4Styles['wlv4__footer-link']}>
+                Returns & Refunds
               </Link>
-              <Link
-                className={wlv4Styles['wlv4__footer-social-link']}
-                href="https://x.com/1heroshealth"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/social_x.svg"
-                  alt="X"
-                  width={20}
-                  height={20}
-                />
+              <Link href="/frequently-asked-questions" className={wlv4Styles['wlv4__footer-link']}>
+                FAQ
               </Link>
+            </div>
+          </div>
+          <div className={wlv4Styles['wlv4__footer-links-section']}>
+            <span className={wlv4Styles['wlv4__footer-links-section-title']}>
+              Contacts
+            </span>
+            <div className={wlv4Styles['wlv4__footer-links']}>
+              <Link href="mailto:info@heroshealth.com" className={wlv4Styles['wlv4__footer-link']}>
+                Info@heroshealth.com
+              </Link>
+              <div className={wlv4Styles['wlv4__footer-socials']}>
+                <Link
+                  className={wlv4Styles['wlv4__footer-social-link']}
+                  href="https://www.tiktok.com/@1heroshealth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src="/social_tiktok.svg"
+                    alt="TikTok"
+                    width={20}
+                    height={20}
+                  />
+                </Link>
+                <Link
+                  className={wlv4Styles['wlv4__footer-social-link']}
+                  href="https://www.instagram.com/1heroshealth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src="/social_ig.svg"
+                    alt="Instagram"
+                    width={20}
+                    height={20}
+                  />
+                </Link>
+                <Link
+                  className={wlv4Styles['wlv4__footer-social-link']}
+                  href="https://x.com/1heroshealth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src="/social_x.svg"
+                    alt="X"
+                    width={20}
+                    height={20}
+                  />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

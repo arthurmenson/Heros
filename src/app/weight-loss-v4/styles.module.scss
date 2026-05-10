@@ -1138,6 +1138,20 @@
   flex-direction: column;
   row-gap: 30px;
   position: relative;
+  @media (min-width: 1024px) {
+    padding: 50px;
+    padding-bottom: 110px;
+  }
+  &-contents {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 50px;
+    }
+  }
   &-main-container {
     display: flex;
     flex-direction: column;
@@ -1158,6 +1172,9 @@
     font-weight: 600;
     font-size: 11px;
     line-height: 1.4;
+    @media (min-width: 768px) {
+      font-size: 16px;
+    }
   }
   &-links-container {
     display: grid;
