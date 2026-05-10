@@ -1,7 +1,11 @@
+"use client";
+
 import { StrapiImage } from "./StrapiImage";
 import { Image as ImageType } from "@/types";
 import styles from "@/app/weight-loss-v2/styles.module.scss";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { headerContainer, headerItem, stagger, fadePop } from "@/lib/motions";
 
 export interface WLV2ComparisonRow {
   feature: string;
@@ -22,9 +26,7 @@ export default function WLV2Comparison({
   heading,
   herosLogo,
   othersLabel,
-  rows,
-  checkIcon,
-  xIcon,
+  rows
 }: WLV2ComparisonProps) {
   function renderIcon(value: boolean) {
     if (value) {
@@ -55,7 +57,16 @@ export default function WLV2Comparison({
 
   return (
     <section className={styles["wlv2__comparison"]}>
-      <h2 className={styles["wlv2__comparison-heading"]}>{heading}</h2>
+      <motion.div
+        variants={headerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        <motion.h2 className={styles["wlv2__comparison-heading"]} variants={headerItem}>
+          {heading}
+        </motion.h2>
+      </motion.div>
 
       <div className={styles["wlv2__comparison-container"]}>
         <div className={styles["wlv2__comparison-col-headers"]}>
@@ -72,21 +83,21 @@ export default function WLV2Comparison({
           </div>
         </div>
 
-        <div className={styles["wlv2__comparison-table"]}>
+        <motion.div
+          className={styles["wlv2__comparison-table"]}
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {rows?.map((row, idx) => (
-            <div key={idx} className={styles["wlv2__comparison-row"]}>
-              <div className={styles["wlv2__comparison-cell"]}>
-                {row.feature}
-              </div>
-              <div className={styles["wlv2__comparison-cell"]}>
-                {renderIcon(row.heros)}
-              </div>
-              <div className={styles["wlv2__comparison-cell"]}>
-                {renderIcon(row.others)}
-              </div>
-            </div>
+            <motion.div key={idx} variants={fadePop} className={styles["wlv2__comparison-row"]}>
+              <div className={styles["wlv2__comparison-cell"]}>{row.feature}</div>
+              <div className={styles["wlv2__comparison-cell"]}>{renderIcon(row.heros)}</div>
+              <div className={styles["wlv2__comparison-cell"]}>{renderIcon(row.others)}</div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

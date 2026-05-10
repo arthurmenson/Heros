@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { StrapiImage } from "./StrapiImage";
 import { ButtonLink, Image as ImageType } from "@/types";
 import styles from "@/app/weight-loss-v4/styles.module.scss";
+import { motion } from "framer-motion";
+import { headerContainer, headerItem, stagger, fadePop } from "@/lib/motions";
 
 export interface WLV4HeroProps {
   headline?: string;
@@ -27,37 +31,33 @@ export default function WLV4Hero({
     <section className={styles.wlv4__hero}>
       <div className={styles["wlv4__hero-content"]}>
         {headline && (
-          <h1 className={styles["wlv4__hero-headline"]}>{headline}</h1>
+          <motion.h1 variants={headerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={styles["wlv4__hero-headline"]}>
+            <motion.span variants={headerItem}>{headline}</motion.span>
+          </motion.h1>
         )}
 
         {subtext && (
-          <div
-            className={styles["wlv4__hero-subtext"]}
-            dangerouslySetInnerHTML={{ __html: subtext }}
-          />
+          <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__hero-subtext"]} dangerouslySetInnerHTML={{ __html: subtext }} />
         )}
 
         {image && (
-          <div className={styles["wlv4__hero-mobile-image"]}>
+          <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__hero-mobile-image"]}>
             <StrapiImage {...image} width={600} height={480} />
-          </div>
+          </motion.div>
         )}
 
         {button && (
-          <Link
-            className={styles["wlv4__hero-cta"]}
-            href={button.href}
-            target={button.target ?? "_blank"}
-            rel="noopener noreferrer"
-          >
-            {button.text}
-          </Link>
+          <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+            <Link className={styles["wlv4__hero-cta"]} href={button.href} target={button.target ?? "_blank"} rel="noopener noreferrer">
+              {button.text}
+            </Link>
+          </motion.div>
         )}
 
         {features && features.length > 0 && (
-          <ul className={styles["wlv4__hero-features"]}>
+          <motion.ul className={styles["wlv4__hero-features"]} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
             {features.map((item) => (
-              <li key={item.id} className={styles["wlv4__hero-features-item"]}>
+              <motion.li key={item.id} variants={fadePop} className={styles["wlv4__hero-features-item"]}>
                 {item.image && (
                   <div className={styles["wlv4__hero-features-icon"]}>
                     <StrapiImage {...item.image} width={36} height={36} />
@@ -65,20 +65,18 @@ export default function WLV4Hero({
                 )}
                 <div className={styles["wlv4__hero-features-body"]}>
                   <div className={styles["wlv4__hero-features-title"]}>{item.title}</div>
-                  {item.description && (
-                    <div className={styles["wlv4__hero-features-description"]}>{item.description}</div>
-                  )}
+                  {item.description && <div className={styles["wlv4__hero-features-description"]}>{item.description}</div>}
                 </div>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         )}
       </div>
 
       {image && (
-        <div className={styles["wlv4__hero-image"]}>
+        <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__hero-image"]}>
           <StrapiImage {...image} width={600} height={480} />
-        </div>
+        </motion.div>
       )}
     </section>
   );

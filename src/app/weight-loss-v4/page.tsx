@@ -3,7 +3,7 @@ import Image from "next/image";
 import styles from "../weight-loss-v2/styles.module.scss";
 import wlv4Styles from "../weight-loss-v4/styles.module.scss";
 import { BASE_URL, Token } from "@/var/cms";
-import type { GlobalProps, DynamicData } from "@/types";
+import type { DynamicData } from "@/types";
 import renderComponents from "@/lib/renderComponents";
 import Link from "next/link";
 
@@ -153,13 +153,7 @@ export default async function WLV3Page() {
     Authorization: `Bearer ${Token}`,
   };
 
-  const [globalRes, pageRes] = await Promise.all([
-    fetch(`${BASE_URL}/api/global`, {
-      method: "GET",
-      headers,
-      cache: "force-cache",
-      next: { revalidate: 3600 },
-    }),
+  const [pageRes] = await Promise.all([
     fetch(`${BASE_URL}/api/weight-loss-v4`, {
       method: "GET",
       headers,

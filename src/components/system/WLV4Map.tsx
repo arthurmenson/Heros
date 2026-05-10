@@ -1,6 +1,10 @@
+"use client";
+
 import { StrapiImage } from "./StrapiImage";
 import styles from "@/app/weight-loss-v4/styles.module.scss";
 import { Image as ImageType } from "@/types";
+import { motion } from "framer-motion";
+import { headerContainer, headerItem, stagger, fadePop } from "@/lib/motions";
 
 export interface WLV4MapProps {
   tag?: string;
@@ -24,65 +28,43 @@ export default function WLV4Map({
   return (
     <section className={styles.wlv4__map}>
       <div className={styles["wlv4__map-content"]}>
-        {tag && (
-          <div className={styles["wlv4__map-badge"]}>
-            {tag}
-          </div>
-        )}
+        {tag && <motion.div variants={headerItem} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={styles["wlv4__map-badge"]}>{tag}</motion.div>}
 
-        {title && (
-          <h2 
-            className={styles["wlv4__map-headline"]} 
-            dangerouslySetInnerHTML={{ __html: title }} 
-          />
-        )}
+        {title && <motion.h2 variants={headerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={styles["wlv4__map-headline"]} dangerouslySetInnerHTML={{ __html: title }} />}
 
-        {description && (
-          <div
-            className={styles["wlv4__map-subtext"]}
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
-        )}
+        {description && <motion.div variants={headerItem} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={styles["wlv4__map-subtext"]} dangerouslySetInnerHTML={{ __html: description }} />}
 
         <div className={styles["wlv4__map-card"]}>
           <div className={styles["wlv4__map-card-header"]}>
-            <div className={styles["wlv4__map-card-title"]}>
-              PHARMACY NETWORK
-            </div>
-            {active && (
-              <div className={styles["wlv4__map-card-active"]}>
-                {active}
-              </div>
-            )}
+            <div className={styles["wlv4__map-card-title"]}>PHARMACY NETWORK</div>
+            {active && <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__map-card-active"]}>{active}</motion.div>}
           </div>
 
           {map && (
-            <div className={styles["wlv4__map-card-map"]}>
+            <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__map-card-map"]}>
               <StrapiImage {...map} width={860} height={420} />
-            </div>
+            </motion.div>
           )}
 
           {features && features.length > 0 && (
-            <ul className={styles["wlv4__map-features"]}>
+            <motion.ul className={styles["wlv4__map-features"]} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
               {features.map((f) => (
-                <li key={f.id} className={styles["wlv4__map-feature-item"]}>
+                <motion.li key={f.id} variants={fadePop} className={styles["wlv4__map-feature-item"]}>
                   {f.image && (
-                    <div className={styles["wlv4__map-feature-icon"]}>
-                      <StrapiImage {...f.image} width={32} height={32} />
-                    </div>
+                    <div className={styles["wlv4__map-feature-icon"]}><StrapiImage {...f.image} width={32} height={32} /></div>
                   )}
                   <div className={styles["wlv4__map-feature-title"]}>{f.title}</div>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           )}
         </div>
 
         {footer_features && footer_features.length > 0 && (
-          <div className={styles["wlv4__map-footer"]}>
+          <motion.div className={styles["wlv4__map-footer"]} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
             <ul className={styles["wlv4__map-footer-list"]}>
               {footer_features.map((item) => (
-                <li key={item.id} className={styles["wlv4__map-footer-item"]}>
+                <motion.li key={item.id} variants={fadePop} className={styles["wlv4__map-footer-item"]}>
                   <div className={styles["wlv4__map-footer-icon"]}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <circle cx="12" cy="12" r="12" fill="#FF6B4A" />
@@ -90,10 +72,10 @@ export default function WLV4Map({
                     </svg>
                   </div>
                   <div dangerouslySetInnerHTML={{ __html: item.content }} />
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

@@ -1,5 +1,9 @@
+"use client";
+
 import React from "react";
 import styles from "@/app/weight-loss-v4/styles.module.scss";
+import { motion } from "framer-motion";
+import { headerContainer, headerItem, stagger, fadePop } from "@/lib/motions";
 
 export interface WLV4Image {
   id: number;
@@ -43,22 +47,17 @@ export default function WLV4HowItWorks({
   return (
     <section className={styles["wlv4__howitworks"]}>
       <div className={styles["wlv4__howitworks-inner"]}>
-        <div className={styles["wlv4__howitworks-header"]}>
-          {pretitle && <div className={styles["wlv4__howitworks-pretitle"]}>{pretitle}</div>}
+        <motion.div variants={headerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={styles["wlv4__howitworks-header"]}>
+          {pretitle && <motion.div variants={headerItem} className={styles["wlv4__howitworks-pretitle"]}>{pretitle}</motion.div>}
 
-          {title && (
-            <h2
-              className={styles["wlv4__howitworks-title"]}
-              dangerouslySetInnerHTML={{ __html: title }}
-            />
-          )}
+          {title && <motion.h2 variants={headerItem} className={styles["wlv4__howitworks-title"]} dangerouslySetInnerHTML={{ __html: title }} />}
 
-          {description && <p className={styles["wlv4__howitworks-description"]}>{description}</p>}
-        </div>
+          {description && <motion.p variants={headerItem} className={styles["wlv4__howitworks-description"]}>{description}</motion.p>}
+        </motion.div>
 
         <div className={styles["wlv4__howitworks-steps"]}>
-          {steps.map((s) => (
-            <div key={s.id} className={styles["wlv4__howitworks-step"]}>
+          {steps.map((s, i) => (
+            <motion.div key={s.id} variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} transition={{ delay: i * 0.12 }} className={styles["wlv4__howitworks-step"]}>
               <div className={styles["wlv4__howitworks-step-left"]}>
                 {s.pretitle && <div className={styles["wlv4__howitworks-step-number"]}>{s.pretitle}</div>}
 
@@ -78,33 +77,29 @@ export default function WLV4HowItWorks({
               <div className={styles["wlv4__howitworks-step-right"]}>
                 <div className={styles["wlv4__howitworks-step-image-wrap"]}>
                   {s.image?.url && (
-                    <img
-                      src={s.image.url}
-                      alt={s.image.alternativeText || s.title}
-                      className={styles["wlv4__howitworks-step-image"]}
-                    />
+                    <img src={s.image.url} alt={s.image.alternativeText || s.title} className={styles["wlv4__howitworks-step-image"]} />
                   )}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {features.length > 0 && (
-          <div className={styles["wlv4__howitworks-features-wrap"]}>
+          <motion.div className={styles["wlv4__howitworks-features-wrap"]} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
             <ul className={styles["wlv4__howitworks-features"]}>
               {features.map((f) => (
-                <li key={f.id} className={styles["wlv4__howitworks-features-item"]}>
+                <motion.li key={f.id} variants={fadePop} className={styles["wlv4__howitworks-features-item"]}>
                   {f.image?.url && (
                     <div className={styles["wlv4__howitworks-feature-icon"]}>
                       <img src={f.image.url} alt={f.title} />
                     </div>
                   )}
                   <span className={styles["wlv4__howitworks-feature-title"]}>{f.title}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { StrapiImage } from "./StrapiImage";
 import { ButtonLink, Image as ImageType } from "@/types";
 import styles from "@/app/weight-loss-v4/styles.module.scss";
+import { motion } from "framer-motion";
+import { stagger, fadePop } from "@/lib/motions";
 
 export interface WLV4BannerCtaProps {
   title?: string;
@@ -22,38 +26,31 @@ export default function WLV4BannerCta({
     <section className={styles["wlv4__banner-cta"]}>
       <div className={styles["wlv4__banner-cta-card"]}>
         {image && (
-          <div className={styles["wlv4__banner-cta-thumb"]}>
+          <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__banner-cta-thumb"]}>
             <StrapiImage {...image} width={300} height={400} />
-          </div>
+          </motion.div>
         )}
 
         <div className={styles["wlv4__banner-cta-content-container"]}>
-          <div className={styles["wlv4__banner-cta-content"]}>
+          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={styles["wlv4__banner-cta-content"]}>
             {icon && (
-              <div className={styles["wlv4__banner-cta-icon"]}>
+              <motion.div variants={fadePop} className={styles["wlv4__banner-cta-icon"]}>
                 <StrapiImage {...icon} width={34} height={34} />
-              </div>
+              </motion.div>
             )}
 
-            <div className={styles["wlv4__banner-cta-body"]}>
-              {title && (
-                <div className={styles["wlv4__banner-cta-title"]}>{title}</div>
-              )}
-              {description && (
-                <div className={styles["wlv4__banner-cta-description"]}>{description}</div>
-              )}
-            </div>
-          </div>
+            <motion.div className={styles["wlv4__banner-cta-body"]} variants={fadePop}>
+              {title && <div className={styles["wlv4__banner-cta-title"]}>{title}</div>}
+              {description && <div className={styles["wlv4__banner-cta-description"]}>{description}</div>}
+            </motion.div>
+          </motion.div>
 
           {button && (
-            <Link
-              href={button.href}
-              target={button.target ?? "_self"}
-              rel="noopener noreferrer"
-              className={styles["wlv4__banner-cta-button"]}
-            >
-              {button.text}
-            </Link>
+            <motion.div variants={fadePop} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+              <Link href={button.href} target={button.target ?? "_self"} rel="noopener noreferrer" className={styles["wlv4__banner-cta-button"]}>
+                {button.text}
+              </Link>
+            </motion.div>
           )}
         </div>
       </div>
