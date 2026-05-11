@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
+import type { Metadata } from "next";
 import styles from "../weight-loss-v2/styles.module.scss";
 import wlv4Styles from "../weight-loss-v4/styles.module.scss";
 import { BASE_URL, Token } from "@/var/cms";
@@ -134,7 +135,7 @@ function FooterWLV4() {
         </div>
       </div>
       <div className={wlv4Styles['wlv4__footer-copyright']}>
-        © 2026 Heros. All right reserved
+        © 2026 Heros. All rights reserved
       </div>
       <Image
         className={wlv4Styles['wlv4__footer-logo']}
@@ -148,6 +149,35 @@ function FooterWLV4() {
 }
 
 // Main Page Component
+export async function generateMetadata(): Promise<Metadata> {
+  const headers = {
+    Authorization: `Bearer ${Token}`,
+  };
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/weight-loss-v4`, {
+      method: "GET",
+      headers,
+      cache: "force-cache",
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return {};
+    const { data } = await res.json();
+    const seo = data?.seo || {};
+    return {
+      title: seo?.title || undefined,
+      description: seo?.description || undefined,
+      openGraph: {
+        title: seo?.title,
+        description: seo?.description,
+      },
+    };
+  } catch (e) {
+    console.log(e);
+    return {};
+  }
+}
+
 export default async function WLV3Page() {
   const headers = {
     Authorization: `Bearer ${Token}`,
