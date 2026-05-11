@@ -162,14 +162,15 @@ export async function generateMetadata(): Promise<Metadata> {
       next: { revalidate: 3600 },
     });
     if (!res.ok) return {};
-    const { data } = await res.json();
-    const seo = data?.seo || {};
+    const { data } : DynamicData = await res.json();
+    const seo = data.seo;
+    if (!seo) return {};
     return {
-      title: seo?.title || undefined,
-      description: seo?.description || undefined,
+      title: seo.metaTitle || undefined,
+      description: seo.metaDescription || undefined,
       openGraph: {
-        title: seo?.title,
-        description: seo?.description,
+        title: seo.metaTitle,
+        description: seo.metaDescription,
       },
     };
   } catch (e) {

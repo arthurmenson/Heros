@@ -528,18 +528,20 @@ export interface CategoryData {
   }
 }
 
+export interface SEOMetadata {
+  id: number;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string | null;
+  metaRobots: string | null;
+  metaViewport: string | null;
+  canonicalURL: string | null;
+  structuredData: string | null;
+}
+
 export interface DynamicData {
   data: {
-    seo: null | {
-      id: number;
-      metaTitle: string;
-      metaDescription: string;
-      keywords: string | null;
-      metaRobots: string | null;
-      metaViewport: string | null;
-      canonicalURL: string | null;
-      structuredData: string | null;
-    };
+    seo: null | SEOMetadata;
     blocks: Component[];
   };
 }
