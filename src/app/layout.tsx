@@ -101,10 +101,11 @@ export default async function RootLayout({
           {children}
         </ConditionalWrapper>
         <Script
-          src="https://beta.leadconnectorhq.com/loader.js"
-          strategy="afterInteractive" // or "lazyOnload"
-          data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
-          data-widget-id="69f4ec6b5ec722d7c2ce64c4"
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          strategy="afterInteractive"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6a04f515f7ab4185fd8398f4"
+          data-source="WEB_USER"
         />
       </body>
     </html>
