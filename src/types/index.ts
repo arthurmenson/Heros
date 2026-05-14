@@ -24,6 +24,20 @@ import { TestimonialsProps } from "@/components/system/Testimonials";
 import { TransformProps } from "@/components/system/Transform";
 import { ConsultationProcessProps } from "@/components/system/ConsultationProcess";
 import { FaqsInlineProps } from "@/components/system/FaqsInline";
+import { WLV2HeroProps } from "@/components/system/WLV2Hero";
+import { WLV2ProcessProps } from "@/components/system/WLV2Process";
+import { WLV2GLP1BenefitsProps } from "@/components/system/WLV2GLP1Benefits";
+import { WLV2ComparisonProps } from "@/components/system/WLV2Comparison";
+import { WLV2FAQProps } from "@/components/system/WLV2FAQ";
+import { SHV2HeroProps } from "@/components/system/SHV2Hero";
+import { SHV2BenefitsProps } from "@/components/system/SHV2Benefits";
+import { SHV2ComparisonProps } from "@/components/system/SHV2Comparison";
+import { WLV4HeroProps } from "@/components/system/WLV4Hero";
+import { WLV4BannerCtaProps } from "@/components/system/WLV4BannerCta";
+import { WLV4BMIProps } from "@/components/system/WLV4BMI";
+import { ZepBoundProps } from "@/components/system/Zepbound";
+import { WLV4MapProps } from "@/components/system/WLV4Map";
+import { WLV4HowItWorksProps } from "@/components/system/WLV4HowItWorks";
 
 // Header Types
 export interface MarqueeItem {
@@ -112,7 +126,22 @@ export type ComponentType =
   | "block.testimonials"
   | "block.customer-reviews"
   | "block.consultation-process"
-  | "block.cta-banner";
+  | "block.cta-banner"
+  | "block.wlv2-hero"
+  | "block.wlv2-process"
+  | "block.wlv2-glp1-benefits"
+  | "block.wlv2-comparison"
+  | "block.wlv2-faq"
+  | "block.shv2-hero"
+  | "block.shv2-benefits"
+  | "block.shv2-comparison"
+  | "block.wlv4-hero"
+  | "block.wlv-4-map"
+  | "block.wlv-4-how-it-works"
+  | "block.wlv-4-payment-info"
+  | "block.wlv-4-banner-cta"
+  | "block.wlv4-bmi"
+  | "block.zepbound-section";
 
 interface Base<T extends ComponentType> {
   __component: T;
@@ -123,77 +152,137 @@ interface Base<T extends ComponentType> {
 
 export interface HeroAnimatedPhrases
   extends Base<"block.hero-animated-phrases">,
-    HeroAnimatedPhrasesProps {}
-export interface Products extends Base<"block.products">, ProductsProps {}
-export interface BMI extends Base<"block.bmi">, MobileBMIProps {}
+  HeroAnimatedPhrasesProps { }
+export interface Products extends Base<"block.products">, ProductsProps { }
+export interface BMI extends Base<"block.bmi">, MobileBMIProps { }
 export interface SectionContent
   extends Base<"block.section-content">,
-    SectionContentProps {}
+  SectionContentProps { }
 export interface RechargeSection
   extends Base<"block.recharge-section">,
-    RechargeMobileProps {}
+  RechargeMobileProps { }
 export interface PersonalSolutions
   extends Base<"block.personal-solutions">,
-    PersonalSolutionsProps {}
+  PersonalSolutionsProps { }
 export interface OurSolutions
   extends Base<"block.our-solutions">,
-    OurSolutionsProps {}
+  OurSolutionsProps { }
 export interface CustomerSays
   extends Base<"block.customer-says">,
-    CustomerSaysProps {}
+  CustomerSaysProps { }
 export interface MedicalTeam
   extends Base<"block.medical-team">,
-    MedicalTeamProps {}
-export interface Hero extends Base<"block.hero">, HeroProps {}
+  MedicalTeamProps { }
+export interface Hero extends Base<"block.hero">, HeroProps { }
 export interface HighlightedFeatures
   extends Base<"block.highlighted-features">,
-    HighlightedFeaturesProps {}
-export interface Results extends Base<"block.results">, ResultsProps {}
+  HighlightedFeaturesProps { }
+export interface Results extends Base<"block.results">, ResultsProps { }
 export interface ImageWithFeatures
   extends Base<"block.image-with-features">,
-    ImageWithFeaturesProps {}
+  ImageWithFeaturesProps { }
 export interface HowItWorks
   extends Base<"block.how-it-works">,
-    HowitWorksProps {}
+  HowitWorksProps { }
 export interface HighlightedProduct
   extends Base<"block.highlighted-product">,
-    HighlightedProductProps {}
+  HighlightedProductProps { }
 export interface Ingredients
   extends Base<"block.ingredients">,
-    IngredientsProps {}
+  IngredientsProps { }
 export interface Showcase
   extends Base<"block.showcase">,
-    ShowcaseProps {}
+  ShowcaseProps { }
 export interface Faqs
   extends Base<"block.faqs">,
-    FaqsProps {}
+  FaqsProps { }
 export interface SubscribeForm
   extends Base<"block.subscribe-form">,
-    SubscribeFormProps {}
+  SubscribeFormProps { }
 export interface Hero2
   extends Base<"block.hero-2">,
-    Hero2Props {}
+  Hero2Props { }
 export interface SuccessStories
   extends Base<"block.success-stories">,
-    SuccessStoriesProps {}
+  SuccessStoriesProps { }
 export interface Transform
   extends Base<"block.transform">,
-    TransformProps {}
+  TransformProps { }
 export interface HowItWorks2
   extends Base<"block.how-it-works-2">,
-    HowItWorks2Props {}
+  HowItWorks2Props { }
 export interface Testimonials
   extends Base<"block.testimonials">,
-    TestimonialsProps {}
+  TestimonialsProps { }
 export interface CustomerReviews
   extends Base<"block.customer-reviews">,
-    CustomerReviewsProps {}
+  CustomerReviewsProps { }
 export interface ConsultationProcess
   extends Base<"block.consultation-process">,
-    ConsultationProcessProps {}
+  ConsultationProcessProps { }
 export interface CTABanner
   extends Base<"block.cta-banner">,
-    CTABannerProps {}
+  CTABannerProps { }
+export interface WLV2Hero
+  extends Base<"block.wlv2-hero">,
+  WLV2HeroProps { }
+export interface WLV2Process
+  extends Base<"block.wlv2-process">,
+  WLV2ProcessProps { }
+export interface WLV2GLP1Benefits
+  extends Base<"block.wlv2-glp1-benefits">,
+  WLV2GLP1BenefitsProps { }
+export interface WLV2Comparison
+  extends Base<"block.wlv2-comparison">,
+  WLV2ComparisonProps { }
+export interface WLV2FAQ
+  extends Base<"block.wlv2-faq">,
+  WLV2FAQProps { }
+export interface SHV2Hero
+  extends Base<"block.shv2-hero">,
+  SHV2HeroProps { }
+export interface SHV2Benefits
+  extends Base<"block.shv2-benefits">,
+  SHV2BenefitsProps { }
+export interface SHV2Comparison
+  extends Base<"block.shv2-comparison">,
+  SHV2ComparisonProps { }
+export interface WLV4Hero
+  extends Base<"block.wlv4-hero">,
+  WLV4HeroProps { }
+export interface WLV4Map
+  extends Base<"block.wlv-4-map">,
+  WLV4MapProps { }
+export interface WLV4HowItWorks
+  extends Base<"block.wlv-4-how-it-works">,
+  WLV4HowItWorksProps { }
+export interface WLV4PaymentInfo
+  extends Base<"block.wlv-4-payment-info">,
+  WLV4PaymentInfoProps { }
+export interface WLV4BannerCta
+  extends Base<"block.wlv-4-banner-cta">,
+  WLV4BannerCtaProps { }
+export interface WLV4BMI
+  extends Base<"block.wlv4-bmi">,
+  WLV4BMIProps { }
+export interface ZepBound
+  extends Base<"block.zepbound-section">,
+  ZepBoundProps { }
+
+export interface WLV4PaymentInfoProps {
+  title?: string;
+  plan_title?: string;
+  plan_monthly_price?: string;
+  plan_total?: string;
+  financing_title?: string;
+  financing_icons?: Image[];
+  comparison_title?: string;
+  heros_price?: string;
+  heros_description?: string;
+  others_price?: string;
+  others_description?: string;
+  button?: ButtonLink | null;
+}
 
 export type Component =
   | HeroAnimatedPhrases
@@ -222,7 +311,22 @@ export type Component =
   | Testimonials
   | CustomerReviews
   | ConsultationProcess
-  | CTABanner;
+  | CTABanner
+  | WLV2Hero
+  | WLV2Process
+  | WLV2GLP1Benefits
+  | WLV2Comparison
+  | WLV2FAQ
+  | SHV2Hero
+  | SHV2Benefits
+  | SHV2Comparison
+  | WLV4Hero
+  | WLV4Map
+  | WLV4HowItWorks
+  | WLV4PaymentInfo
+  | WLV4BannerCta
+  | WLV4BMI
+  | ZepBound;
 
 export interface ProductCategory {
   id: number;
@@ -424,8 +528,20 @@ export interface CategoryData {
   }
 }
 
+export interface SEOMetadata {
+  id: number;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string | null;
+  metaRobots: string | null;
+  metaViewport: string | null;
+  canonicalURL: string | null;
+  structuredData: string | null;
+}
+
 export interface DynamicData {
   data: {
+    seo: null | SEOMetadata;
     blocks: Component[];
   };
 }

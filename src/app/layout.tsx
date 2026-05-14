@@ -4,11 +4,16 @@ import { Rethink_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { BASE_URL, Token } from "@/var/cms";
 import type { GlobalProps } from "@/types";
-import Container from "@/components/system/Container";
 import Header from "@/components/system/Header";
 import Footer from "@/components/system/Footer";
-import { generateMetadata as generateSEOMetadata, generateOrganizationStructuredData, StructuredData } from "@/lib/seo";
-import { GoogleTagManager } from '@next/third-parties/google'
+import ConditionalWrapper from "@/components/system/ConditionalWrapper";
+import {
+  generateMetadata as generateSEOMetadata,
+  generateOrganizationStructuredData,
+  StructuredData,
+} from "@/lib/seo";
+import { GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 
 const basic = Rethink_Sans({
   subsets: ["latin"],
@@ -17,14 +22,37 @@ const basic = Rethink_Sans({
 });
 
 const heading = localFont({
-  src: "../../public/fonts/recoleta/Recoleta SemiBold.woff2",
+  src: [
+    {
+      path: "../../public/fonts/recoleta/Recoleta Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/recoleta/Recoleta Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/recoleta/Recoleta SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-heading",
+  display: "swap",
 });
 
 export const metadata: Metadata = generateSEOMetadata({
   title: "Fix the skin Personalized. Powerful.",
   description: "All science. No shame. All HEROS.",
-  keywords: ["personalized healthcare", "medical treatments", "skincare", "health solutions", "HEROS"],
+  keywords: [
+    "personalized healthcare",
+    "medical treatments",
+    "skincare",
+    "health solutions",
+    "HEROS",
+  ],
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://heros.com",
   type: "website",
 });
@@ -47,7 +75,7 @@ async function getGlobalData() {
 }
 
 // Force static generation for the layout
-export const dynamic = 'force-static';
+export const dynamic = "force-static";
 
 export default async function RootLayout({
   children,
@@ -66,11 +94,18 @@ export default async function RootLayout({
       {/* Include the GTM component in the head or body */}
       <GoogleTagManager gtmId="GTM-KLCMBDG5" />
       <body className="antialiased">
-        <Header header={global.header} />
-        <Container>
+        <ConditionalWrapper
+          header={<Header header={global.header} />}
+          footer={<Footer footer={global.footer} />}
+        >
           {children}
-          <Footer footer={global.footer} />
-        </Container>
+        </ConditionalWrapper>
+        <Script
+          src="https://beta.leadconnectorhq.com/loader.js"
+          strategy="afterInteractive" // or "lazyOnload"
+          data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="69f4ec6b5ec722d7c2ce64c4"
+        />
       </body>
     </html>
   );

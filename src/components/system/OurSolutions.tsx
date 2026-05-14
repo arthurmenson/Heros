@@ -134,98 +134,100 @@ export default function OurSolutions({
 }: OurSolutionsProps = defaultProps) {
   return (
     <div className="mt-20 w-full">
-      {/* ---------------- HEADER ---------------- */}
-      <motion.div
-        variants={headerContainer}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        {title && (
-          <motion.h4
-            className="text-center font-bold text-3xl"
-            variants={headerItem}
+      {title && (
+        <>
+          {/* ---------------- HEADER ---------------- */}
+          <motion.div
+            variants={headerContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
           >
-            {title}
-          </motion.h4>
-        )}
-        {description && (
-          <motion.p
-            className="text-center mt-3 text-gray-500 font-medium"
-            variants={headerItem}
-          >
-            {description}
-          </motion.p>
-        )}
-      </motion.div>
+            {title && (
+              <motion.h4
+                className="text-center font-bold text-3xl"
+                variants={headerItem}
+              >
+                {title}
+              </motion.h4>
+            )}
+            {description && (
+              <motion.p
+                className="text-center mt-3 text-gray-500 font-medium"
+                variants={headerItem}
+              >
+                {description}
+              </motion.p>
+            )}
+          </motion.div>
 
-      {/* ---------------- RESPONSIVE CAROUSEL ---------------- */}
-      {mobileCards && mobileCards.length > 0 && (
-        <motion.div
-          className="mt-10 px-3"
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <Swiper
-            spaceBetween={20}
-            slidesPerView={1}
-            loop={true}
-            modules={[Autoplay]}
-            autoplay={{ delay: 4000 }}
-            breakpoints={{
-              576: { slidesPerView: 2 },
-              768: { slidesPerView: 3 },
-              1024: { slidesPerView: 4 },
-            }}
-          >
-            {mobileCards.map((card, i) => (
-              <SwiperSlide key={card.title || `card-${i}`}>
-                <motion.div
-                  variants={fadePop}
-                  className={`bg-white rounded-2xl shadow-sm overflow-hidden border-b-3 ${
-                    mobileButtons[i]?.border || ""
-                  } p-1`}
-                >
-                  {card.img && (
-                    <div className="p-4">
-                      <StrapiImage
-                        url={card.img.url}
-                        alternativeText={card.title}
-                        className="w-full h-[250px] rounded-[16px] object-cover"
-                      />
-                    </div>
-                  )}
+          {/* ---------------- RESPONSIVE CAROUSEL ---------------- */}
+          {mobileCards && mobileCards.length > 0 && (
+            <motion.div
+              className="mt-10 px-3"
+              variants={stagger}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <Swiper
+                spaceBetween={20}
+                slidesPerView={1}
+                loop={true}
+                modules={[Autoplay]}
+                autoplay={{ delay: 4000 }}
+                breakpoints={{
+                  576: { slidesPerView: 2 },
+                  768: { slidesPerView: 3 },
+                  1024: { slidesPerView: 4 },
+                }}
+              >
+                {mobileCards.map((card, i) => (
+                  <SwiperSlide key={card.title || `card-${i}`}>
+                    <motion.div
+                      variants={fadePop}
+                      className={`bg-white rounded-2xl shadow-sm overflow-hidden border-b-3 ${mobileButtons[i]?.border || ""
+                        } p-1`}
+                    >
+                      {card.img && (
+                        <div className="p-4">
+                          <StrapiImage
+                            url={card.img.url}
+                            alternativeText={card.title}
+                            className="w-full h-[250px] rounded-[16px] object-cover"
+                          />
+                        </div>
+                      )}
 
-                  <div className="p-4 pb-6">
-                    <h4 className="font-semibold">{card.title}</h4>
-                    <p className="text-xs mt-1 opacity-70 leading-tight">
-                      {card.text}
-                    </p>
+                      <div className="p-4 pb-6">
+                        <h4 className="font-semibold">{card.title}</h4>
+                        <p className="text-xs mt-1 opacity-70 leading-tight">
+                          {card.text}
+                        </p>
 
-                    {card.button && (
-                      <Link
-                        className={`${
-                          mobileButtons[i]?.bg || ""
-                        } transition-all duration-300 hover:-translate-y-1 block w-full text-white py-2.5 rounded-full font-semibold mt-4 text-center`}
-                        href={card.button.href}
-                        title={card.button.text}
-                      >
-                        {card.button.text}
-                      </Link>
-                    )}
-                  </div>
-                </motion.div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </motion.div>
+                        {card.button && (
+                          <Link
+                            className={`${mobileButtons[i]?.bg || ""
+                              } transition-all duration-300 hover:-translate-y-1 block w-full text-white py-2.5 rounded-full font-semibold mt-4 text-center`}
+                            href={card.button.href}
+                            title={card.button.text}
+                          >
+                            {card.button.text}
+                          </Link>
+                        )}
+                      </div>
+                    </motion.div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </motion.div>
+          )}
+        </>
       )}
 
       {bottomSection && (
         <motion.div
-          className="mt-20 bg-[#ADC9C4] rounded-3xl px-6 py-12 md:px-20 md:py-20"
+          className="mt-20 bg-[#D6E0DE] rounded-3xl px-6 py-12 md:px-20 md:py-20"
           variants={bottomSectionContainer}
           initial="hidden"
           whileInView="show"
@@ -290,7 +292,7 @@ export default function OurSolutions({
             </motion.p>
           )}
 
-          {bottomSection.buttons.length && (
+          {bottomSection?.buttons?.length && (
             <motion.div
               className="mt-6 flex md:flex-row items-center justify-center gap-2 md:gap-3"
               variants={bottomSectionItem}
