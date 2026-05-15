@@ -7,6 +7,19 @@ import { BASE_URL, Token } from "@/var/cms";
 import type { DynamicData } from "@/types";
 import renderComponents from "@/lib/renderComponents";
 import Link from "next/link";
+import {
+  generateBreadcrumbStructuredData,
+  generateFAQStructuredData,
+  StructuredData,
+} from "@/lib/seo";
+
+const CANONICAL_URL = "https://heroshealth.com/weight-loss-v4";
+const FALLBACK_TITLE =
+  "Lose Weight With Prescription GLP-1s From $149 | HerosHealth";
+const FALLBACK_DESCRIPTION =
+  "Start GLP-1 weight loss from $149 your first month. Doctor-prescribed compounded semaglutide and tirzepatide from U.S.-licensed pharmacies. Cancel anytime.";
+const DEFAULT_OG_IMAGE =
+  "https://cdn.prod.website-files.com/682f5a8cf58ac9034f80ba80/690efb47328a3e0af978004d_New%20Project%20(15).png";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -73,10 +86,10 @@ function FooterWLV4() {
               <Link href="/contact" className={wlv4Styles['wlv4__footer-link']}>
                 Contact Us
               </Link>
-              <Link href="/terms-and-conditions" className={wlv4Styles['wlv4__footer-link']}>
+              <Link href="/terms-of-service" className={wlv4Styles['wlv4__footer-link']}>
                 Returns & Refunds
               </Link>
-              <Link href="/frequently-asked-questions" className={wlv4Styles['wlv4__footer-link']}>
+              <Link href="/faq" className={wlv4Styles['wlv4__footer-link']}>
                 FAQ
               </Link>
             </div>
@@ -154,6 +167,9 @@ export async function generateMetadata(): Promise<Metadata> {
     Authorization: `Bearer ${Token}`,
   };
 
+  let seoTitle = FALLBACK_TITLE;
+  let seoDescription = FALLBACK_DESCRIPTION;
+
   try {
     const res = await fetch(`${BASE_URL}/api/weight-loss-v4`, {
       method: "GET",
@@ -161,22 +177,56 @@ export async function generateMetadata(): Promise<Metadata> {
       cache: "force-cache",
       next: { revalidate: 3600 },
     });
-    if (!res.ok) return {};
-    const { data } : DynamicData = await res.json();
-    const seo = data.seo;
-    if (!seo) return {};
-    return {
-      title: seo.metaTitle || undefined,
-      description: seo.metaDescription || undefined,
-      openGraph: {
-        title: seo.metaTitle,
-        description: seo.metaDescription,
-      },
-    };
+    if (res.ok) {
+      const { data }: DynamicData = await res.json();
+      if (data?.seo?.metaTitle) seoTitle = data.seo.metaTitle;
+      if (data?.seo?.metaDescription) seoDescription = data.seo.metaDescription;
+    }
   } catch (e) {
     console.log(e);
-    return {};
   }
+
+  return {
+    title: seoTitle,
+    description: seoDescription,
+    alternates: {
+      canonical: CANONICAL_URL,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    openGraph: {
+      type: "website",
+      title: seoTitle,
+      description: seoDescription,
+      url: CANONICAL_URL,
+      siteName: "Heros Health",
+      locale: "en_US",
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: "Heros Health — Prescription GLP-1 weight loss",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDescription,
+      images: [DEFAULT_OG_IMAGE],
+      creator: "@heroshhealth",
+      site: "@heroshhealth",
+    },
+  };
 }
 
 export default async function WLV3Page() {
@@ -195,8 +245,29 @@ export default async function WLV3Page() {
 
   const { data: pageData }: DynamicData = await pageRes.json();
 
+  // Build JSON-LD structured data for SEO rich snippets
+  const breadcrumb = generateBreadcrumbStructuredData([
+    { name: "Home", url: "https://heroshealth.com/" },
+    { name: "GLP-1 Weight Loss", url: CANONICAL_URL },
+  ]);
+
+  const faqBlock = pageData.blocks.find(
+    (b) => b.__component === "block.faqs"
+  ) as { faqs?: { title?: string; content?: string }[] } | undefined;
+
+  const structuredData: object[] = [breadcrumb];
+  if (faqBlock?.faqs?.length) {
+    const validFaqs = faqBlock.faqs
+      .filter((f) => f.title && f.content)
+      .map((f) => ({ question: f.title as string, answer: f.content as string }));
+    if (validFaqs.length > 0) {
+      structuredData.push(generateFAQStructuredData(validFaqs));
+    }
+  }
+
   return (
     <div className={`${styles.wlv2} ${plusJakartaSans.variable}`}>
+      <StructuredData data={structuredData} />
       <WLV3Header />
       <div className="mx-auto max-w-7xl w-full px-4 md:px-6 lg:px-8">
         {renderComponents(pageData.blocks)}

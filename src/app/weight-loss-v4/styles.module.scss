@@ -3,10 +3,18 @@
   align-items: center;
   gap: 2rem;
   padding: 3rem 0;
+  width: 100%;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    gap: 4rem;
+    padding: 4rem 0 3.5rem;
+  }
 
   &-content {
-    flex: 1 1 55%;
-    max-width: 720px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 640px;
   }
 
   &-headline {
@@ -15,6 +23,16 @@
     color: #7b3f7b;
     font-weight: 700;
     margin: 0 0 1rem 0;
+    letter-spacing: -0.015em;
+
+    @media (min-width: 1024px) {
+      font-size: 48px;
+      line-height: 1.05;
+    }
+
+    @media (min-width: 1280px) {
+      font-size: 56px;
+    }
   }
 
   &-subtext {
@@ -116,17 +134,29 @@
   }
 
   &-image {
-    flex: 0 0 45%;
+    flex: 0 0 auto;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    align-items: center;
   }
 
   &-image img {
     width: 100%;
-    max-width: 560px;
-    border-radius: 16px;
+    max-width: 440px;
+    max-height: 440px;
+    border-radius: 20px;
     object-fit: cover;
-    box-shadow: 0 8px 30px rgba(15, 15, 15, 0.08);
+    box-shadow: 0 12px 40px rgba(15, 15, 15, 0.10);
+
+    @media (min-width: 1024px) {
+      max-width: 480px;
+      max-height: 480px;
+    }
+
+    @media (min-width: 1280px) {
+      max-width: 550px;
+      max-height: 550px;
+    }
   }
 
   @media (min-width: 769px) {
@@ -245,13 +275,21 @@
 
 /* How it works block */
 .wlv4__howitworks {
-  padding: 5rem 0;
+  padding: 2.5rem 0;
   background-color: #fdfcfb;
+
+  @media (min-width: 769px) {
+    padding: 5rem 0;
+  }
 
   &-inner {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 1rem;
+
+    @media (min-width: 600px) {
+      padding: 0 1.5rem;
+    }
   }
 
   &-header {
@@ -515,8 +553,7 @@
 /* Payment info block */
 .wlv4__payment-info {
   padding: 2rem 0;
-  width: 880px;
-  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
 
   &-title {
@@ -556,6 +593,198 @@
     }
   }
 
+  // Pricing toggle (Monthly / 3-Month) -----------------------------------
+  &-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 460px;
+    max-width: 100%;
+    margin: 8px auto 18px;
+    padding: 5px;
+    background: #F2F2F2;
+    border-radius: 999px;
+    gap: 4px;
+
+    @media (max-width: 600px) {
+      width: 100%;
+    }
+
+    &-btn {
+      flex: 1;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border: 0;
+      background: transparent;
+      color: #565656;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+
+      @media (max-width: 600px) {
+        font-size: 13.5px;
+        padding: 10px 8px;
+        gap: 6px;
+      }
+
+      &:hover {
+        color: #0A0A0A;
+      }
+    }
+
+    &-btn--active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+
+      &:hover {
+        color: #0A0A0A;
+      }
+    }
+
+    &-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      white-space: nowrap;
+
+      @media (max-width: 600px) {
+        font-size: 9.5px;
+        padding: 2px 6px;
+        letter-spacing: 0.02em;
+      }
+    }
+  }
+
+  // Active plan card -----------------------------------------------------
+  &-plan-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 1rem;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+    border: 1px solid #E8E8E8;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+
+    @media (min-width: 600px) {
+      padding: 1.5rem 1.75rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 769px) {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      padding: 2.25rem 2.75rem;
+      gap: 3rem;
+    }
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &-eyebrow {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    &-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    &-detail {
+      color: #515151;
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    &-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+
+      @media (min-width: 769px) {
+        border-left: 1px solid #EAEAEA;
+        padding-left: 2.5rem;
+      }
+
+      li {
+        position: relative;
+        padding-left: 30px;
+        color: #1A1A1A;
+        font-size: 14.5px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        line-height: 1.4;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 20px;
+          height: 20px;
+          background: #DCFCE7;
+          border-radius: 50%;
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 5px;
+          top: 50%;
+          transform: translateY(-50%) translateY(-1px) rotate(-45deg);
+          width: 10px;
+          height: 5px;
+          border-left: 2px solid #166534;
+          border-bottom: 2px solid #166534;
+        }
+      }
+    }
+  }
+
   &-plan-title {
     color: #32231D;
     font-weight: 500;
@@ -564,17 +793,22 @@
 
   &-price {
     &-amount {
-      color: #32231D;
+      color: #0A0A0A;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 56px;
+      font-weight: 700;
       line-height: 1;
+      letter-spacing: -0.025em;
+
+      @media (max-width: 768px) {
+        font-size: 44px;
+      }
     }
 
     &-per {
-      color: #32231D;
-      font-size: 12px;
-      font-weight: 600;
+      color: #565656;
+      font-size: 15px;
+      font-weight: 500;
       font-family: 'Plus Jakarta Sans', sans-serif;
       margin-left: 0.25rem;
     }
@@ -619,18 +853,30 @@
 
   &-comparison-title {
     text-align: center;
-    font-size: 18px;
-    margin: 1.5rem 0;
+    font-size: 20px;
+    margin: 2.5rem 0 1.25rem;
     color: #0A0A0A;
     font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.01em;
+
+    @media (min-width: 769px) {
+      font-size: 26px;
+      margin: 3rem 0 1.5rem;
+    }
   }
 
   &-comparison-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin: 20px 0 30px 0;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 16px 0 24px 0;
+
+    @media (min-width: 600px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0 30px 0;
+    }
   }
 
   &-comparison-card {
@@ -743,8 +989,7 @@
   }
 }
 .wlv4__zepbound {
-  width: 880px;
-  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -795,27 +1040,30 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    max-width: 860px;
-    width: calc(100% - 2rem);
+    width: 100%;
 
     @media screen and (min-width: 770px) {
       flex-direction: row-reverse;
       align-items: center;
-      column-gap: 1rem;
+      column-gap: 1.5rem;
     }
   }
 
   &-thumb {
     flex: 0 0 auto;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
 
     img {
       width: 100%;
       object-fit: cover;
-      height: 440px;
+      height: 220px;
+
+      @media screen and (min-width: 500px) {
+        height: 280px;
+      }
 
       @media screen and (min-width: 768px) {
         height: auto;
@@ -889,14 +1137,17 @@
 
 /* Map Section */
 .wlv4__map {
-  padding: 4rem 1rem;
+  padding: 2rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: 'Plus Jakarta Sans', sans-serif;
 
+  @media (min-width: 769px) {
+    padding: 4rem 1rem;
+  }
+
   &-content {
-    max-width: 860px;
     width: 100%;
     margin: 0 auto;
     display: flex;
