@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Rethink_Sans } from "next/font/google";
+import { Rethink_Sans, Fraunces } from "next/font/google";
 import localFont from "next/font/local";
 import { BASE_URL, Token } from "@/var/cms";
 import type { GlobalProps } from "@/types";
@@ -19,6 +19,16 @@ const basic = Rethink_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-basic",
+});
+
+// Display face used by /weight-loss-v5 and future v3-aligned pages.
+// Variable font with optical sizing — set axes via CSS font-variation-settings.
+const display = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  weight: "variable",
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
 const heading = localFont({
@@ -86,7 +96,7 @@ export default async function RootLayout({
   const organizationStructuredData = generateOrganizationStructuredData();
 
   return (
-    <html lang="en" className={`${basic.variable} ${heading.variable}`}>
+    <html lang="en" className={`${basic.variable} ${heading.variable} ${display.variable}`}>
       <head>
         <link rel="icon" href="/icon.png" sizes="any" />
         <StructuredData data={organizationStructuredData} />

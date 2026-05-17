@@ -1,0 +1,3715 @@
+// ============================================================================
+// WLV5 — /weight-loss-v5
+// Source of truth: Figma file QgKSko54U1jzY84FtQlczC, node 8585:163 (desktop),
+// node 8200:271 (mobile).
+//
+// Design tokens come from Figma variables (Ebony, Oxford Blue, Wild Sand, Dark)
+// plus the literal hex values present on the hero markup (#0a0a0a headline,
+// #32231d body, #494949 meta).
+// ============================================================================
+
+// ---- Palette tokens ------------------------------------------------------
+$ebony: #101828; // Primary dark surface (footer)
+$oxford-blue: #364153;
+$wild-sand: #f6f6f6; // Soft cream surface
+$dark: #141b34;
+$base-text-500: #28374d;
+
+// Hero-local colors (literal from Figma layer styles)
+$ink: #0a0a0a;            // Headline + primary button
+$body: #32231d;           // Body text
+$muted: #494949;          // Meta / rating summary
+$border-soft: #e5e7eb;    // Hairline divider
+$bg-cream: #f9f5ef;       // Hero background tone
+
+// ---- Type stack ---------------------------------------------------------
+// Display uses Fraunces (loaded as --font-display in layout.tsx; locally
+// re-bound as --font-wlv5-display by the page so we don't depend on layout
+// load order). Body uses Rethink Sans via the existing --font-basic var.
+$font-display: var(--font-wlv5-display, var(--font-display, "Fraunces"));
+$font-body: var(--font-basic, "Rethink Sans");
+
+// ============================================================================
+// Page wrapper
+// ============================================================================
+.wlv5 {
+  background: #fff;
+  color: $ink;
+  font-family: $font-body, sans-serif;
+  min-height: 100vh;
+
+  // <main> is semantic only — no width constraint. Sections handle their own
+  // rail width / full-bleed behavior individually.
+  &__main {
+    width: 100%;
+  }
+
+  // ---- Breakpoint visibility utilities --------------------------------
+  // Mobile Figma frame (8200:271) and desktop frame (8585:163) have
+  // structurally different page flows, not just different styles. Sections
+  // exclusive to one breakpoint use these utilities to hide on the other.
+  // SSR-friendly (pure CSS, no JS detection).
+  &__mobile-only {
+    @media (min-width: 768px) {
+      display: none !important;
+    }
+  }
+
+  &__desktop-only {
+    @media (max-width: 767px) {
+      display: none !important;
+    }
+  }
+
+  // ---- Mobile snapshot (Option C: image-map render with click zones) --
+  // The PNG is 368px wide; render at 100% of viewport width so it scales
+  // proportionally on any mobile device. Click zones overlay specific CTA
+  // buttons in the image (positioned in % so they scale with the image).
+  // Falls back to a whole-image Link when no zones are provided.
+  &__mobile-snapshot {
+    @media (min-width: 768px) {
+      display: none !important;
+    }
+
+    width: 100%;
+    display: block;
+    background: #fff;
+
+    &-link {
+      display: block;
+      width: 100%;
+      line-height: 0; // strip baseline gap under inline-block image
+    }
+
+    &-img {
+      width: 100% !important;
+      height: auto !important;
+      display: block;
+    }
+
+    // Stage wrapper for Option C — relative-positioned so absolutely-
+    // positioned click zones layer on top of the image.
+    &-stage {
+      position: relative;
+      width: 100%;
+      display: block;
+      line-height: 0;
+    }
+
+    // Transparent click overlay. Inline styles set top/left/width/height
+    // from the content fixture (percent-based, scales with image).
+    &-zone {
+      position: absolute;
+      display: block;
+      background: transparent;
+      // Subtle tap feedback on touch — improves perceived responsiveness
+      // without revealing the invisible overlay during normal scroll.
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0.15);
+
+      // Uncomment during position tuning to visualize zones:
+      // background: rgba(255, 0, 0, 0.2);
+      // outline: 2px dashed red;
+    }
+  }
+
+  // Reusable rail (max-width content column with responsive horizontal inset).
+  // Constrained sections (hero, pricing) wrap their content in this.
+  &__rail {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1280px;
+    padding: 0 16px;
+
+    @media (min-width: 768px) {
+      padding: 0 24px;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 0 32px;
+    }
+  }
+}
+
+// ============================================================================
+// Page-local header (white nav, lowercase "heros." wordmark)
+// ============================================================================
+.wlv5__header {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid rgba($ink, 0.06);
+
+  &-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+      padding: 20px 24px;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 24px 32px;
+    }
+  }
+
+  &-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &-logo {
+    width: auto;
+    height: 24px;
+
+    @media (min-width: 1024px) {
+      height: 28px;
+    }
+  }
+}
+
+// ============================================================================
+// HERO (Figma 8585:163)
+// ============================================================================
+.wlv5__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 0 56px;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+    padding: 64px 0 88px;
+  }
+
+  &-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: 1024px) {
+      gap: 24px;
+    }
+  }
+
+  // ---- Eyebrow (price tag + meta) ---------------------------------------
+  &-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    &-price {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba($ink, 0.04);
+      color: $ink;
+      font-family: $font-body, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+
+      @media (min-width: 1024px) {
+        font-size: 13px;
+      }
+    }
+
+    &-meta {
+      color: $muted;
+      font-family: $font-body, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 1024px) {
+        font-size: 13px;
+      }
+    }
+  }
+
+  // ---- Display headline -------------------------------------------------
+  &-headline {
+    font-family: $font-display, "Fraunces", "Georgia", serif;
+    font-weight: 700;
+    color: $ink;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+
+    // Variable axes — Fraunces SOFT controls roundness, WONK enables alt forms
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 96;
+
+    // Mobile baseline
+    font-size: 36px;
+    line-height: 1.07;
+
+    @media (min-width: 600px) {
+      font-size: 44px;
+      line-height: 1.07;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 54px;
+      line-height: 1.07;
+    }
+
+    @media (min-width: 1280px) {
+      font-size: 60px;
+      line-height: calc(64 / 60);
+    }
+  }
+
+  // ---- Body subtext -----------------------------------------------------
+  &-subtext {
+    color: $body;
+    margin: 0;
+    font-family: $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 540px;
+
+    @media (min-width: 1024px) {
+      font-size: 20px;
+      line-height: 1.6;
+    }
+  }
+
+  // ---- CTA row ----------------------------------------------------------
+  &-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+
+    @media (min-width: 600px) {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
+  &-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-family: $font-body, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease, background-color 160ms ease,
+      color 160ms ease, box-shadow 160ms ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+
+    @media (min-width: 1024px) {
+      padding: 18px 32px;
+      font-size: 16px;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 3px;
+    }
+
+    &--primary {
+      background: $ink;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+      &:hover {
+        background: #1a1a1a;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      }
+    }
+
+    &--secondary {
+      background: #fff;
+      color: $ink;
+      border-color: $ink;
+
+      &:hover {
+        background: rgba($ink, 0.04);
+      }
+    }
+  }
+
+  // ---- Rating row -------------------------------------------------------
+  &-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+
+    &-stars {
+      color: $ink;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1px;
+      line-height: 1;
+
+      @media (min-width: 1024px) {
+        font-size: 18px;
+      }
+    }
+
+    &-summary {
+      color: $muted;
+      font-family: $font-body, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 1024px) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  // ---- Trust pills row --------------------------------------------------
+  &-trust {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 12px 0 0;
+    border-top: 1px solid $border-soft;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+
+    @media (min-width: 1024px) {
+      margin-top: 16px;
+      padding-top: 16px;
+      gap: 18px 36px;
+    }
+
+    &-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    &-label {
+      color: $muted;
+      font-family: $font-body, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+
+      @media (min-width: 1024px) {
+        font-size: 13px;
+      }
+    }
+  }
+
+  // ---- Hero image -------------------------------------------------------
+  &-image {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      flex: 0 0 42%;
+      max-width: 540px;
+    }
+  }
+
+  &-image-img {
+    width: 100%;
+    height: auto;
+    max-width: 420px;
+    border-radius: 20px;
+    background: $bg-cream;
+    object-fit: cover;
+
+    @media (min-width: 1024px) {
+      max-width: 100%;
+      border-radius: 24px;
+    }
+  }
+}
+
+// ============================================================================
+// MOBILE HERO (revised) — Figma node 8618:160
+// Plus Jakarta Sans SemiBold 32px with two-color spans (#ad8d71 leading word
+// + #32231d trailing), gradient-text $149 price (#705246 → #463028 vertical),
+// 3 check-circle feature bullets, single CTA, hero image stacked below.
+// Replaces the prior Recoleta+purple overlay from Phase 2.5.
+// ============================================================================
+// ============================================================================
+// HERO — Mobile (Figma 8200:271 / 8618:160)
+// Frame is 361px wide × 118px tall starting at y=50. Bullets at y=176-265.
+// Photo at y=290 (332×300). Trust strip at y=647.
+// Spacing reference (top-to-bottom):
+//   page-top → hero text (8618:160): 50px
+//   hero text bottom → bullet 1: 8px
+//   between bullets: 8-9px
+//   bullet 3 bottom → photo top: 25px
+//   photo bottom → trust strip: 57px (~ but trust is in its own rail row)
+// ============================================================================
+.wlv5__hero-m {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 32px 0 24px; // page-relative top padding (header sits above)
+
+  // ---- Headblock = headline + price (Figma frame 8618:164, gap 14px) ----
+  &-headblock {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  // ---- Two-color headline -----------------------------------------------
+  &-headline {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.32px;
+    color: $body;
+    text-wrap: balance;
+  }
+
+  &-headline-leading {
+    color: #ad8d71; // Warm tan/copper per Figma 8618:165 leading span
+  }
+
+  &-headline-trailing {
+    color: $body;
+  }
+
+  // ---- Price callout (gradient text) ------------------------------------
+  &-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+  }
+
+  &-price-prefix,
+  &-price-suffix {
+    color: $body;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.28px;
+    line-height: normal;
+  }
+
+  &-price-amount {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 28px;
+    letter-spacing: -0.6px;
+
+    // Vertical brown gradient per Figma 8618:168
+    background: linear-gradient(to bottom, #705246 0%, #463028 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  // ---- Bullets — sibling to headblock, 8px below price ------------------
+  // Each bullet row is 24px tall with 8-9px between rows (Figma 8618:545-551).
+  &-bullets {
+    list-style: none;
+    margin: 8px 0 0; // 8px gap from price row per Figma y=168 → y=176
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &-bullet {
+    display: flex;
+    align-items: center;
+    gap: 7px; // Figma 8618:545 inner gap
+    min-height: 24px;
+  }
+
+  &-bullet-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+
+  &-bullet-label {
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: normal; // Figma leading-[normal]
+    letter-spacing: -0.14px;
+  }
+
+  // ---- Hero photo (Figma 8200:272 — 332×300, 25px below bullets) --------
+  &-image {
+    width: 100%;
+    margin-top: 25px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f9f5ef;
+  }
+
+  &-image-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  // ---- Primary CTA (full-width dark pill) -------------------------------
+  &-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px; // iOS HIG minimum touch target
+    padding: 12px 24px;
+    background: #000;
+    color: #fff;
+    border-radius: 32px;
+    text-decoration: none;
+    font-family: $font-body, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.48px;
+    line-height: 1.5;
+    transition: background-color 160ms ease, transform 120ms ease;
+
+    &:hover {
+      background: #1a1a1a;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 3px;
+    }
+  }
+
+  // ---- Trust pills row (USA + FDA pills below CTA) ----------------------
+  &-trust {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 12px 0 0;
+    border-top: 1px solid $border-soft;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+
+  &-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &-trust-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &-trust-label {
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+}
+
+// ============================================================================
+// MOBILE TRUST STRIP — Figma 8618:672
+// Light-grey full-bleed band between Hero photo and Pricing. Two columns
+// separated by a thin vertical divider. Mobile-only.
+//
+// Figma reference: 393px wide × 53px tall, background #f9f9f9
+//   Left:  US flag (33×24) + "Compounded in the USA" + "By State-licensed"
+//   Right: Shield (24×24) + "FDA-Registered Facilities" + "Registered & Inspected"
+//   Heading: Plus Jakarta Sans SemiBold 10px #32231d, leading normal
+//   Subhead: Plus Jakarta Sans Medium 8px #666, leading normal
+// ============================================================================
+.wlv5__trust-strip {
+  width: 100%;
+  background: #f9f9f9;
+  padding: 14px 16px;
+
+  &-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  &-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 8px;
+    min-height: 25px;
+  }
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      height: auto;
+      max-height: 24px;
+      width: auto;
+    }
+  }
+
+  &-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  &-heading {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: normal;
+    color: $body;
+    white-space: nowrap;
+  }
+
+  &-subhead {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 8px;
+    line-height: normal;
+    color: #666666;
+    white-space: nowrap;
+  }
+
+  // Vertical divider between the two columns (Figma line 8618:685)
+  &-divider {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 20px;
+    background: rgba($body, 0.18);
+  }
+}
+
+// ============================================================================
+// "SAME MOLECULES" CALLOUT — mobile-only — Figma node 8200:335
+// Dark display card with white Recoleta headline, large "heros." wordmark,
+// single dark CTA. Sits between Hero and Pricing on mobile only.
+// ============================================================================
+// ============================================================================
+// SAME MOLECULES — Figma 8200:335 (mobile-only cream callout)
+// Card: bg #ffdca7, rounded 16px, 335×495.
+// Headline: Recoleta SemiBold 32px / leading 40px / tracking -0.96px,
+// dark text on cream (overrides Figma's literal `text-white` since white
+// on cream is illegible; design intent reads as dark).
+// "heros." wordmark SVG below headline.
+// CTA: bg #181515, rounded 32px, 265×44, Rethink Sans Bold 15px / 18px white.
+// ============================================================================
+.wlv5__same_molecules {
+  padding: 16px 0 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &-card {
+    position: relative;
+    width: 100%;
+    max-width: 335px;
+    min-height: 495px;
+    border-radius: 16px;
+    background: #ffdca7;
+    overflow: hidden;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  // Figma 8200:347 — Recoleta SemiBold 32px / 40px line / tracking -0.96px
+  &-headline {
+    margin: 0;
+    color: $body;
+    font-family: "Recoleta", $font-display, "Fraunces", "Georgia", serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.96px;
+    text-wrap: balance;
+  }
+
+  // Figma 8200:337 — Big lowercase "heros." wordmark SVG
+  &-wordmark {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      max-width: 335px;
+      display: block;
+    }
+  }
+
+  // Figma 8200:348/8200:349 — Dark pill CTA, 265×44, padding 16x7,
+  // Rethink Sans Bold 15px / 18px line / -0.45px tracking
+  &-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 265px;
+    height: 44px;
+    padding: 7px 16px;
+    background: #181515;
+    color: #fff;
+    border-radius: 32px;
+    text-decoration: none;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: -0.45px;
+    box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 120ms ease, background-color 160ms ease;
+
+    &:hover {
+      background: #2a2424;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
+  // Legacy &-subtext + &-image classes retained as dead style rules until a
+  // sweep pass — not referenced by the current JSX (Figma 8200:335 has neither).
+  &-subtext,
+  &-image {
+    display: none;
+  }
+}
+
+// ============================================================================
+// INSURANCE CHECK — Figma mobile flow between Pricing and BMI
+// Shield icon + "Check your insurance - free" + note + dark CTA + disclaimer.
+// ============================================================================
+// ============================================================================
+// INSURANCE CHECK — Figma 8200:334 + 8475:94 + 8200:274
+// Customer photo above + heading + subhead + black pill CTA + disclaimer.
+// ============================================================================
+.wlv5__insurance {
+  width: 100%;
+  padding: 16px 0 24px;
+
+  @media (min-width: 768px) {
+    padding: 40px 0 24px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    // Figma gap between photo and text-block, then text→CTA, then CTA→disclaimer
+    gap: 24px;
+    align-items: stretch;
+
+    @media (min-width: 768px) {
+      align-items: center;
+      text-align: center;
+      max-width: 560px;
+    }
+  }
+
+  // Figma 8200:334 — Customer photo, 334×437, rounded rectangle
+  &-photo {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f5f3f0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  // Figma 8475:94 — Recoleta SemiBold 16px, leading 28px, #1a1a1a, tracking -0.46px
+  &-headline {
+    margin: 0;
+    color: $ink;
+    font-family: "Recoleta", $font-display, "Fraunces", "Georgia", serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.46px;
+  }
+
+  // Figma subhead — Rethink Sans Regular 10px, leading 16px
+  &-note {
+    margin: 0;
+    color: $muted;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  // Figma 8200:277/278 — Black pill, bg #1a1a19, padding 32x16px, rounded 32px
+  // Text: Rethink Sans Bold 16px, line-height 24px, white
+  &-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 32px;
+    background: #1a1a19;
+    color: #fff;
+    border-radius: 32px;
+    text-decoration: none;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    transition: background-color 160ms ease, transform 120ms ease;
+
+    @media (min-width: 768px) {
+      max-width: 360px;
+    }
+
+    &:hover {
+      background: #2a2a29;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 3px;
+    }
+  }
+
+  // Figma 8200:280 — Rethink Sans Regular 12px, leading 16.8px, color #999
+  &-disclaimer {
+    margin: 0;
+    color: #999999;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16.8px;
+    text-align: left;
+
+    @media (min-width: 768px) {
+      text-align: center;
+    }
+  }
+}
+
+// ============================================================================
+// BMI ELIGIBILITY BANNER — Figma 8585:185 (desktop) / 8200:372 (mobile)
+// Horizontal banner on desktop with CTA pill; stacked centered callout on
+// mobile (CTA hidden — mobile path uses the sticky floating CTA instead).
+// ============================================================================
+.wlv5__bmi-banner {
+  width: 100%;
+  padding: 32px 0;
+
+  @media (min-width: 768px) {
+    padding: 28px 0;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 32px;
+      text-align: left;
+    }
+  }
+
+  // Figma 8200:372 — "BMI 27+? You may qualify."
+  // Recoleta SemiBold 20px, leading 24px, tracking -0.6px, color black, center
+  &-headline {
+    margin: 0;
+    color: #000;
+    font-family: "Recoleta", $font-display, "Fraunces", "Georgia", serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: -0.6px;
+    text-align: center;
+    white-space: nowrap;
+
+    @media (min-width: 768px) {
+      font-size: 22px;
+    }
+  }
+
+  // Figma 8200:372 subhead — "A simple first step toward your GLP-1 journey."
+  // Rethink Sans SemiBold 14px, leading 24px, color black, center
+  &-tagline {
+    margin: 0;
+    color: #000;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: -0.6px;
+    text-align: center;
+    max-width: 360px;
+
+    @media (min-width: 768px) {
+      font-size: 16px;
+      line-height: 1.5;
+      white-space: nowrap;
+      max-width: none;
+    }
+  }
+
+  &-cta {
+    // Mobile: hidden per Figma 8200:372 — mobile flow relies on the sticky
+    // floating CTA instead of stacking another button here.
+    display: none;
+
+    @media (min-width: 768px) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background: $ink;
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: $font-body, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background-color 160ms ease, transform 120ms ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+
+      &:hover {
+        background: #1a1a1a;
+        transform: translateY(-1px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $ink;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  // ---- Arc variant (mobile qualifier section, Figma 8200:350) ----------
+  // When showArc: true, the banner shows headline/subhead, then a light-grey
+  // card containing the BMI half-circle SVG asset (Figma 8200:351 + 8200:352).
+  &--arc &-inner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  &--arc &-cta {
+    display: none;
+  }
+
+  // Figma 8200:351 — bg #fbfbfb, rounded 24px, 334×165 card containing the arc
+  &-arc {
+    width: 100%;
+    max-width: 334px;
+    height: 165px;
+    margin: 8px auto 0;
+    background: #fbfbfb;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 32px;
+    box-sizing: border-box;
+
+    img {
+      // Figma 8200:355 — 257×116 inner SVG, centered
+      width: auto;
+      max-width: 257px;
+      height: auto;
+      max-height: 116px;
+      display: block;
+    }
+  }
+
+  // Marker labels rendered inside the SVG — these classes retained for
+  // backward compatibility but no longer used since the arc is now a single
+  // SVG asset rather than inline paths + label overlay.
+  &-arc-img {
+    width: auto;
+    max-width: 257px;
+    height: auto;
+    max-height: 116px;
+    display: block;
+  }
+}
+
+// ============================================================================
+// PRICING — Figma node 8200:* (mobile flow) / 8585:249 (desktop)
+// Structure: eyebrow + centered heading + toggle + intro card (price L /
+// bullets R) + payment partners row + comparison heading + Heros/Others
+// 2-card grid + gradient-outline "Check Eligibility" CTA.
+// ============================================================================
+.wlv5__pricing {
+  padding: 32px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @media (min-width: 768px) {
+    padding: 56px 0 64px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 80px 0 96px;
+    gap: 32px;
+  }
+
+  // ---- Header (eyebrow + heading) ---------------------------------------
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+
+    @media (min-width: 768px) {
+      align-items: center;
+      gap: 12px;
+      max-width: 900px;
+    }
+  }
+
+  &-eyebrow {
+    margin: 0;
+    color: $ink;
+    font-family: $font-body, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    @media (min-width: 768px) {
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+  }
+
+  &-heading {
+    margin: 0;
+    color: $ink;
+    font-family: $font-display, "Fraunces", "Georgia", serif;
+    font-weight: 700;
+    text-align: center;
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 60;
+    // Mobile: Figma 8599:190 Fraunces Bold 22px #0a0a0a
+    font-size: 22px;
+    line-height: normal;
+
+    @media (min-width: 768px) {
+      font-size: 36px;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 44px;
+      line-height: calc(52 / 44);
+    }
+  }
+
+  // ---- Toggle pill (Monthly / 3-Month) — Figma 8599:191 ----------------
+  // 290px × 45px, bg #f5f3f0, padding 4px, gap 4px, rounded 999px.
+  &-toggle {
+    display: flex;
+    width: 100%;
+    max-width: 290px;
+    height: 45px;
+    padding: 4px;
+    gap: 4px;
+    background: #f5f3f0;
+    border-radius: 999px;
+
+    @media (min-width: 768px) {
+      max-width: 420px;
+      height: auto;
+    }
+  }
+
+  &-toggle-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    // Figma 8599:192 padding 10px vertical, 18px horizontal
+    padding: 10px 18px;
+    border: 0;
+    background: transparent;
+    color: $muted;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    // Figma 8599:195 Rethink Sans Medium 13px
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease,
+      box-shadow 160ms ease;
+
+    &:hover {
+      color: $ink;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: #fff;
+      color: $ink;
+      // Figma 8599:193 Rethink Sans SemiBold 13px
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  // Figma 8599:196 — "SAVE $102" pill: Rethink Sans Bold 9px #1a804d, tracking 0.5px
+  &-toggle-save {
+    color: #1a804d;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  // ---- Intro pricing card — Figma 8599:197 -----------------------------
+  // bg white, border 1px #e5e7eb, rounded 16px, padding 18px, gap 24px,
+  // no center divider in Figma (was added by mistake — removing).
+  &-card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    @media (min-width: 768px) {
+      padding: 20px 28px;
+      max-width: 560px;
+      gap: 32px;
+    }
+  }
+
+  &-card-left {
+    display: flex;
+    flex-direction: column;
+    // Figma 8599:198 gap 10px
+    gap: 10px;
+    align-items: flex-start;
+    flex: 1 1 0;
+    min-width: 0;
+
+    @media (min-width: 768px) {
+      flex: 0 0 auto;
+      padding-right: 28px;
+      border-right: 1px solid $border-soft;
+    }
+  }
+
+  // Figma 8599:199 — INTRO OFFER pill: bg #d4f5d4, padding 10px x 4px,
+  // Rethink Sans Bold 11px #1a804d tracking 0.6px
+  &-intro-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #d4f5d4;
+    color: #1a804d;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    line-height: normal;
+  }
+
+  // Figma 8599:201 — Price row: baseline-aligned, 8px gap
+  &-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    line-height: normal;
+  }
+
+  // Figma 8599:202 — $149: Plus Jakarta Sans Bold 32px #32231d
+  &-price-amount {
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 700;
+    color: $body;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+
+    @media (min-width: 1024px) {
+      font-size: 44px;
+    }
+  }
+
+  // Figma 8599:203 — "first month": Rethink Sans Regular 13px #494949
+  &-price-suffix {
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 400;
+    color: $muted;
+    font-size: 13px;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  // Figma 8599:204 — "Then $199/mo · Cancel anytime":
+  // Rethink Sans Regular 12px #494949
+  &-price-note {
+    margin: 0;
+    color: $muted;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+
+    @media (min-width: 1024px) {
+      font-size: 13px;
+    }
+  }
+
+  // Figma 8599:205 — Right column: 3 bullets, 10px gap between rows
+  &-card-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  // Figma 8599:206 — Benefit row: 10px gap between ✓ and text
+  &-card-bullet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $ink;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    // Figma 8599:208 — Rethink Sans Medium 13px #0a0a0a
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+    white-space: nowrap;
+
+    @media (min-width: 1024px) {
+      font-size: 14px;
+    }
+  }
+
+  // Figma 8599:207 — ✓ in green #29a659, Bold 14px
+  &-card-bullet-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #29a659;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  // ---- Payment partners row — Figma 8618:666 ---------------------------
+  // gap 13px between label and icons; icons themselves gap 7px; icons 26×26
+  &-payment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 4px 0 8px;
+    flex-wrap: wrap;
+  }
+
+  // Figma 8618:667 — Plus Jakarta Sans Medium 14px #32231d
+  &-payment-label {
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  &-payment-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px; // Figma 8618:668 gap 7px between Klarna and Afterpay
+  }
+
+  // Figma 8618:669/670 — 26×26 icons, Klarna rounded 7px
+  &-payment-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    img {
+      display: block;
+      width: 26px;
+      height: 26px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+  }
+
+  // ---- Comparison heading — Figma 8200:443/8200:444 --------------------
+  // "Why pay $1,000+? Same molecule. Different price." centered.
+  // Inter Medium 18px / leading 30px / color #0a0a0a; the "$1,000+?"
+  // segment is SemiBold. We use the project body font (Rethink Sans)
+  // since Inter isn't loaded here; weights map cleanly.
+  &-comparison-heading {
+    margin: 16px 0 0;
+    color: $ink;
+    font-family: $font-body, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 30px;
+    text-align: center;
+    text-wrap: balance;
+
+    @media (min-width: 768px) {
+      margin-top: 24px;
+      font-size: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      margin-top: 32px;
+      font-size: 20px;
+    }
+  }
+
+  // ---- Heros vs Others comparison grid ---------------------------------
+  &-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 4px;
+
+    @media (min-width: 768px) {
+      gap: 20px;
+      max-width: 640px;
+    }
+  }
+
+  // ---- Heros vs Others cards — Figma 8200:415 / 8200:429 ---------------
+  // Container: bg #fff, rounded 16px, padding 16px (Figma sub-frames at
+  // x=16,y=16). Heros card border 1.25px #ff6b4a (coral).
+  &-compare-card {
+    background: #fff;
+    border: 1px solid $border-soft;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @media (min-width: 768px) {
+      padding: 20px;
+    }
+
+    &--heros {
+      border: 1.25px solid #ff6b4a;
+    }
+
+    &--others {
+      // muted, defaults
+    }
+  }
+
+  // Figma 8200:417 — "Heros" label: Inter SemiBold 14px #ff6b4a, leading 20px
+  &-compare-label {
+    color: #ff6b4a;
+    font-family: $font-body, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    .wlv5__pricing-compare-card--others & {
+      color: $muted;
+    }
+  }
+
+  &-compare-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  // Figma 8200:419 — "$165": Inter SemiBold 24px leading 32px #0a0a0a
+  &-compare-price-amount {
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 600;
+    color: $ink;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+
+    @media (min-width: 768px) {
+      font-size: 28px;
+    }
+
+    &--strike {
+      color: $muted;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+  }
+
+  // Figma 8200:421 — "/month": Inter Regular 14px leading 20px #4a5565
+  &-compare-price-per {
+    color: #4a5565;
+    font-family: $font-body, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  // Figma 8200:422 — 3 bullets, gap 4px between rows
+  &-compare-features {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    // Figma 8200:424/426/428 — Inter Regular 12px leading 16px #0a0a0a
+    li {
+      color: $ink;
+      font-family: $font-body, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+
+      @media (min-width: 768px) {
+        font-size: 13px;
+      }
+    }
+
+    &--muted li {
+      color: $muted;
+    }
+  }
+
+  // ---- Gradient-outline "Check Eligibility" CTA — Figma 8200:411 -------
+  // Outer: rounded 720px, full-rainbow gradient. Inner: white pill,
+  // inset 2px top/bottom, 3px left/right (Figma 3.91% × 0.94%).
+  // Text: 15.375px (rounded to 15px), color rgba(26,26,26,0.8),
+  // line-height 17.6px → about 1.16.
+  &-cta {
+    margin-top: 16px;
+    width: 100%;
+    height: 51px;
+    position: relative;
+    display: inline-flex;
+    padding: 2px 3px;
+    text-decoration: none;
+    border-radius: 720px;
+
+    @media (min-width: 768px) {
+      max-width: 420px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 4px;
+    }
+  }
+
+  &-cta-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 720px;
+    z-index: 0;
+    // Figma 8200:412 — 7-stop rainbow gradient at 90deg
+    background: linear-gradient(
+      90deg,
+      #c7e9ab 7%,
+      #90dcf7 15%,
+      #84a9fa 22%,
+      #fbeb6f 32%,
+      #fba69e 41%,
+      #fdd4a3 50%,
+      #fba69e 59%,
+      #fb6fec 68%,
+      #84a9fa 78%,
+      #90dcf7 85%,
+      #c7e9ab 93%
+    );
+  }
+
+  &-cta-text {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: rgba(26, 26, 26, 0.8); // Figma 8200:414 text color
+    border-radius: 720px;
+    font-family: $font-body, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 17.6px;
+    transition: background-color 160ms ease;
+  }
+
+  &-cta:hover &-cta-text {
+    background: rgba(#fff, 0.92);
+  }
+}
+
+// ============================================================================
+// WHY GLP-1 HELPS — Figma 8586:206 (desktop split) / 8200:446 (mobile diagram)
+// Mobile: central vial + 4 labels arranged at corners with dashed connectors.
+// Desktop: side-by-side split — image left, copy + 4 mechanism rows right.
+// ============================================================================
+.wlv5__whyglp1 {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 80px 0 56px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      gap: 32px;
+    }
+  }
+
+  // ---- Header (centered on mobile, left-aligned on desktop) ----
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      max-width: 720px;
+    }
+  }
+
+  // Figma 8200:448 — Plus Jakarta Sans SemiBold 28px, color #32231d, center
+  &-headline {
+    margin: 0;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: normal;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-wrap: balance;
+
+    @media (min-width: 1024px) {
+      font-family: $font-display, "Fraunces", serif;
+      font-weight: 700;
+      font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 60;
+      font-size: 42px;
+      line-height: 1.15;
+      color: $ink;
+    }
+  }
+
+  // Figma 8200:449 — Plus Jakarta Sans Regular 16px, leading 23px, tracking -0.16px
+  &-subhead {
+    margin: 0;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 23px;
+    letter-spacing: -0.16px;
+    text-align: center;
+    max-width: 320px;
+
+    @media (min-width: 1024px) {
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 560px;
+      color: $muted;
+    }
+  }
+
+  // ---- Diagram card — Figma 8200:451 (361×555 white card w/ shadow) -----
+  &-diagram {
+    position: relative;
+    width: 100%;
+    max-width: 361px;
+    height: 555px;
+    margin: 8px 0;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 24px;
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.07),
+      0 1px 4px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+
+    @media (min-width: 1024px) {
+      max-width: none;
+      height: 540px;
+      width: 100%;
+    }
+  }
+
+  // Figma 8200:455/460/465/470 — dashed connector arrows between each
+  // label and the central vial. Positioned absolutely; opacity 0.85 so
+  // they sit visually behind the labels without being too prominent.
+  &-arrow {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.85;
+    height: auto !important;
+  }
+
+  // TL arrow: from "Reduces food cravings" label down to vial center
+  &-arrow--tl {
+    top: 155px;
+    left: 80px;
+    width: 110px;
+  }
+
+  // TR arrow: from "Helps you feel full longer" to vial center
+  &-arrow--tr {
+    top: 215px;
+    right: 80px;
+    width: 90px;
+  }
+
+  // BL arrow: from "Improves blood sugar response" to vial center
+  &-arrow--bl {
+    bottom: 130px;
+    left: 80px;
+    width: 110px;
+  }
+
+  // BR arrow: small connector near "Helps control appetite"
+  &-arrow--br {
+    bottom: 130px;
+    right: 90px;
+    width: 60px;
+  }
+
+  // Figma 8200:452 — central vial illustration, 344×491 inside the card
+  &-vial {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 344px;
+    max-width: calc(100% - 16px);
+    z-index: 1;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 1024px) {
+      position: static;
+      transform: none;
+      flex: 0 0 auto;
+    }
+  }
+
+  // ---- 4 mechanism labels — positioned per Figma 8200:464/469/459/473 ----
+  &-label {
+    position: absolute;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    z-index: 3;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: -0.14px;
+
+    // TL: "Reduces food cravings" — Figma 8200:464 (ml=48, mt=135, w=127)
+    &--tl {
+      top: 135px;
+      left: 16px;
+      max-width: 130px;
+    }
+
+    // TR: "Helps you feel full longer" — 8200:469 (ml=258, mt=189, w=99)
+    &--tr {
+      top: 189px;
+      right: 8px;
+      max-width: 110px;
+    }
+
+    // BL: "Improves blood sugar response" — 8200:459 (ml=24, mt=387, w=135)
+    &--bl {
+      top: 387px;
+      left: 8px;
+      max-width: 145px;
+    }
+
+    // BR: "Helps control appetite" — 8200:473 (ml=267, mt=393, w=90)
+    &--br {
+      top: 393px;
+      right: 8px;
+      max-width: 100px;
+    }
+
+    @media (min-width: 1024px) {
+      position: static;
+      transform: none;
+      text-align: left;
+      flex-direction: row;
+      max-width: none;
+    }
+  }
+
+  // Figma 8200:458 — small circle dot icon next to label text
+  &-label-dot {
+    width: 12px;
+    height: 12px;
+    margin-top: 4px;
+    border-radius: 50%;
+    border: 1.5px solid #c8956d;
+    background: transparent;
+    flex: 0 0 12px;
+  }
+
+  // Figma 8200:453/454 — Beige caption pill at the bottom of the card
+  // bg #f6efe7, rounded 12px, padding 15px x 8px, max-width 286
+  // Text: Plus Jakarta Sans Medium 14px / leading 24px / #32231d
+  &-caption {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    margin: 0;
+    padding: 8px 15px;
+    background: #f6efe7;
+    border-radius: 12px;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: -0.14px;
+    text-align: center;
+    width: calc(100% - 32px);
+    max-width: 316px;
+  }
+
+  // Backward-compat: old class names retained as dead rules
+  &-diagram-svg,
+  &-disclaimer {
+    display: none;
+  }
+}
+
+// ============================================================================
+// MADE HERE — Figma mobile + desktop trust band (US-licensed pharmacies +
+// US map with pin markers + "Active in 46 States" label)
+// ============================================================================
+.wlv5__madehere {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 64px 0 48px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  // Figma 8618:720 — heading + body block, 361px wide, gap 16px, text center
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    max-width: 361px;
+    color: $body;
+  }
+
+  // Figma 8618:721 — Plus Jakarta Sans SemiBold 28px / leading normal
+  &-headline {
+    margin: 0;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: normal;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+
+    @media (min-width: 1024px) {
+      font-family: $font-display, "Fraunces", serif;
+      font-weight: 700;
+      font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 60;
+      font-size: 42px;
+      line-height: 1.15;
+      color: $ink;
+    }
+  }
+
+  // Figma 8618:722 — Plus Jakarta Sans Regular 16px / leading 23px / tracking -0.16px
+  &-body {
+    margin: 0;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 23px;
+    letter-spacing: -0.16px;
+    max-width: 361px;
+
+    @media (min-width: 1024px) {
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 560px;
+      color: $muted;
+    }
+  }
+
+  // Figma 8618:723 — White card containing map + labels + credential row
+  // 361×338, bg white, border 1px #eaeaea, rounded 24px, shadow
+  &-card {
+    width: 100%;
+    max-width: 361px;
+    height: 338px;
+    position: relative;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.07),
+      0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  // Labels above the map
+  &-card-labels {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  // Figma 8618:726 — "Pharmacy Network": Plus Jakarta Sans Medium 10px #32231d tracking -0.1px
+  &-network-label {
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: normal;
+    letter-spacing: -0.1px;
+  }
+
+  // Figma 8618:725 — "Active in 46 States" with dot before: same typography + dot bullet
+  &-network-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: normal;
+    letter-spacing: -0.1px;
+  }
+
+  &-network-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: $body;
+    flex: 0 0 3px;
+  }
+
+  // Figma 8618:724 — Map image, slightly bleeds left
+  &-map {
+    position: absolute;
+    top: 30px;
+    left: -14px;
+    right: -14px;
+    height: 205px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+  }
+
+  // Figma 8618:727/728 — Bottom credential row, 95px tall, rounded bottom 10px,
+  // bg rgba(255,255,255,0.2), border #ebeae8
+  &-credentials {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 95px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #ebeae8;
+    border-radius: 0 0 24px 24px;
+    margin: 0;
+    padding: 17px 20px 22px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  &-credential {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    // Vertical dividers between credentials (Figma 8618:741, 8618:742)
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -17px;
+      bottom: -22px;
+      width: 1px;
+      background: #ebeae8;
+    }
+  }
+
+  // Figma 8618:730 — Cream circle bg, 33×33, rounded 20.5px, padding 10x11
+  &-credential-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 20.5px;
+    background: #f6f4ef;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+  }
+
+  // Figma 8618:732 — Plus Jakarta Sans Medium 10px #28374d center
+  &-credential-label {
+    color: #28374d;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: normal;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  // Figma 8618:743 — 4 feature checks, gap 12px, full width
+  &-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 361px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  // Figma 8618:744 — gap 7px between icon and label
+  &-feature {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &-feature-icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+  }
+
+  // Figma 8618:746 — Plus Jakarta Sans Medium 12px tracking -0.12px
+  &-feature-label {
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: -0.12px;
+  }
+
+  // Legacy network pill — dead style, retained for safety
+  &-network,
+  &-network-divider {
+    display: none;
+  }
+}
+
+// ============================================================================
+// EVIDENCE — Figma node 8624:178 ("Rooted in evidence-based care")
+// Full-bleed cream band. Inner content rails to max 1280.
+// ============================================================================
+.wlv5__evidence {
+  width: 100%;
+  background: #f8f5ef;
+  padding: 64px 0 80px;
+
+  @media (min-width: 1024px) {
+    padding: 144px 0 112px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1280px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+
+    @media (min-width: 768px) {
+      padding: 0 24px;
+      gap: 40px;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 0 32px;
+      gap: 56px;
+    }
+  }
+
+  // ---- Editorial hero image --------------------------------------------
+  &-hero {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+
+    @media (min-width: 1024px) {
+      border-radius: 24px;
+    }
+  }
+
+  &-hero-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+
+    @media (min-width: 600px) {
+      height: 360px;
+    }
+
+    @media (min-width: 1024px) {
+      height: 460px;
+    }
+  }
+
+  // ---- Heading group ---------------------------------------------------
+  &-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+
+    @media (min-width: 1024px) {
+      gap: 16px;
+    }
+  }
+
+  &-eyebrow {
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    @media (min-width: 1024px) {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  &-headline {
+    font-family: $font-display, "Fraunces", serif;
+    font-weight: 600;
+    color: $ink;
+    margin: 0;
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 96;
+
+    font-size: 34px;
+    line-height: 1.1;
+
+    @media (min-width: 768px) {
+      font-size: 44px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 56px;
+      line-height: calc(64 / 56);
+    }
+  }
+
+  &-subhead {
+    margin: 0;
+    color: $muted;
+    font-family: $font-display, "Fraunces", serif;
+    font-weight: 400;
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 32;
+
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 760px;
+
+    @media (min-width: 1024px) {
+      font-size: 19px;
+      line-height: calc(30 / 19);
+    }
+  }
+
+  // ---- Molecule cards --------------------------------------------------
+  &-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+
+    @media (min-width: 900px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+  }
+
+  &-card {
+    background: #fff;
+    border: 1px solid $border-soft;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (min-width: 1024px) {
+      padding: 40px;
+      gap: 20px;
+      border-radius: 24px;
+    }
+  }
+
+  &-card-image {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+
+    @media (min-width: 1024px) {
+      border-radius: 16px;
+    }
+  }
+
+  &-card-image-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+
+    @media (min-width: 1024px) {
+      height: 220px;
+    }
+  }
+
+  &-card-tag {
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    @media (min-width: 1024px) {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+    }
+  }
+
+  &-card-title {
+    font-family: $font-display, "Fraunces", serif;
+    font-weight: 700;
+    color: $ink;
+    margin: 0;
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 60;
+
+    font-size: 28px;
+    line-height: 1.12;
+
+    @media (min-width: 1024px) {
+      font-size: 36px;
+      line-height: calc(42 / 36);
+    }
+  }
+
+  &-card-description {
+    margin: 0;
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+
+    @media (min-width: 1024px) {
+      font-size: 16px;
+      line-height: calc(26 / 16);
+    }
+  }
+
+  &-card-divider {
+    border: 0;
+    height: 1px;
+    background: $border-soft;
+    margin: 4px 0;
+    width: 100%;
+  }
+
+  &-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  &-card-meta-label {
+    color: #736e6b;
+    font-family: $font-body, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    @media (min-width: 1024px) {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  &-card-meta-text {
+    margin: 0;
+    color: $body;
+    font-family: $font-body, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+
+    @media (min-width: 1024px) {
+      font-size: 14px;
+      line-height: calc(22 / 14);
+    }
+
+    &--refs {
+      color: $muted;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.55;
+
+      @media (min-width: 1024px) {
+        font-size: 13px;
+        line-height: calc(20 / 13);
+      }
+    }
+  }
+
+  &-disclaimer {
+    margin: 0;
+    color: #736e6b;
+    font-family: $font-body, sans-serif;
+    font-size: 11px;
+    line-height: 1.65;
+    text-align: center;
+    max-width: 900px;
+  }
+}
+
+// ============================================================================
+// FLOATING CTA — fixed bottom conversion bar, reveals on scroll
+// Not from Figma — added per CRO review as a sticky conversion path for the
+// long-scroll page. Translucent white + backdrop-blur so content stays
+// readable; session-dismissible.
+// ============================================================================
+.wlv5__floating-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(110%);
+  transition: opacity 220ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  // iOS notch / home-indicator safety
+  padding-bottom: env(safe-area-inset-bottom, 0);
+
+  // Respect reduced-motion users — fade only, no slide.
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 160ms linear;
+    transform: none;
+  }
+
+  // Don't print this bar
+  @media print {
+    display: none !important;
+  }
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 1280px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    // Translucent surface
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-top: 1px solid rgba($ink, 0.06);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+
+    @media (min-width: 768px) {
+      padding: 12px 18px;
+      // Floating pill on desktop — narrower, centered, rounded
+      max-width: 640px;
+      margin: 0 auto 16px;
+      border-radius: 999px;
+      border: 1px solid rgba($ink, 0.06);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  &-price {
+    flex: 0 0 auto;
+    color: $ink;
+    font-family: $font-body, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0 4px 0 8px;
+    line-height: 1;
+    white-space: nowrap;
+
+    // Hide the price snippet on very narrow phones — the CTA is the priority
+    @media (max-width: 380px) {
+      display: none;
+    }
+  }
+
+  &-btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    background: $ink;
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: $font-body, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: background-color 160ms ease, transform 120ms ease;
+    white-space: nowrap;
+
+    @media (min-width: 768px) {
+      padding: 12px 22px;
+    }
+
+    &:hover {
+      background: #1a1a1a;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 3px;
+    }
+  }
+
+  &-dismiss {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: $muted;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 160ms ease, color 160ms ease;
+    padding: 0;
+
+    &:hover {
+      background: rgba($ink, 0.06);
+      color: $ink;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// ============================================================================
+// TESTIMONIAL — single customer photo w/ progress overlays baked in (Figma
+// composites the overlays into the image), plus quote + attribution
+// ============================================================================
+.wlv5__testimonial {
+  width: 100%;
+  padding: 24px 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  @media (min-width: 1024px) {
+    padding: 40px 0 24px;
+    gap: 18px;
+  }
+
+  &-photo {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 16px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &-quote {
+    margin: 0;
+    max-width: 480px;
+    color: $body;
+    font-family: $font-display, "Fraunces", serif;
+    font-weight: 500;
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 32;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+
+    @media (min-width: 1024px) {
+      font-size: 19px;
+    }
+  }
+
+  &-attr {
+    margin: 0;
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &-disclaimer {
+    margin: 4px 0 0;
+    color: $muted;
+    font-family: $font-body, sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 360px;
+  }
+}
+
+// ============================================================================
+// CARE STEPS — "Your care, made simple. Guided by experts." 3-step process
+// ============================================================================
+.wlv5__care {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 64px 0 48px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+  }
+
+  // Eyebrow pill — "HOW IT WORKS" in a rounded pill at the top
+  &-eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #eaeaea;
+    border-radius: 999px;
+    background: #fff;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    @media (min-width: 1024px) {
+      font-size: 11px;
+    }
+  }
+
+  // Heading split: primary (Recoleta SemiBold) + emphasis (Recoleta italic)
+  &-heading {
+    margin: 0;
+    color: $body;
+    font-family: "Recoleta", $font-display, "Fraunces", "Georgia", serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.15;
+    text-wrap: balance;
+    text-align: center;
+
+    @media (min-width: 1024px) {
+      font-size: 44px;
+    }
+  }
+
+  &-heading-primary {
+    display: inline;
+  }
+
+  // "Guided by experts." in italic Recoleta
+  &-heading-emphasis {
+    display: inline;
+    font-style: italic;
+  }
+
+  &-subhead {
+    margin: 0;
+    color: $muted;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 360px;
+
+    @media (min-width: 1024px) {
+      font-size: 16px;
+      max-width: 560px;
+    }
+  }
+
+  &-steps {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @media (min-width: 1024px) {
+      gap: 16px;
+    }
+  }
+
+  // Step card — Figma mobile shows 2-column: text LEFT, image RIGHT
+  &-step {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: stretch;
+
+    @media (min-width: 768px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center;
+    }
+  }
+
+  &-step-text {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media (min-width: 1024px) {
+      padding: 36px 40px;
+    }
+  }
+
+  // Step pill — "STEP 01" in cream rounded pill (Figma reference)
+  &-step-number {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: #f3f0eb;
+    border-radius: 999px;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    align-self: flex-start;
+  }
+
+  &-step-title {
+    margin: 4px 0 0;
+    color: $body;
+    font-family: "Recoleta", $font-display, "Fraunces", serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.2;
+
+    @media (min-width: 768px) {
+      font-size: 22px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 28px;
+    }
+  }
+
+  &-step-desc {
+    margin: 0;
+    color: $muted;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+
+    @media (min-width: 768px) {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  &-step-image {
+    background: #f8f5ef;
+    position: relative;
+    min-height: 160px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 1024px) {
+      min-height: 280px;
+    }
+  }
+
+  &-features {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 12px 16px;
+    border: 1px solid $border-soft;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px 16px;
+  }
+
+  &-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: $body;
+    font-family: $font-body, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    @media (min-width: 768px) {
+      font-size: 13px;
+    }
+  }
+
+  &-feature-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #1a804d;
+    display: inline-block;
+    flex: 0 0 6px;
+  }
+}
+
+// ============================================================================
+// MEDICAL TEAM — Figma mobile "Meet Your Medical Team" w/ doctor cards
+// ============================================================================
+.wlv5__team {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 64px 0 48px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+  }
+
+  // Figma 8200:327 — Recoleta SemiBold 24px / leading 32px / #1a1a1a
+  &-heading {
+    margin: 0;
+    color: $ink;
+    font-family: "Recoleta", $font-display, "Fraunces", serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+
+    @media (min-width: 1024px) {
+      font-size: 42px;
+    }
+  }
+
+  // Figma 8200:328 — Rethink Sans Regular 16px / leading 24px / #666
+  &-subhead {
+    margin: 0;
+    color: #666666;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    max-width: 293px;
+
+    @media (min-width: 1024px) {
+      max-width: 560px;
+    }
+  }
+
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 289px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 720px;
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1080px;
+    }
+  }
+
+  // Figma 8475:98 — bg #f6f6f6, rounded 24px, ~289x559
+  &-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f6f6f6;
+    border-radius: 24px;
+  }
+
+  // Figma 8200:475 — Doctor photo, square 249×249, rounded 16px
+  &-card-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #fff;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  // Figma 8475:100 — Rethink Sans ExtraBold 16px / leading 24px / #101828
+  &-card-name {
+    margin: 16px 0 0;
+    color: $ebony;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  &-card-credentials {
+    margin: 0;
+    color: #364153;
+    opacity: 0.8;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  // Figma 8475:101 — Rethink Sans Medium 14px / leading 22.75px / #364153 / 80% opacity
+  &-card-bio {
+    margin: 8px 0 0;
+    color: #364153;
+    opacity: 0.8;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 22.75px;
+    text-align: center;
+  }
+
+  // Figma 8475:102/103 — Pair of 28×28 school logos centered below bio
+  &-card-schools {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &-card-school {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 28px;
+      height: 28px;
+      display: block;
+      object-fit: contain;
+    }
+  }
+}
+
+// ============================================================================
+// CUSTOMER SAYS — Figma 8200:281 (4-card horizontal scroller)
+// "What Customer Says" heading + 4 cards: each 302×~436 with photo top
+// and name + quote bottom. Mobile-only horizontal scroll.
+// ============================================================================
+.wlv5__customer-says {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 56px 0 40px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 1080px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  // Figma 8200:282 — "Heading 2 → What Customer Says" left-aligned
+  &-heading {
+    margin: 0;
+    color: $ink;
+    font-family: "Recoleta", $font-display, "Fraunces", serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+
+    @media (min-width: 1024px) {
+      font-size: 36px;
+    }
+  }
+
+  // Horizontal scrolling card list — mobile uses scroll-snap, desktop
+  // could either wrap to grid or keep scroll. For now: scroll on all.
+  &-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0 16px 16px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    @media (min-width: 1024px) {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 24px 16px;
+      gap: 20px;
+    }
+  }
+
+  // Figma 8200:284 — 302×~436 card with photo top + text bottom
+  &-card {
+    flex: 0 0 auto;
+    width: 302px;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  &-card-photo {
+    width: 100%;
+    height: 240px;
+    background: #f5f3f0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &-card-text {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Figma 8200:288 — "Rebecca F." Heading 3 style
+  &-card-name {
+    margin: 0;
+    color: $ink;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  // Figma 8200:289 — Body quote, soft
+  &-card-quote {
+    margin: 0;
+    color: $body;
+    font-family: "Plus Jakarta Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    quotes: none;
+  }
+}
+
+// ============================================================================
+// TRUST BADGES ROW — HIPAA, FDA, Board-Cert, SSL, 100% Satisfaction
+// ============================================================================
+.wlv5__trustbadges {
+  width: 100%;
+  padding: 12px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 24px 0 32px;
+  }
+
+  &-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 480px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 18px;
+
+    @media (min-width: 768px) {
+      max-width: 640px;
+      gap: 16px 28px;
+    }
+  }
+
+  // Figma 8200:373/377/379 — badges at 70% opacity, small badge images
+  &-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 160ms ease;
+
+    img {
+      width: auto;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+
+      @media (min-width: 768px) {
+        height: 28px;
+      }
+
+      @media (min-width: 1024px) {
+        height: 32px;
+      }
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// ============================================================================
+// FAQ ACCORDION — Figma mobile end-of-page section + desktop "Questions"
+// White card per item, question + plus/minus toggle, expandable answer.
+// ============================================================================
+.wlv5__faq {
+  width: 100%;
+  padding: 32px 0 24px;
+
+  @media (min-width: 1024px) {
+    padding: 64px 0 48px;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (min-width: 1024px) {
+      gap: 24px;
+    }
+  }
+
+  // Heading style — matches Figma Recoleta / serif treatment
+  &-heading {
+    margin: 0 0 4px;
+    color: $ink;
+    font-family: "Recoleta", $font-display, "Fraunces", serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+
+    @media (min-width: 1024px) {
+      font-size: 36px;
+      line-height: 1.15;
+    }
+  }
+
+  // Figma 8475:106 — 12px gap between FAQ item cards
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  // Figma 8721:163 — Card: bg white, border 1px #eaeaea, rounded 16px,
+  // padding 18px top, 20px sides, 20px bottom
+  &-item {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+
+    &--open {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  // Figma 8721:163 — flex w/ gap 12px between Q/A col and toggle
+  &-question {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px 20px;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    color: #000;
+
+    @media (min-width: 1024px) {
+      padding: 20px 24px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: -2px;
+    }
+  }
+
+  // Figma 8721:165 — DM Serif Display Regular 20px / leading normal / black
+  // Project fallback chain: Recoleta → Fraunces → Georgia → serif
+  &-question-text {
+    flex: 1 1 auto;
+    font-family: "DM Serif Display", "Recoleta", $font-display, "Fraunces",
+      "Georgia", serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: normal;
+    color: #000;
+
+    @media (min-width: 1024px) {
+      font-size: 22px;
+    }
+  }
+
+  // Figma 8721:167 — 28×28 toggle box with 12×1.6px bar(s)
+  // Open: minus bar only. Closed: plus (horizontal + vertical).
+  // We use a pseudo-element strategy via CSS text content for now.
+  &-question-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #4d453d;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+
+    // Override default + / − rendering with cleaner bar rectangles
+    &::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 1.6px;
+      background: #4d453d;
+      border-radius: 1px;
+    }
+
+    // Plus mode (item closed): add vertical bar
+    .wlv5__faq-item:not(.wlv5__faq-item--open) > .wlv5__faq-question
+      & {
+      &::after {
+        content: "";
+        position: absolute;
+        width: 1.6px;
+        height: 12px;
+        background: #4d453d;
+        border-radius: 1px;
+      }
+    }
+
+    // Hide the text "+" / "−" inside since we render bars via pseudo-elements
+    font-size: 0;
+  }
+
+  // Figma 8721:166 — Rethink Sans Regular 12px / leading 18px / #4a5565
+  &-answer {
+    padding: 0 20px 20px;
+    color: #4a5565;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+
+    @media (min-width: 1024px) {
+      padding: 0 24px 24px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+}
+
+// ============================================================================
+// FOOTER — Figma mobile + desktop dark navy footer w/ LegitScript + Made-USA
+// badges, disclaimer, support + contacts columns, social icons, and a
+// large "heros." display wordmark anchoring the bottom.
+// ============================================================================
+.wlv5__footer {
+  margin-top: 32px;
+  // Figma 8200:329 — Dark brown footer card, not navy
+  background: #453737;
+  color: rgba(#fff, 0.85);
+  border-radius: 24px 24px 0 0;
+  position: relative;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    margin-top: 56px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  &-inner {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    padding: 32px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+
+    @media (min-width: 768px) {
+      padding: 56px 32px 32px;
+      gap: 32px;
+    }
+  }
+
+  &-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    @media (min-width: 768px) {
+      gap: 40px;
+    }
+  }
+
+  &-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      height: auto;
+      width: auto;
+      max-height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+
+      @media (min-width: 768px) {
+        max-height: 110px;
+      }
+    }
+  }
+
+  &-disclaimer {
+    margin: 0;
+    color: rgba(#fff, 0.72);
+    font-family: $font-body, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: center;
+    max-width: 560px;
+
+    @media (min-width: 768px) {
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+  }
+
+  &-columns {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+
+    @media (min-width: 768px) {
+      gap: 80px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  }
+
+  &-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Figma 8200:329 — Column headings: Recoleta Medium 16px / opacity 60% /
+  // line 1.4 / tracking -0.32px / white
+  &-col-title {
+    margin: 0 0 4px;
+    color: #fff;
+    font-family: "Recoleta", $font-display, "Fraunces", serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.32px;
+    opacity: 0.6;
+
+    @media (min-width: 1024px) {
+      font-size: 18px;
+    }
+  }
+
+  // Figma 8200:329 — Column links 8px gap
+  &-col-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Figma 8200:329 — Footer links: Rethink Sans Regular 14px / leading 20px /
+  // tracking -0.28px / white
+  &-link {
+    color: #fff;
+    font-family: "Rethink Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.28px;
+    text-decoration: none;
+    transition: opacity 160ms ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  // Figma 8200:329 — Social row 8px gap, 40×40 icons
+  &-social {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    transition: transform 120ms ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
+  // Figma 8200:329 — Copyright: DM Sans Regular 16px / #85868d / tracking -0.32px
+  &-copyright {
+    margin: 8px 0 0;
+    color: #85868d;
+    font-family: "DM Sans", $font-body, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.32px;
+    text-align: center;
+  }
+
+  // Divider line above copyright (Figma 8200:329 1px rgba(133,134,141,0.2))
+  &-divider {
+    margin: 16px 0 12px;
+    border: 0;
+    height: 1px;
+    background: rgba(133, 134, 141, 0.2);
+    width: 100%;
+  }
+
+  // Big "heros." wordmark SVG anchoring the bottom — Figma 8200:329;348:2594
+  // (295×86 image, positioned bottom-center inside the footer card).
+  &-wordmark {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    padding: 0 20px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    user-select: none;
+
+    img {
+      width: 100%;
+      max-width: 295px;
+      height: auto;
+      display: block;
+
+      @media (min-width: 768px) {
+        max-width: 480px;
+      }
+
+      @media (min-width: 1024px) {
+        max-width: 640px;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Footer placeholder (deprecated — kept for transition; remove in cleanup)
+// ============================================================================
+.wlv5__footer_placeholder {
+  margin-top: 80px;
+  background: $ebony;
+  color: rgba(#fff, 0.85);
+
+  &-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+
+    @media (min-width: 768px) {
+      padding: 56px 24px;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 64px 32px;
+    }
+  }
+
+  &-logo {
+    width: auto;
+    height: 24px;
+  }
+
+  &-disclaimer {
+    margin: 0;
+    color: rgba(#fff, 0.7);
+    font-family: $font-body, sans-serif;
+    font-size: 12px;
+    line-height: 1.55;
+    max-width: 720px;
+  }
+
+  &-copyright {
+    margin: 0;
+    color: rgba(#fff, 0.5);
+    font-family: $font-body, sans-serif;
+    font-size: 12px;
+  }
+}

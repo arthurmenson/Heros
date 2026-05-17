@@ -9,7 +9,7 @@ interface ConditionalWrapperProps {
   footer: React.ReactNode;
 }
 
-const AB_PATHS = ["/weight-loss-v2", "/weight-loss-v3", "/sexual-health-v2", "/weight-loss-v4"];
+const AB_PATHS = ["/weight-loss-v2", "/weight-loss-v3", "/sexual-health-v2", "/weight-loss-v4", "/weight-loss-v5"];
 
 export default function ConditionalWrapper({
   children,

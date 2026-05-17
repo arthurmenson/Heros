@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 40 27.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="US flag" clip-path="url(#clip0_0_41)">
+<path id="Vector" d="M40 0H0V27.5H40V0Z" fill="var(--fill-0, #B22234)"/>
+<path id="Vector_2" d="M40 2.125H0V4.25H40V2.125Z" fill="var(--fill-0, white)"/>
+<path id="Vector_3" d="M40 6.375H0V8.5H40V6.375Z" fill="var(--fill-0, white)"/>
+<path id="Vector_4" d="M40 10.625H0V12.75H40V10.625Z" fill="var(--fill-0, white)"/>
+<path id="Vector_5" d="M40 14.875H0V17H40V14.875Z" fill="var(--fill-0, white)"/>
+<path id="Vector_6" d="M40 19.125H0V21.25H40V19.125Z" fill="var(--fill-0, white)"/>
+<path id="Vector_7" d="M40 23.375H0V25.5H40V23.375Z" fill="var(--fill-0, white)"/>
+<path id="Vector_8" d="M16.25 0H0V14.875H16.25V0Z" fill="var(--fill-0, #3C3B6E)"/>
+</g>
+<defs>
+<clipPath id="clip0_0_41">
+<rect width="40" height="27.5" fill="white"/>
+</clipPath>
+</defs>
+</svg>

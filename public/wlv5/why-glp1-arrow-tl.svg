@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 140.141 143.019" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1707480555">
+<path id="Vector 2934" d="M97.5467 0.745026C114.241 77.5261 72.9172 118.775 37.8416 128.055" stroke="var(--stroke-0, #AD8D71)" stroke-width="1.48974" stroke-linecap="round" stroke-dasharray="4.47 4.47"/>
+<g id="Frame 1410086573">
+<rect x="21.3914" y="119.183" width="23.8359" height="23.8359" rx="11.9179" fill="var(--fill-0, #9A7C61)"/>
+<g id="Ellipse 1993">
+<circle cx="33.3094" cy="131.101" r="7.44871" fill="url(#paint0_linear_8713_389)"/>
+<circle cx="33.3094" cy="131.101" r="7.44871" fill="url(#paint1_linear_8713_389)"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_8713_389" x1="33.3094" y1="123.652" x2="33.3094" y2="138.55" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF7DA"/>
+<stop offset="1" stop-color="#FFFBEE"/>
+</linearGradient>
+<linearGradient id="paint1_linear_8713_389" x1="33.3094" y1="123.652" x2="33.3094" y2="138.55" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF9EF"/>
+<stop offset="0.822115" stop-color="#EDD9B7"/>
+</linearGradient>
+</defs>
+</svg>

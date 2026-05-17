@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 17.6667 17.6667" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="elements">
+<path id="Ellipse 1334" d="M17.1667 8.83333C17.1667 4.23096 13.4357 0.5 8.83333 0.5C4.23096 0.5 0.5 4.23096 0.5 8.83333C0.5 13.4357 4.23096 17.1667 8.83333 17.1667C13.4357 17.1667 17.1667 13.4357 17.1667 8.83333Z" fill="var(--fill-0, #EBCFA0)" stroke="url(#paint0_linear_8713_404)" stroke-opacity="0.39"/>
+<path id="Vector 6662" d="M5.5 9.45833C5.5 9.45833 6.83333 10.2188 7.5 11.3333C7.5 11.3333 9.5 6.95833 12.1667 5.5" stroke="url(#paint1_linear_8713_404)" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_8713_404" x1="8.83333" y1="0.5" x2="8.83333" y2="17.1667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AD8D71"/>
+<stop offset="1" stop-color="#EDD9B7"/>
+</linearGradient>
+<linearGradient id="paint1_linear_8713_404" x1="8.83333" y1="5.5" x2="8.83333" y2="11.3333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AD8D71"/>
+<stop offset="1" stop-color="#AD8D71"/>
+</linearGradient>
+</defs>
+</svg>
