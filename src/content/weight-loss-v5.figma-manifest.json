@@ -6,8 +6,8 @@
     "mobile": "8200:271",
     "desktop": "8585:163"
   },
-  "lastSync": "2026-05-17T18:31:41Z",
-  "lastSyncCommit": "48cc99b4b6ecba78077dd00b2caa6e4f06ad0511",
+  "lastSync": "2026-05-17T21:10:52Z",
+  "lastSyncCommit": "35b1a6068c9da6f74aeff3cdfca806a555e707c0",
   "branch": null,
   "compliancePack": "glp1",
   "vertical": "GLP-1",
@@ -149,7 +149,61 @@
       "type": "designer-iteration",
       "description": "Figma price row reads 'Start $149 / first Mo. then $199 Cancel anytime' — 'Start' prefix is awkward. May be in-progress designer edit. Code re-synced to match literal Figma text per pixel-perfect rule; flag for designer clarification.",
       "openedAt": "2026-05-17",
+      "status": "accepted-as-intended"
+    },
+    {
+      "id": "WLV5-DRIFT-FOOTER-SUPPLEMENT-2026-05-17",
+      "section": "Footer",
+      "type": "compliance-risk",
+      "description": "Figma footer briefly contained supplement-product copy ('GLP-1 Daily Support+ ... 10 clinically-studied ingredients') plus tryeden.com style references — flagged as cross-brand asset bleed / supplement-on-Rx-page compliance risk. Designer cleaned up Figma file at 2026-05-17T21:10:52Z; supplement copy removed.",
+      "openedAt": "2026-05-17",
+      "status": "resolved-by-designer"
+    },
+    {
+      "id": "WLV5-CREDENTIALS-PATEL-2026-05-17",
+      "section": "MedicalTeam",
+      "type": "clinical-credential-change",
+      "description": "Dr. Amber Patel's credentials changed in Figma bio from 'Internal Medicine' to 'Family Medicine'. Code re-synced to match Figma. Needs confirmation with clinical team / Dr. Patel that the new specialty descriptor is accurate.",
+      "openedAt": "2026-05-17",
       "status": "open"
+    }
+  ],
+  "deferredRedesignItems": [
+    {
+      "id": "WLV5-V6-TRUST-MARQUEE",
+      "section": "TrustMarquee",
+      "description": "New 'Backed by clinical guidance. Built for real life.' section with scrolling press logos (healthline, WebMD, verywell health, Forbes HEALTH, THE OBESITY SOCIETY, MAYO CLINIC, THE ENDOCRINE SOCIETY). Not yet implemented; defer to v6 build pass.",
+      "figmaNode": "8729:214"
+    },
+    {
+      "id": "WLV5-V6-LOVED-BY-THOUSANDS",
+      "section": "LovedByThousands",
+      "description": "New social-proof headline 'Loved by thousands' above the pricing area. Not yet implemented; defer to v6.",
+      "figmaNode": "8782:193"
+    },
+    {
+      "id": "WLV5-V6-IMAGE-37-38",
+      "section": "MidPageImages",
+      "description": "Two new editorial images between Made Here and Customer Says (331×260 and 330×328). Not yet implemented; defer to v6.",
+      "figmaNodes": ["8776:297", "8776:300"]
+    },
+    {
+      "id": "WLV5-V6-COMPLIANCE-BADGES",
+      "section": "ComplianceBadges",
+      "description": "New Board-Certified Physicians + HIPAA Compliant badge row below Medical Team. Existing TrustBadges section partially covers this; defer to v6 for exact placement.",
+      "figmaNode": "8731:510"
+    },
+    {
+      "id": "WLV5-V6-FOOTER-REDESIGN",
+      "section": "Footer",
+      "description": "Figma footer changed from dark brown card with Support/Contacts columns to a different layout with brown gradient bg, simplified nav (Terms/Privacy/Medical disclaimer), Contacts subhead, and big heros wordmark. Defer to v6 for full footer refactor.",
+      "figmaNode": "8782:298"
+    },
+    {
+      "id": "WLV5-V6-CARE-STEPS-REMOVAL",
+      "section": "CareSteps",
+      "description": "Figma removed the 3-step Care Steps section. Code still mounts it. Defer decision: confirm with designer whether to remove from code or keep as Heros-platform value-add.",
+      "figmaNode": "8200:572"
     }
   ]
 }

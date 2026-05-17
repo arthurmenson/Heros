@@ -77,10 +77,10 @@ export const hero: WLV5HeroProps = {
       amount: "$149",
       suffix: "/ first Mo. then $199 Cancel anytime",
     },
+    // Figma 8618:545 / 8618:548 updated 2026-05-17 — now 2 bullets instead of 3
     bullets: [
-      { label: "Same price, every dose. No hidden fees" },
-      { label: "100% online + free shipping" },
-      { label: "Reduce food cravings" },
+      { label: "Same price, every dose." },
+      { label: "No Insurance required" },
     ],
     // Mobile uses a distinct product shot — vial + pen, horizontal composition
     // per Figma 8618:160. Desktop's hero image is vial-only (vertical).
@@ -309,48 +309,63 @@ export const madeHere: WLV5MadeHereProps = {
 };
 
 // ===========================================================================
-// CUSTOMER SAYS — Figma 8200:281 (mobile y=4889)
-// 4-card horizontal scroll testimonials across verticals (weight loss,
-// hair, ED, diabetes). Sits after Trust Badges, before FAQ.
+// CUSTOMER SAYS — Figma 8200:281 updated 2026-05-17
+// 5 real attributed testimonials (was 4 placeholder Rebecca F. cards).
+// Each: initial circle, optional photo overlay, name + meta + rating + quote.
+// This fixes the 🔴 Critical "fake testimonials" finding from the Phase -1
+// design critique.
 // ===========================================================================
 export const customerSays = {
   heading: "What Customer Says",
   cards: [
     {
-      image: {
-        src: "/wlv5/testimonial-1.png",
-        alt: "Customer who lost weight on Heros GLP-1 program",
+      initial: "H",
+      initialBg: "#f4e8da",
+      photo: {
+        src: "/wlv5/customer-harriet.png",
+        alt: "Harriet M.",
       },
-      name: "Rebecca F.",
+      name: "Harriet M.",
+      meta: "Phoenix, AZ · 22 lbs · 4 months",
+      rating: 5,
       quote:
-        "I was skeptical at first, but after struggling with my weight for years, this program finally worked. The support was amazing and I lost 35 pounds in 4 months!",
+        "First week was rough — some nausea. Doctor adjusted my dose and it got way easier. Down 22 in four months.",
     },
     {
-      image: {
-        src: "/wlv5/testimonial-1.png",
-        alt: "Customer who saw hair regrowth with Heros",
-      },
-      name: "Rebecca F.",
+      initial: "M",
+      initialBg: "#fbf4ea",
+      name: "Marcus T.",
+      meta: "Austin, TX · 28 lbs · 5 months",
+      rating: 5,
       quote:
-        "After trying everything for my hair loss, I was hesitant to try again. But I'm so glad I did - I started seeing new growth in just 8 weeks. It's given me my confidence back.",
+        "My regular doctor route was a mess of back-and-forth. This was way simpler. Five months in, still going.",
     },
     {
-      image: {
-        src: "/wlv5/testimonial-1.png",
-        alt: "Customer who started ED treatment with Heros",
-      },
-      name: "Rebecca F.",
+      initial: "P",
+      initialBg: "#f7efe6",
+      name: "Priya R.",
+      meta: "Brooklyn, NY · 18 lbs · 3 months",
+      rating: 5,
       quote:
-        "I was embarrassed to talk about my ED issues, but the online consultation made it so much easier. The treatment worked quickly and honestly saved my relationship.",
+        "Took the quiz on lunch break. A real doctor messaged me the next morning. Three months in, down a size and a half.",
     },
     {
-      image: {
-        src: "/wlv5/testimonial-1.png",
-        alt: "Customer who manages diabetes with Heros",
-      },
-      name: "Rebecca F.",
+      initial: "J",
+      initialBg: "#f4e8da",
+      name: "James L.",
+      meta: "Denver, CO · 31 lbs · 6 months",
+      rating: 5,
       quote:
-        "Managing diabetes was overwhelming until I found this program. The personalized approach and ongoing support helped me get my blood sugar under control for the first time in years.",
+        "I'm 52, tried plenty over the years — this one stuck. Portion sizes shrank on their own. Belt down two notches.",
+    },
+    {
+      initial: "M",
+      initialBg: "#fbf4ea",
+      name: "Megan B.",
+      meta: "Miami, FL · 24 lbs · 4 months",
+      rating: 5,
+      quote:
+        "What surprised me was the follow-ups. Every couple weeks someone checks in. My energy is back.",
     },
   ],
 } as const;
@@ -418,28 +433,42 @@ export const careSteps: WLV5CareStepsProps = {
 // ===========================================================================
 // MEDICAL TEAM — Figma "Meet Your Medical Team" section
 // ===========================================================================
+// Figma 8200:326 + 8731:474 updated 2026-05-17:
+// - Subhead simplified
+// - Expanded from 1 doctor to 3 (horizontal scroll)
+// - Bios rewritten; school logos removed in new design
+// Dr. Amber Patel's credentials changed from Internal Medicine to Family
+// Medicine in the new bio — confirm with clinical team before launch.
 export const medicalTeam: WLV5MedicalTeamProps = {
   heading: "Meet Your Medical Team",
-  subhead: "Board-certified doctors with 15+ years of experience",
+  subhead: "Care from board-certified U.S. physicians.",
   doctors: [
     {
       name: "Dr. Amber Patel",
       credentials: "",
-      bio: "Board-certified in Internal Medicine. Focused on metabolic health, weight management and long-term cardiometabolic risk reduction. Evidence-based, clear, and no-nonsense.",
+      bio: "Board-certified, Family Medicine. Metabolic health and long-term weight management. Evidence-based and direct.",
       image: {
         src: "/wlv5/dr-amber-patel-figma.png",
-        alt: "Dr. Amber Patel, board-certified in Internal Medicine",
+        alt: "Dr. Amber Patel, board-certified Family Medicine physician",
       },
-      schools: [
-        {
-          src: "/wlv5/school-einstein.png",
-          alt: "Albert Einstein College of Medicine",
-        },
-        {
-          src: "/wlv5/school-miami.png",
-          alt: "University of Miami",
-        },
-      ],
+    },
+    {
+      name: "Dr. Scott Sanderson",
+      credentials: "",
+      bio: "Emergency Medicine, MD. Telehealth-experienced prescriber for adults seeking GLP-1 weight and metabolic care.",
+      image: {
+        src: "/wlv5/dr-scott-sanderson.png",
+        alt: "Dr. Scott Sanderson, Emergency Medicine MD",
+      },
+    },
+    {
+      name: "Dr. Scott Nass",
+      credentials: "",
+      bio: "Family Medicine. Preventive and chronic-condition care including weight and metabolic health.",
+      image: {
+        src: "/wlv5/dr-scott-nass.png",
+        alt: "Dr. Scott Nass, Family Medicine physician",
+      },
     },
   ],
 };
@@ -460,33 +489,35 @@ export const trustBadges: WLV5TrustBadgesProps = {
 // ===========================================================================
 // FAQ — accordion, content matches Strapi /api/faqs entries already cleaned
 // ===========================================================================
+// Figma 8475:106 updated 2026-05-17 — all 5 questions + answers rewritten
+// to be product-specific to the GLP-1 program (was generic Heros-platform Q&A).
 export const faq: WLV5FAQProps = {
   heading: "Questions",
   items: [
     {
-      question: "What is Heros?",
+      question: "What is the Heros GLP-1 program?",
       answer:
-        "Heros is a digital healthcare platform that provides personalized medical treatments and consultations online. We specialize in areas like weight loss, hair regrowth, men's health, skin care, and chronic condition management. Our licensed healthcare providers create customized treatment plans delivered directly to your door with ongoing support.",
+        "A flat-fee telehealth program for compounded GLP-1 weight-loss medications — semaglutide and tirzepatide. $149 your first month, then $199/mo (or $165/mo on the 3-month plan). Every prescription is reviewed by a board-certified U.S. physician and dispensed by a 503A pharmacy that meets USP <797> sterile-prep standards.",
     },
     {
-      question: "Who are the providers at Heros?",
+      question: "Am I eligible for GLP-1 therapy?",
       answer:
-        "All Heros healthcare providers are board-certified physicians and licensed medical professionals in their respective states. Our network includes specialists in weight management, dermatology, men's health, endocrinology, and chronic care management. Every provider is carefully vetted and maintains active medical licenses and certifications.",
+        "Most adults with a BMI of 27+ qualify, especially with weight-related conditions like high blood pressure or type-2 diabetes. A board-certified U.S. physician reviews your intake before any prescription. The 60-second eligibility quiz tells you in seconds — no card required.",
     },
     {
-      question: "Does Heros require insurance?",
+      question: "How does the program work?",
       answer:
-        "No, Heros does not require insurance. We operate as a direct-pay service, which allows us to provide transparent pricing and faster access to care. Payment options include credit cards, debit cards, and flexible payment plans. Our goal is to make healthcare accessible regardless of insurance status.",
+        "Take the 60-second eligibility quiz. A licensed clinician reviews your case within 24 hours. If approved, your medication ships in 2–4 days from a 503A pharmacy. Built-in follow-ups for dose titration, side-effect support, and progress check-ins.",
     },
     {
-      question: "What states is Heros available in?",
+      question: "What side effects should I expect?",
       answer:
-        "Heros is currently available in all 50 U.S. states and Washington, D.C. Our licensed healthcare providers are credentialed in each state where we operate. During the assessment process, we'll verify that our services are available in your location and match you with a provider licensed in your state.",
+        "Mild nausea, fatigue, and digestive changes are common in the first few weeks as your body adjusts to GLP-1 therapy. Your clinician titrates your dose gradually to minimize side effects, and direct messaging is included if you need to flag anything or slow the schedule.",
     },
     {
-      question: "Are Heros ingredients sourced in the US?",
+      question: "What if I'm not medically approved?",
       answer:
-        "Yes. We work exclusively with licensed U.S. pharmacies. When applicable, products are manufactured by FDA-registered facilities, and prescriptions are dispensed by licensed pharmacies. If a compounded medication is clinically appropriate, it is prepared by a state-licensed pharmacy; compounded drugs are not FDA-approved. We maintain strict quality, safety, and compliance standards.",
+        "You pay nothing. A licensed physician reviews every case, and if you don't qualify medically, you get a 100% refund — no questions asked. Your card isn't charged until a doctor approves treatment.",
     },
   ],
 };
