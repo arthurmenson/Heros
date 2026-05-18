@@ -367,6 +367,12 @@ function buildPayload(idMap: Record<string, number>) {
       imageOneAlt: c.midPageImages.imageOne.alt,
       imageTwo: id(c.midPageImages.imageTwo.src),
       imageTwoAlt: c.midPageImages.imageTwo.alt,
+      // imageThree — Figma 8776:300 (image 38). Added v6 when the mid-page
+      // section grew from 2 -> 3 stacked photos. Requires the
+      // block.wlv5-mid-page-images component schema to include
+      // imageThree (media) + imageThreeAlt (string) fields in Strapi.
+      imageThree: id(c.midPageImages.imageThree.src),
+      imageThreeAlt: c.midPageImages.imageThree.alt,
     },
     {
       __component: "block.wlv5-compliance-badges",
@@ -465,9 +471,10 @@ function collectMediaRefs(): string[] {
   push(c.footer.badges?.madeInUsa?.src);
 
   // ---- V6 sections ----
-  // Mid-page images
+  // Mid-page images — three stacked photos (image 39 / 37 / 38)
   push(c.midPageImages.imageOne.src);
   push(c.midPageImages.imageTwo.src);
+  push(c.midPageImages.imageThree.src);
 
   // Compliance badges (reuse the same files that the existing TrustBadges
   // section uploads; idMap dedupes via Set)
