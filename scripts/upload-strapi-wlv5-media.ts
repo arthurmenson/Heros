@@ -236,6 +236,9 @@ function buildPayload(idMap: Record<string, number>) {
       headline: c.sameMolecules.headline,
       subtext:
         (c.sameMolecules as { subtext?: string }).subtext ?? null,
+      // body — Figma 8213:574 paragraph below the CTA. Added to schema
+      // alongside the v6 fidelity pass. Optional in Strapi for back-compat.
+      body: (c.sameMolecules as { body?: string }).body ?? null,
       wordmark: id(c.sameMolecules.wordmark?.src),
       cta: {
         text: c.sameMolecules.cta.label,

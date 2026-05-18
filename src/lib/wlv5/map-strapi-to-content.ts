@@ -358,6 +358,10 @@ export function mapStrapiToWlv5(data: StrapiAny): WLV5Content | null {
         s.headline = str(block.headline, s.headline)!;
         (s as { subtext?: string }).subtext =
           str(block.subtext, (s as { subtext?: string }).subtext) ?? undefined;
+        // body — Figma 8213:574 paragraph below the CTA. Falls back to
+        // fixture when Strapi entry doesn't have body populated.
+        (s as { body?: string }).body =
+          str(block.body, (s as { body?: string }).body) ?? undefined;
         const wordmark = media(
           block.wordmark as StrapiMedia,
           s.wordmark?.alt,
