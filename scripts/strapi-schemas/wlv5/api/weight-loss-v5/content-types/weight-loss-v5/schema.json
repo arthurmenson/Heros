@@ -1,0 +1,41 @@
+{
+  "kind": "singleType",
+  "collectionName": "weight_loss_v5",
+  "info": {
+    "singularName": "weight-loss-v5",
+    "pluralName": "weight-loss-v5s",
+    "displayName": "Weight loss v5",
+    "description": "GLP-1 compounded weight-loss landing page (Figma file QgKSko54U1jzY84FtQlczC, mobile frame 8200:271, desktop frame 8585:163). Single Type with Dynamic Zone for section reordering, mirroring v4 pattern."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "block.wlv5-hero",
+        "block.wlv5-trust-strip",
+        "block.wlv5-pricing",
+        "block.wlv5-insurance-check",
+        "block.wlv5-bmi",
+        "block.wlv5-same-molecules",
+        "block.wlv5-why-glp1",
+        "block.wlv5-made-here",
+        "block.wlv5-care-steps",
+        "block.wlv5-medical-team",
+        "block.wlv5-trust-badges",
+        "block.wlv5-customer-says",
+        "block.wlv5-faq",
+        "block.wlv5-footer",
+        "block.wlv5-floating-cta"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

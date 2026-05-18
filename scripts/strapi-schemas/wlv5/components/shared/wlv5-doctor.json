@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_wlv5_doctor",
+  "info": {
+    "displayName": "WLV5 · Doctor",
+    "icon": "user-doctor",
+    "description": "Doctor profile card (photo, name, optional credentials, bio, optional school logos). Distinct from shared.doctor used in v4."
+  },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "credentials": { "type": "string" },
+    "bio": { "type": "text", "required": true },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "schools": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    }
+  }
+}

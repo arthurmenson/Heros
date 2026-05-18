@@ -22,7 +22,7 @@ import WLV5TrustStrip from "@/components/system/WLV5TrustStrip";
 import WLV5CustomerSays from "@/components/system/WLV5CustomerSays";
 // WLV5MobileSnapshot retained on disk for fallback only; not mounted while
 // the section-by-section HTML mobile rebuild is in progress.
-import { wlv5Content } from "@/content/weight-loss-v5";
+import { getWlv5Content } from "@/lib/wlv5/fetch";
 
 // Display face scoped to this page. Already loaded globally in layout.tsx; this
 // import binds the variable className locally so we can attach it to the page
@@ -35,71 +35,51 @@ const fraunces = Fraunces({
   axes: ["SOFT", "WONK", "opsz"],
 });
 
-const {
-  hero,
-  sameMolecules,
-  bmiBanner,
-  bmiArc,
-  insuranceCheck,
-  whyGlp1,
-  madeHere,
-  medicalTeam,
-  trustBadges,
-  testimonial,
-  careSteps,
-  pricing,
-  evidence,
-  faq,
-  footer,
-  floatingCta,
-  trustStrip,
-  customerSays,
-  // mobileSnapshot — retained in fixture for fallback only.
-  seo,
-} = wlv5Content;
-
 // ---------------------------------------------------------------------------
-// Metadata (read from content/weight-loss-v5.ts — single source of editable
-// truth pre-Strapi; Strapi swap is a single fetch call replacing this import)
+// Metadata — fetched from Strapi at build time (with TS fallback when Strapi
+// is unreachable). Uses generateMetadata so SEO can come from Strapi alongside
+// the body content. The adapter merges Strapi over the TS fixture, so og/
+// twitter fields not modeled in Strapi's stock shared.seo continue to come
+// from the fixture.
 // ---------------------------------------------------------------------------
-export const metadata: Metadata = {
-  title: seo.title,
-  description: seo.description,
-  alternates: { canonical: seo.canonicalUrl },
-  // Mobile renders as a Figma snapshot image (Option A); Google's
-  // mobile-first indexer would see no body copy and weaken domain
-  // authority for our weight-loss / GLP-1 keywords. Keep this page
-  // off the index until mobile HTML lands, then flip both to true.
-  // Paid traffic is unaffected — noindex only blocks organic crawlers.
-  robots: {
-    index: false,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWlv5Content();
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonicalUrl },
+    // Mobile renders as a Figma snapshot image (Option A); Google's
+    // mobile-first indexer would see no body copy and weaken domain
+    // authority for our weight-loss / GLP-1 keywords. Keep this page
+    // off the index until mobile HTML lands, then flip both to true.
+    // Paid traffic is unaffected — noindex only blocks organic crawlers.
+    robots: {
       index: false,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: false,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
-  openGraph: {
-    type: "website",
-    title: seo.title,
-    description: seo.ogDescription,
-    url: seo.canonicalUrl,
-    siteName: seo.siteName,
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seo.title,
-    description: seo.twitterDescription,
-    creator: seo.twitterHandle,
-    site: seo.twitterHandle,
-  },
-};
-
-// Force static generation
-export const dynamic = "force-static";
+    openGraph: {
+      type: "website",
+      title: seo.title,
+      description: seo.ogDescription,
+      url: seo.canonicalUrl,
+      siteName: seo.siteName,
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.twitterDescription,
+      creator: seo.twitterHandle,
+      site: seo.twitterHandle,
+    },
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Page-local chrome — header + footer-placeholder. Will move into their own
@@ -155,9 +135,32 @@ function WLV5FooterPlaceholder() {
 }
 
 // ---------------------------------------------------------------------------
-// Page — thin renderer. All content lives in @/content/weight-loss-v5.
+// Page — thin renderer. Content is fetched from Strapi at request time via
+// `getWlv5Content`, with a graceful TS-fixture fallback. ISR keeps the page
+// static-fast; the webhook at /api/revalidate busts the cache on publish.
 // ---------------------------------------------------------------------------
-export default function WLV5Page() {
+export default async function WLV5Page() {
+  const {
+    hero,
+    sameMolecules,
+    bmiBanner,
+    bmiArc,
+    insuranceCheck,
+    whyGlp1,
+    madeHere,
+    medicalTeam,
+    trustBadges,
+    testimonial,
+    careSteps,
+    pricing,
+    evidence,
+    faq,
+    footer,
+    floatingCta,
+    trustStrip,
+    customerSays,
+  } = await getWlv5Content();
+
   return (
     <div className={`${styles.wlv5} ${fraunces.variable}`}>
       {/* MOBILE HTML REBUILD IN PROGRESS — section-by-section pixel-perfect

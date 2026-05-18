@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_block_wlv5_care_steps",
+  "info": {
+    "displayName": "WLV5 · Care Steps",
+    "icon": "list-ol",
+    "description": "Your care, made simple — 3-step process with eyebrow + heading + subhead + step cards (Figma 8200:572 region)."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "headingPrimary": { "type": "string", "required": true },
+    "headingEmphasis": { "type": "string" },
+    "subhead": { "type": "text" },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-care-step",
+      "min": 1,
+      "max": 5
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text"
+    }
+  }
+}

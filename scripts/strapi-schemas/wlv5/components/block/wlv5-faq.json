@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_block_wlv5_faq",
+  "info": {
+    "displayName": "WLV5 · FAQ",
+    "icon": "circle-question",
+    "description": "FAQ accordion (Figma 8475:106). Either inline items or a relation to the global faqs collection."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq-item"
+    },
+    "initialOpenIndex": { "type": "integer", "default": 0, "min": -1 }
+  }
+}

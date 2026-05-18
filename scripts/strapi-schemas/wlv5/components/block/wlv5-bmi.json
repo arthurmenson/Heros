@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_block_wlv5_bmi",
+  "info": {
+    "displayName": "WLV5 · BMI Banner",
+    "icon": "calculator",
+    "description": "BMI 27+ qualifier banner with optional arc visualization (Figma 8200:372 + 8200:350)."
+  },
+  "options": {},
+  "attributes": {
+    "headline": { "type": "string", "required": true },
+    "tagline": { "type": "string" },
+    "showArc": { "type": "boolean", "default": false },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link"
+    }
+  }
+}

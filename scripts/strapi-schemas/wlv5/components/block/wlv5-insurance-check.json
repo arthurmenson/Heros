@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_block_wlv5_insurance_check",
+  "info": {
+    "displayName": "WLV5 · Insurance Check",
+    "icon": "stethoscope",
+    "description": "Customer photo + heading + subhead + black pill CTA + disclaimer (Figma 8200:334 + 8475:94 + 8200:274)."
+  },
+  "options": {},
+  "attributes": {
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "headline": { "type": "string", "required": true },
+    "note": { "type": "string" },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link",
+      "required": true
+    },
+    "disclaimer": { "type": "text" }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_block_wlv5_footer",
+  "info": {
+    "displayName": "WLV5 · Footer",
+    "icon": "rectangle-list",
+    "description": "Dark footer card with trust badges + disclaimer + columns + social + copyright + display wordmark (Figma 8200:329)."
+  },
+  "options": {},
+  "attributes": {
+    "legitScriptBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "madeInUsaBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "disclaimer": { "type": "text", "required": true },
+    "supportLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button-link"
+    },
+    "contactEmail": { "type": "email" },
+    "socialFacebook": { "type": "string" },
+    "socialInstagram": { "type": "string" },
+    "socialLinkedin": { "type": "string" },
+    "copyright": { "type": "string", "required": true },
+    "displayWordmark": { "type": "string", "default": "heros." }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_block_wlv5_customer_says",
+  "info": {
+    "displayName": "WLV5 · Customer Says",
+    "icon": "comment-dots",
+    "description": "Horizontal-scroll testimonial cards with initial circle + meta + rating + quote (Figma 8200:281 / 8767:163-207). Fixes the 'fake testimonials' Critical finding from Phase -1 critique."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-testimonial-card",
+      "min": 1,
+      "max": 12
+    }
+  }
+}

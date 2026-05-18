@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_block_wlv5_pricing",
+  "info": {
+    "displayName": "WLV5 · Pricing",
+    "icon": "money-bill",
+    "description": "Pricing card + comparison (Figma 8599:189 + 8200:443 + 8200:415 + 8200:429 + 8200:411). Monthly/3-month toggle, INTRO OFFER card, Heros vs Others comparison, gradient CTA."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "heading": { "type": "string", "required": true },
+    "comparisonHeading": { "type": "string" },
+    "tiers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-pricing-tier"
+    },
+    "compoundedBullets": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-bullet"
+    },
+    "paymentLabel": { "type": "string" },
+    "paymentIcons": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    },
+    "brandHerosLabel": { "type": "string" },
+    "brandHerosPrice": { "type": "string" },
+    "brandHerosPer": { "type": "string" },
+    "brandHerosFeatures": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text"
+    },
+    "brandOthersLabel": { "type": "string" },
+    "brandOthersPrice": { "type": "string" },
+    "brandOthersPriceStrikethrough": { "type": "boolean", "default": true },
+    "brandOthersPer": { "type": "string" },
+    "brandOthersFeatures": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link"
+    }
+  }
+}

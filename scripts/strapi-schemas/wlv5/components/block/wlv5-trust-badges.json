@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_block_wlv5_trust_badges",
+  "info": {
+    "displayName": "WLV5 · Trust Badges",
+    "icon": "certificate",
+    "description": "Horizontal row of small compliance badge images (Figma 8200:373 / 377 / 379)."
+  },
+  "options": {},
+  "attributes": {
+    "badges": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    }
+  }
+}

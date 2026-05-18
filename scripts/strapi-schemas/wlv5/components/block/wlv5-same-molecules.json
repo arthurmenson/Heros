@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_block_wlv5_same_molecules",
+  "info": {
+    "displayName": "WLV5 · Same Molecules",
+    "icon": "vial",
+    "description": "Cream callout with Recoleta headline + big heros wordmark SVG + dark CTA (Figma 8200:335)."
+  },
+  "options": {},
+  "attributes": {
+    "headline": { "type": "string", "required": true },
+    "subtext": { "type": "string" },
+    "wordmark": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files"]
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link",
+      "required": true
+    }
+  }
+}

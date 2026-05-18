@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_wlv5_trust_strip_item",
+  "info": {
+    "displayName": "WLV5 · Trust strip item",
+    "icon": "shield",
+    "description": "Single column of the full-bleed trust strip (icon + heading + subhead)."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "heading": { "type": "string", "required": true },
+    "subhead": { "type": "string" }
+  }
+}

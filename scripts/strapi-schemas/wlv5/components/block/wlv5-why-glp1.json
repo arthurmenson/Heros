@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_block_wlv5_why_glp1",
+  "info": {
+    "displayName": "WLV5 · Why GLP-1",
+    "icon": "diagram-project",
+    "description": "Central vial illustration + 4 mechanism labels + caption pill (Figma 8200:446)."
+  },
+  "options": {},
+  "attributes": {
+    "headline": { "type": "string", "required": true },
+    "subhead": { "type": "text" },
+    "centerImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "mechanisms": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text",
+      "min": 4,
+      "max": 4
+    },
+    "disclaimer": { "type": "text" }
+  }
+}

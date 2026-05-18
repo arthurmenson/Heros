@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_wlv5_bullet",
+  "info": {
+    "displayName": "WLV5 · Bullet",
+    "icon": "check",
+    "description": "Check-icon bullet used in Hero mobile + Pricing card."
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files"]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_block_wlv5_trust_strip",
+  "info": {
+    "displayName": "WLV5 · Trust strip",
+    "icon": "shield",
+    "description": "Full-bleed grey trust strip (Figma 8618:672). 2-column with icon + heading + subhead."
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-trust-strip-item",
+      "min": 1,
+      "max": 4
+    }
+  }
+}

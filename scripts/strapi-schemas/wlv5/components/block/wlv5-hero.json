@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_block_wlv5_hero",
+  "info": {
+    "displayName": "WLV5 · Hero",
+    "icon": "rectangle-list",
+    "description": "Hero section (Figma 8618:160 + 8200:272). Two-color headline + gradient-text price + check bullets + product photo."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrowPrice": { "type": "string" },
+    "eyebrowMeta": { "type": "string" },
+    "headline": { "type": "string", "required": true },
+    "subtext": { "type": "text" },
+    "primaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link"
+    },
+    "secondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button-link"
+    },
+    "ratingStars": { "type": "integer", "min": 0, "max": 5 },
+    "ratingSummary": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "trust": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-trust-pill"
+    },
+    "mobileHeadlineLeading": {
+      "type": "string",
+      "required": true
+    },
+    "mobileHeadlineTrailing": {
+      "type": "string",
+      "required": true
+    },
+    "mobilePricePrefix": { "type": "string" },
+    "mobilePriceAmount": { "type": "string" },
+    "mobilePriceSuffix": { "type": "string" },
+    "mobileBullets": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-bullet"
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

@@ -13,6 +13,34 @@
   "vertical": "GLP-1",
   "route": "/weight-loss-v5",
   "strapiSingleType": "weight-loss-v5",
+  "strapiStatus": "schema-deployed-content-seeded",
+  "strapiDocumentId": "zxvob6z9gcxm240nyq90nbfq",
+  "strapiSchemaPRs": [
+    "https://github.com/arthurmenson/Heros_Strapi_prod/pull/1",
+    "https://github.com/arthurmenson/Heros_Strapi_prod/pull/2",
+    "https://github.com/arthurmenson/Heros_Strapi_prod/pull/3",
+    "https://github.com/arthurmenson/Heros_Strapi_prod/pull/4",
+    "https://github.com/arthurmenson/Heros_Strapi_prod/pull/5"
+  ],
+  "strapiSchemaMergedAt": "2026-05-18T02:36:28Z",
+  "strapiSeededAt": "2026-05-18T02:38:00Z",
+  "strapiProductionUrl": "https://honorable-action-cc81d924ff.strapiapp.com",
+  "strapiProjectRepo": "https://github.com/arthurmenson/Heros_Strapi_prod",
+  "strapiProjectRepoDefaultBranch": "main",
+  "strapiStagingStrategy": "draft-publish-in-prod",
+  "strapiSchemaPath": "scripts/strapi-schemas/wlv5/",
+  "strapiDeployScripts": {
+    "bash": "scripts/strapi-schemas/wlv5/DEPLOY.sh",
+    "powershell": "scripts/strapi-schemas/wlv5/DEPLOY.ps1"
+  },
+  "strapiActiveSetupDoc": "scripts/strapi-schemas/wlv5/STAGING_VIA_DRAFT_PUBLISH.md",
+  "strapiAltSetupDoc": "scripts/strapi-schemas/wlv5/STAGING_SETUP.md",
+  "strapiIntegrationCode": {
+    "fetchWrapper": "src/lib/wlv5/fetch.ts",
+    "responseAdapter": "src/lib/wlv5/map-strapi-to-content.ts",
+    "webhookRevalidate": "src/app/api/revalidate/route.ts",
+    "seedScript": "scripts/seed-strapi-wlv5.ts"
+  },
   "stylingSystem": "scss-modules",
   "sections": {
     "Hero": {

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_wlv5_care_step",
+  "info": {
+    "displayName": "WLV5 · Care step",
+    "icon": "list-ol",
+    "description": "Single step card in Care Steps section."
+  },
+  "options": {},
+  "attributes": {
+    "number": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

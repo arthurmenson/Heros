@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_wlv5_testimonial_card",
+  "info": {
+    "displayName": "WLV5 · Testimonial card",
+    "icon": "comment",
+    "description": "Single attributed testimonial — initial circle (+ optional photo), name, meta (city · lbs · months), star rating, quote. New shape for v5; replaces the photo-only shared.customer-review used in v4."
+  },
+  "options": {},
+  "attributes": {
+    "initial": {
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 2
+    },
+    "initialBg": { "type": "string", "regex": "^#[0-9a-fA-F]{3,8}$" },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "name": { "type": "string", "required": true },
+    "meta": { "type": "string" },
+    "rating": { "type": "integer", "min": 1, "max": 5, "default": 5 },
+    "quote": { "type": "text", "required": true }
+  }
+}

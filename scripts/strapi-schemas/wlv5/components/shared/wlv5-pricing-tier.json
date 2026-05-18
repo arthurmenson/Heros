@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_wlv5_pricing_tier",
+  "info": {
+    "displayName": "WLV5 · Pricing tier",
+    "icon": "money-bill-1",
+    "description": "Single pricing tier (Monthly / 3-Month) shown in toggle + intro card."
+  },
+  "options": {},
+  "attributes": {
+    "tierId": { "type": "string", "required": true },
+    "label": { "type": "string", "required": true },
+    "badgeLabel": { "type": "string" },
+    "introBadge": { "type": "string", "required": true },
+    "price": { "type": "string", "required": true },
+    "priceSuffix": { "type": "string" },
+    "per": { "type": "string" },
+    "note": { "type": "string" }
+  }
+}

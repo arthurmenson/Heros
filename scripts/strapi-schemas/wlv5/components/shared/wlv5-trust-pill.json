@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_wlv5_trust_pill",
+  "info": {
+    "displayName": "WLV5 · Trust pill",
+    "icon": "shield-halved",
+    "description": "Small icon + label pill used in Hero trust row."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files"]
+    },
+    "label": { "type": "string", "required": true }
+  }
+}

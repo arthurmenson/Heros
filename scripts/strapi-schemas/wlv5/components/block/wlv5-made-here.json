@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_block_wlv5_made_here",
+  "info": {
+    "displayName": "WLV5 · Made Here",
+    "icon": "map-location",
+    "description": "Made here / Trusted here card with US map + Pharmacy Network labels + 3 credentials + 3 feature checks (Figma 8618:719)."
+  },
+  "options": {},
+  "attributes": {
+    "headline": { "type": "string", "required": true },
+    "body": { "type": "text" },
+    "networkLabel": { "type": "string" },
+    "networkValue": { "type": "string" },
+    "mapImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "credentials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-credential-pill",
+      "min": 0,
+      "max": 4
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text"
+    },
+    "featureCheckIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files"]
+    }
+  }
+}
