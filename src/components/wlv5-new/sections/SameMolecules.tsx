@@ -52,11 +52,17 @@ export default function SameMolecules({
       aria-label="Same molecules at a fraction of the price"
       className="w-full px-4 py-4 md:px-10 md:py-10 lg:px-16"
     >
+      {/* Card is mobile-locked at exactly 335×495 on ALL breakpoints —
+          all children (vial, headline, subtext, CTA, wordmark, body) are
+          positioned with absolute pixel offsets keyed to that exact size
+          per Figma 8200:335. Stretching the card on md/lg breaks every
+          child's positioning. The card centers via mx-auto on wider
+          screens; section margin gives breathing room. */}
       <div
         data-figma-node="8200:335"
         data-name="Group 2085665860"
-        className="relative h-[495px] w-full max-w-[335px] mx-auto overflow-hidden rounded-2xl bg-heros-cream md:h-[600px] md:max-w-none lg:h-[700px]"
-        style={{ borderRadius: 16 }}
+        className="relative mx-auto overflow-hidden bg-heros-cream"
+        style={{ width: 335, height: 495, borderRadius: 16 }}
       >
         {/* Vial photo mask group — Figma 8200:344. Figma positions this at
             x=-132.05 y=2473.87 (absolute), w=378.69 h=322.90, rotated

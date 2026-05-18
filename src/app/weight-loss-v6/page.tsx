@@ -59,7 +59,7 @@ export default async function WLV6Page() {
 
   return (
     <div
-      className={`${wlv6FontVars} min-h-screen bg-white antialiased font-jakarta`}
+      className={`${wlv6FontVars} min-h-screen overflow-x-hidden bg-white antialiased font-jakarta`}
     >
       {/* No top header per locked Figma mobile frame 8200:271 — content
           begins at y=50 with the Hero headline. This is a single
