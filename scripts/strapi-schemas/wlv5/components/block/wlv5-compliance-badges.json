@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_block_wlv5_compliance_badges",
+  "info": {
+    "displayName": "WLV5 · Compliance Badges",
+    "icon": "shield-halved",
+    "description": "Mobile-only Board-Certified Physicians + HIPAA Compliant badge pair below the Medical Team carousel (Figma 8731:510). Pure visual trust signal."
+  },
+  "options": {},
+  "attributes": {
+    "boardCertImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "boardCertAlt": {
+      "type": "string",
+      "required": true
+    },
+    "hipaaImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "hipaaAlt": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

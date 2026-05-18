@@ -344,6 +344,52 @@ function buildPayload(idMap: Record<string, number>) {
       },
       dismissLabel: c.floatingCta.dismissLabel ?? null,
     },
+    // ---- V6 sections (deferredRedesignItems lifted 2026-05-18) ----
+    {
+      __component: "block.wlv5-trust-marquee",
+      headlineLine1: c.trustMarquee.headline.line1,
+      headlineLine2: c.trustMarquee.headline.line2,
+      logos: c.trustMarquee.logos.map((l) => ({
+        label: l.label,
+        font: (l as { font?: string }).font ?? "default",
+        weight: (l as { weight?: string }).weight ?? "bold",
+        sizePx: (l as { sizePx?: number }).sizePx ?? null,
+        trackingPx: (l as { trackingPx?: number }).trackingPx ?? null,
+      })),
+    },
+    {
+      __component: "block.wlv5-loved-by-thousands",
+      label: c.lovedByThousands.label,
+    },
+    {
+      __component: "block.wlv5-mid-page-images",
+      imageOne: id(c.midPageImages.imageOne.src),
+      imageOneAlt: c.midPageImages.imageOne.alt,
+      imageTwo: id(c.midPageImages.imageTwo.src),
+      imageTwoAlt: c.midPageImages.imageTwo.alt,
+    },
+    {
+      __component: "block.wlv5-compliance-badges",
+      boardCertImage: id(c.complianceBadges.boardCert.src),
+      boardCertAlt: c.complianceBadges.boardCert.alt,
+      hipaaImage: id(c.complianceBadges.hipaa.src),
+      hipaaAlt: c.complianceBadges.hipaa.alt,
+    },
+    {
+      __component: "block.wlv5-footer-v6",
+      wordmarkSvg: id(c.footerV6.wordmarkSvg.src),
+      wordmarkAlt: c.footerV6.wordmarkSvg.alt,
+      centerImage: id(c.footerV6.centerImage.src),
+      bottomImage: id(c.footerV6.bottomImage?.src),
+      disclaimer: c.footerV6.disclaimer,
+      navLinks: c.footerV6.navLinks.map((l) => ({
+        text: l.label,
+        href: l.href,
+      })),
+      contactsHeading: c.footerV6.contacts.heading,
+      contactsEmail: c.footerV6.contacts.email,
+      copyright: c.footerV6.copyright,
+    },
   ];
 
   // SEO unchanged from seed script — we don't touch it here.
@@ -417,6 +463,21 @@ function collectMediaRefs(): string[] {
   // Footer
   push(c.footer.badges?.legitScript?.src);
   push(c.footer.badges?.madeInUsa?.src);
+
+  // ---- V6 sections ----
+  // Mid-page images
+  push(c.midPageImages.imageOne.src);
+  push(c.midPageImages.imageTwo.src);
+
+  // Compliance badges (reuse the same files that the existing TrustBadges
+  // section uploads; idMap dedupes via Set)
+  push(c.complianceBadges.boardCert.src);
+  push(c.complianceBadges.hipaa.src);
+
+  // V6 footer assets
+  push(c.footerV6.wordmarkSvg.src);
+  push(c.footerV6.centerImage.src);
+  if (c.footerV6.bottomImage) push(c.footerV6.bottomImage.src);
 
   return refs;
 }

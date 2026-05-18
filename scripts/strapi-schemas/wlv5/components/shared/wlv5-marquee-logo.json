@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_shared_wlv5_marquee_logo",
+  "info": {
+    "displayName": "WLV5 · Marquee logo",
+    "icon": "bookmark",
+    "description": "Single logo entry inside the Trust Marquee. Logos are rendered as text in their brand font (no image asset). See Figma 8729:218-224."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "font": {
+      "type": "enumeration",
+      "enum": ["default", "serif"],
+      "default": "default"
+    },
+    "weight": {
+      "type": "enumeration",
+      "enum": ["bold", "medium"],
+      "default": "bold"
+    },
+    "sizePx": {
+      "type": "integer",
+      "min": 8,
+      "max": 32
+    },
+    "trackingPx": {
+      "type": "decimal"
+    }
+  }
+}

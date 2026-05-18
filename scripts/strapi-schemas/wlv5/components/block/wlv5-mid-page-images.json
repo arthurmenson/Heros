@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_block_wlv5_mid_page_images",
+  "info": {
+    "displayName": "WLV5 · Mid-page Images",
+    "icon": "images",
+    "description": "Mobile-only pair of stacked editorial photos between MadeHere and MedicalTeam (Figma 8776:297 + 8776:300). Pure brand/editorial breathers; no copy."
+  },
+  "options": {},
+  "attributes": {
+    "imageOne": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "imageOneAlt": {
+      "type": "string",
+      "required": true
+    },
+    "imageTwo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "imageTwoAlt": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

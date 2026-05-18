@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_block_wlv5_footer_v6",
+  "info": {
+    "displayName": "WLV5 · Footer V6",
+    "icon": "layer-group",
+    "description": "Mobile-only V6 footer redesign (Figma 8782:298). Brown-gradient card with heros-wordmark SVG fill at top, decorative seal, 3-link nav (Terms / Privacy / Medical disclaimer), disclaimer, contacts section, copyright. Replaces legacy footer on mobile only."
+  },
+  "options": {},
+  "attributes": {
+    "wordmarkSvg": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images", "files"]
+    },
+    "wordmarkAlt": {
+      "type": "string"
+    },
+    "centerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "bottomImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "disclaimer": {
+      "type": "text",
+      "required": true
+    },
+    "navLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button-link",
+      "min": 1,
+      "max": 6
+    },
+    "contactsHeading": {
+      "type": "string",
+      "required": true
+    },
+    "contactsEmail": {
+      "type": "email",
+      "required": true
+    },
+    "copyright": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

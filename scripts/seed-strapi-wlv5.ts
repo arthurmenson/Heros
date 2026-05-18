@@ -252,6 +252,28 @@ function buildPayload() {
       },
       dismissLabel: c.floatingCta.dismissLabel ?? null,
     },
+    // ---- V6 text-only blocks (deferredRedesignItems lifted 2026-05-18) ----
+    // Only the 2 v6 blocks that have NO required media fields go here.
+    // The other 3 (mid-page-images, compliance-badges, footer-v6) have
+    // `required: true` media — they would 400 with null media — so they
+    // only ship via scripts/upload-strapi-wlv5-media.ts (which uploads
+    // assets first, then references them by id).
+    {
+      __component: "block.wlv5-trust-marquee",
+      headlineLine1: c.trustMarquee.headline.line1,
+      headlineLine2: c.trustMarquee.headline.line2,
+      logos: c.trustMarquee.logos.map((l) => ({
+        label: l.label,
+        font: (l as { font?: string }).font ?? "default",
+        weight: (l as { weight?: string }).weight ?? "bold",
+        sizePx: (l as { sizePx?: number }).sizePx ?? null,
+        trackingPx: (l as { trackingPx?: number }).trackingPx ?? null,
+      })),
+    },
+    {
+      __component: "block.wlv5-loved-by-thousands",
+      label: c.lovedByThousands.label,
+    },
   ];
 
   // shared.seo (Strapi's stock SEO component) uses metaTitle/metaDescription/canonicalURL.

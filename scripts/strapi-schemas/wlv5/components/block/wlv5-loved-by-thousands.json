@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_block_wlv5_loved_by_thousands",
+  "info": {
+    "displayName": "WLV5 · Loved by Thousands",
+    "icon": "heart",
+    "description": "Mobile-only single-line social-proof eyebrow above Pricing (Figma 8782:193)."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

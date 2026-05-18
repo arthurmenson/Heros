@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_block_wlv5_trust_marquee",
+  "info": {
+    "displayName": "WLV5 · Trust Marquee",
+    "icon": "newspaper",
+    "description": "Mobile-only press-mention scroller (Figma 8729:214). Two-line eyebrow + horizontally scrolling marquee of press logos rendered as text in brand fonts. Sits between Hero and TrustStrip."
+  },
+  "options": {},
+  "attributes": {
+    "headlineLine1": {
+      "type": "string",
+      "required": true
+    },
+    "headlineLine2": {
+      "type": "string",
+      "required": true
+    },
+    "logos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.wlv5-marquee-logo",
+      "min": 1,
+      "max": 12
+    }
+  }
+}
