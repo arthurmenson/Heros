@@ -793,6 +793,19 @@ $font-body: var(--font-basic, "Rethink Sans");
     text-wrap: balance;
   }
 
+  // Figma 8200:387 — "At a fraction of the price" sub-line. Rethink Sans
+  // Regular 20px / 25px line / tracking -0.6px, centered, black. Sits
+  // between headline and wordmark.
+  &-subtext {
+    margin: 0;
+    color: #000;
+    font-family: "Rethink Sans", $font-body, system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: -0.6px;
+  }
+
   // Figma 8200:337 — Big lowercase "heros." wordmark SVG
   &-wordmark {
     width: 100%;

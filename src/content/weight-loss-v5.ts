@@ -127,6 +127,9 @@ export const trustStrip = {
 // ===========================================================================
 export const sameMolecules: WLV5SameMoleculesProps = {
   headline: "The same molecules behind today's leading GLP-1s",
+  // Figma 8200:387 — new subtext overlay inside the cream callout, sits below
+  // the headline and above the heros wordmark SVG. Added 2026-05-17.
+  subtext: "At a fraction of the price",
   wordmark: {
     src: "/wlv5/heros-wordmark.svg",
     alt: "Heros wordmark",
@@ -316,7 +319,12 @@ export const madeHere: WLV5MadeHereProps = {
 // design critique.
 // ===========================================================================
 export const customerSays = {
-  heading: "What Customer Says",
+  // Figma 8200:282 (rendered text) — was "What Customer Says", updated by
+  // designer to "Their Journey With Heros" 2026-05-17. Layer name in Figma
+  // remains stale ("Heading 2 → What Customer Says") — per
+  // FIGMA_FRESHNESS_CHECK.md HARD RULE, always trust rendered text from
+  // get_design_context, never the layer name.
+  heading: "Their Journey With Heros",
   cards: [
     {
       initial: "H",

@@ -1,6 +1,15 @@
 /**
  * Seed Strapi /api/weight-loss-v5 with the current TS fixtures.
  *
+ * ⚠️  WARNING — This script sends null for every media field. If you've
+ * already run `scripts/upload-strapi-wlv5-media.ts` and want to keep the
+ * media references, do NOT run this script — run upload-strapi-wlv5-media
+ * again instead. That script does both text + media in one pass.
+ *
+ * This script remains useful for: (a) initial Strapi seed before any media
+ * is uploaded, (b) fast text-only iteration in staging when you don't care
+ * about media.
+ *
  * Run AFTER the Strapi schema (scripts/strapi-schemas/wlv5/) has been
  * deployed to the Strapi project repo and the singleType exists.
  *
@@ -145,6 +154,8 @@ function buildPayload() {
     {
       __component: "block.wlv5-same-molecules",
       headline: c.sameMolecules.headline,
+      subtext:
+        (c.sameMolecules as { subtext?: string }).subtext ?? null,
       cta: {
         text: c.sameMolecules.cta.label,
         href: c.sameMolecules.cta.href,

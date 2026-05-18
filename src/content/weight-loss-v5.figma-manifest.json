@@ -194,6 +194,30 @@
       "description": "Dr. Amber Patel's credentials changed in Figma bio from 'Internal Medicine' to 'Family Medicine'. Code re-synced to match Figma. Needs confirmation with clinical team / Dr. Patel that the new specialty descriptor is accurate.",
       "openedAt": "2026-05-17",
       "status": "open"
+    },
+    {
+      "id": "WLV5-DRIFT-CUSTOMERSAYS-HEADING-2026-05-17",
+      "section": "CustomerSays",
+      "type": "designer-iteration",
+      "description": "Figma 8200:282 rendered heading changed from 'What Customer Says' to 'Their Journey With Heros'. Figma layer NAME is still 'Heading 2 → What Customer Says' (stale) — rendered text is the truth per FIGMA_FRESHNESS_CHECK.md HARD RULE. Fixture + Strapi re-synced.",
+      "openedAt": "2026-05-17",
+      "status": "accepted-as-intended"
+    },
+    {
+      "id": "WLV5-DRIFT-SAMEMOLECULES-SUBTEXT-2026-05-17",
+      "section": "SameMolecules",
+      "type": "new-field",
+      "description": "Figma added node 8200:387 'At a fraction of the price' as a subtext line inside the cream callout, between the headline (8200:347) and the heros wordmark (8200:337). Schema already had a `subtext` field. Component (WLV5SameMolecules.tsx) now renders it; new SCSS class .wlv5__same_molecules-subtext added. Fixture + Strapi re-synced.",
+      "openedAt": "2026-05-17",
+      "status": "accepted-as-intended"
+    },
+    {
+      "id": "WLV5-FIGMA-INCONSISTENCY-HARRIET-INITIAL-2026-05-17",
+      "section": "CustomerSays",
+      "type": "figma-cleanup-needed",
+      "description": "Figma 8767:166 (Card 1 initial circle) renders 'S' but the author label is 'Harriet M.' — designer renamed the author from Sarah K. → Harriet M. but left the initial circle stale. Strapi has the correct 'H' initial. Not a Strapi/code drift; Figma needs cleanup by designer.",
+      "openedAt": "2026-05-17",
+      "status": "open-figma-only"
     }
   ],
   "deferredRedesignItems": [

@@ -5,9 +5,8 @@ import styles from "@/app/weight-loss-v5/styles.module.scss";
 export interface WLV5SameMoleculesProps {
   /** Centered dark headline at the top of the cream card */
   headline: string;
-  /** Optional sub-line — currently unused per revised Figma 8200:335
-   *  (the cream card has only headline + wordmark + CTA). Retained for
-   *  backwards-compat with the desktop variant. */
+  /** Optional sub-line between headline and wordmark. Figma 8200:387
+   *  "At a fraction of the price" — added 2026-05-17. */
   subtext?: string;
   /** Heros wordmark SVG that sits below the headline (Figma 8200:337) */
   wordmark?: { src: string; alt: string };
@@ -26,6 +25,7 @@ export interface WLV5SameMoleculesProps {
  */
 export default function WLV5SameMolecules({
   headline,
+  subtext,
   wordmark,
   cta,
 }: WLV5SameMoleculesProps) {
@@ -35,6 +35,10 @@ export default function WLV5SameMolecules({
     >
       <div className={styles["wlv5__same_molecules-card"]}>
         <h2 className={styles["wlv5__same_molecules-headline"]}>{headline}</h2>
+
+        {subtext && (
+          <p className={styles["wlv5__same_molecules-subtext"]}>{subtext}</p>
+        )}
 
         {wordmark && (
           <div
