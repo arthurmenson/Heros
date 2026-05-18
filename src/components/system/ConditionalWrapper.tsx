@@ -9,7 +9,18 @@ interface ConditionalWrapperProps {
   footer: React.ReactNode;
 }
 
-const AB_PATHS = ["/weight-loss-v2", "/weight-loss-v3", "/sexual-health-v2", "/weight-loss-v4", "/weight-loss-v5"];
+// Single-landing-page routes that render their own header + footer per the
+// locked Figma design. The global site chrome (menus, multi-product nav,
+// site footer) must NOT mount on these routes — they are conversion pages
+// with no site navigation by design.
+const AB_PATHS = [
+  "/weight-loss-v2",
+  "/weight-loss-v3",
+  "/sexual-health-v2",
+  "/weight-loss-v4",
+  "/weight-loss-v5",
+  "/weight-loss-v6",
+];
 
 export default function ConditionalWrapper({
   children,

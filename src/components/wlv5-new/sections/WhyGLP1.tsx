@@ -4,33 +4,37 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export type WhyGLP1Props = {
-  /** Plus Jakarta SemiBold 28/35 headline (Figma 8200:448) */
+  /** Plus Jakarta SemiBold 28 headline (Figma 8200:448) */
   headline: string;
-  /** Plus Jakarta Regular 16/23 subhead (Figma 8200:449) */
+  /** Plus Jakarta Regular 16/23 -0.16px tracking subhead (Figma 8200:449) */
   subhead: string;
   /** Center "mechanism diagram" image (Figma 8200:452) */
   centerImage: { src: string; alt: string };
-  /** Four orbiting mechanism labels. Figma renders them in a circular
-   *  layout connected by dashed curves; we render a card-grid for
-   *  legibility on mobile while keeping the same visual references. */
+  /** Four orbiting mechanism labels. Order in fixture (top→bottom) maps to:
+   *    [0] top-left      (Figma 8200:464 "Reduces food cravings")
+   *    [1] top-right     (Figma 8200:469 "Helps you feel full longer")
+   *    [2] bottom-left   (Figma 8200:459 "Improves blood sugar response")
+   *    [3] bottom-right  (Figma 8200:473 "Helps control appetite")
+   */
   mechanisms: ReadonlyArray<{ label: string }>;
   /** Tinted info pill at the bottom — Figma 8200:454 */
   disclaimer?: string;
 };
 
 /**
- * Why GLP-1 Helps With Weight Loss — Figma 8200:446.
+ * Why GLP-1 Helps With Weight Loss — Figma 8200:446 / Frame 1707480614.
  *
- * Figma's design has 4 mechanism cards orbiting a center vial image,
- * connected by dashed curved arrows. Replicating the dashed curves
- * pixel-perfect is brittle on mobile (the arrows rely on absolute
- * positioning + rotation matrices that don't survive viewport
- * resizing). The mobile-first version below preserves the visual
- * vibe — center vial with 4 mechanism pills arranged 2-up, 2-down
- * around it — while staying robust at any width.
+ * Exact orbital layout. White rounded-card with shadow, center vial
+ * image, 4 mechanism labels with curved dashed arrows pointing from
+ * the center to each label.
  *
- * Animation: each mechanism pill fades up in stagger after the center
- * image appears.
+ * All arcs exported from Figma via scripts/export-figma-wlv5-assets.ts
+ * (nodes 8200:455/460/465/470/471) — each arc is wrapped in a fixed-size
+ * positioned div with the Figma rotation re-applied.
+ *
+ * Positions are taken directly from Figma's grid-cols-[max-content] +
+ * ml/mt offsets, translated to inline style{left,top} on absolutely-
+ * positioned children of the 361×555 card.
  */
 export default function WhyGLP1({
   headline,
@@ -39,83 +43,258 @@ export default function WhyGLP1({
   mechanisms,
   disclaimer,
 }: WhyGLP1Props) {
+  const [topLeft, topRight, bottomLeft, bottomRight] = mechanisms;
+
   return (
     <motion.section
       data-section="why-glp1"
+      data-figma-node="8200:446"
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.45 }}
       aria-label="Why GLP-1 helps with weight loss"
-      className="w-full px-4 py-8 md:px-10 md:py-16 lg:px-16"
+      className="flex w-full flex-col items-start gap-[34px] px-1 py-8 md:items-center md:gap-12 md:px-10 md:py-16 lg:px-16"
     >
-      <div className="mx-auto flex max-w-[640px] flex-col items-center gap-4 md:gap-6">
-        <h2 className="m-0 text-center font-jakarta text-[28px] leading-[35px] font-semibold text-heros-body md:text-[40px] md:leading-[48px] lg:text-[48px] lg:leading-[56px]">
+      {/* Heading block — Figma 8200:447 */}
+      <div className="flex w-full flex-col items-center justify-center gap-4 text-center text-heros-body md:max-w-[640px]">
+        <h2 className="m-0 w-full font-jakarta text-[28px] font-semibold leading-[normal] md:text-[40px]">
           {headline}
         </h2>
-        <p className="m-0 text-center font-jakarta text-base leading-[23px] font-normal tracking-[-0.01em] text-heros-body md:text-lg md:leading-7">
+        <p className="m-0 w-full font-jakarta text-[16px] leading-[23px] font-normal tracking-[-0.16px] md:text-lg md:leading-7">
           {subhead}
         </p>
       </div>
 
-      {/* Mechanism diagram — card with center image + 4 mechanism pills */}
-      <div className="mx-auto mt-8 max-w-[640px] overflow-hidden rounded-3xl border border-heros-border-soft bg-white shadow-[0_4px_24px_rgba(0,0,0,0.07),0_1px_4px_rgba(0,0,0,0.04)] md:mt-12 md:max-w-[860px]">
-        <div className="relative px-6 pt-6 pb-4 md:px-10 md:pt-10 md:pb-6">
-          {/* Center image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto h-[280px] w-full max-w-[300px] overflow-hidden md:h-[400px] md:max-w-[480px]"
+      {/* Orbital diagram card — 361×555 per Figma 8200:450 */}
+      <div
+        data-figma-node="8200:450"
+        className="relative mx-auto h-[555px] w-[361px] shrink-0"
+      >
+        {/* Card background — Figma 8200:451 */}
+        <div
+          aria-hidden
+          className="absolute inset-0 rounded-3xl border border-[#eaeaea] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.07),0_1px_4px_rgba(0,0,0,0.04)]"
+        />
+
+        {/* Center vial image — Figma 8200:452 (344×491, ml=8.44 mt=64) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="absolute overflow-hidden"
+          style={{
+            left: "8.44px",
+            top: "64px",
+            width: "344px",
+            height: "491px",
+          }}
+        >
+          <Image
+            src={centerImage.src}
+            alt={centerImage.alt}
+            width={688}
+            height={982}
+            sizes="344px"
+            className="absolute left-0 top-0 block h-[105%] w-full max-w-none object-cover"
+          />
+        </motion.div>
+
+        {/* Disclaimer pill — Figma 8200:453 (286 wide, ml=23.44 mt=475) */}
+        {disclaimer && (
+          <div
+            className="absolute flex items-center justify-center rounded-xl bg-[#F6EFE7] px-[15px] py-2"
+            style={{ left: "23.44px", top: "475px" }}
+          >
+            <p className="m-0 w-[286px] text-center font-jakarta text-[14px] leading-[24px] font-medium tracking-[-0.14px] text-heros-body">
+              {disclaimer}
+            </p>
+          </div>
+        )}
+
+        {/* Arc 1 — bottom-left, rotate(-104.82deg) scaleY(-1). Figma 8200:455 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute"
+          style={{
+            left: 0,
+            top: "229.82px",
+            width: "173.387px",
+            height: "171.87px",
+          }}
+        >
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ transform: "rotate(-104.82deg) scaleY(-1)" }}
+          >
+            <div
+              className="relative"
+              style={{ width: "140.141px", height: "142.274px" }}
+            >
+              <Image
+                src="/wlv5/why-glp1-arc-1.svg"
+                alt=""
+                fill
+                sizes="140px"
+                className="block max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Arc 2 — top-left, rotate(-60deg) scaleY(-1). Figma 8200:460 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute"
+          style={{
+            left: "43.01px",
+            top: "17.92px",
+            width: "194.76px",
+            height: "195.859px",
+          }}
+        >
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ transform: "rotate(-60deg) scaleY(-1)" }}
+          >
+            <div
+              className="relative"
+              style={{ width: "144.477px", height: "141.476px" }}
+            >
+              <Image
+                src="/wlv5/why-glp1-arc-2.svg"
+                alt=""
+                fill
+                sizes="144px"
+                className="block max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Arc 3 — top-right, rotate(-48deg). Figma 8200:465 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute"
+          style={{
+            left: "196.77px",
+            top: "77.52px",
+            width: "134.82px",
+            height: "133.554px",
+          }}
+        >
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ transform: "rotate(-48deg)" }}
+          >
+            <div
+              className="relative"
+              style={{ width: "86.465px", height: "103.565px" }}
+            >
+              <Image
+                src="/wlv5/why-glp1-arc-3.svg"
+                alt=""
+                fill
+                sizes="86px"
+                className="block max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Arc 4 — bottom-right, rotate(93.62deg). Figma 8200:470 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute"
+          style={{
+            left: "274.69px",
+            top: "301px",
+            width: "50.925px",
+            height: "70.083px",
+          }}
+        >
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ transform: "rotate(93.62deg)" }}
+          >
+            <div
+              className="relative"
+              style={{ width: "67.266px", height: "46.775px" }}
+            >
+              <Image
+                src="/wlv5/why-glp1-arc-4.svg"
+                alt=""
+                fill
+                sizes="67px"
+                className="block max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Dot marker — terminus of arc 4. Figma 8200:471, rotate(-46.11) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute flex items-center justify-center"
+          style={{
+            left: "303.57px",
+            top: "359.61px",
+            width: "33.703px",
+            height: "33.703px",
+          }}
+        >
+          <div
+            className="relative"
+            style={{
+              width: "23.836px",
+              height: "23.836px",
+              transform: "rotate(-46.11deg)",
+            }}
           >
             <Image
-              src={centerImage.src}
-              alt={centerImage.alt}
-              width={688}
-              height={982}
-              sizes="(max-width: 767px) 300px, 344px"
-              className="block h-full w-full object-contain"
+              src="/wlv5/why-glp1-dot.svg"
+              alt=""
+              fill
+              sizes="24px"
+              className="block"
             />
-          </motion.div>
-
-          {/* 4 mechanism pills — 2x2 grid */}
-          <ul className="m-0 mt-4 grid list-none grid-cols-2 gap-3 p-0 md:mt-6 md:grid-cols-4 md:gap-4">
-            {mechanisms.slice(0, 4).map((m, i) => (
-              <motion.li
-                key={m.label}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.35,
-                  delay: 0.15 + i * 0.08,
-                }}
-                className="flex items-start gap-2 rounded-2xl bg-heros-bg-tinted px-3 py-3"
-              >
-                {/* Numbered marker — caramel circle */}
-                <span
-                  aria-hidden
-                  className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#9A7C61]"
-                >
-                  <span className="block h-[14.9px] w-[14.9px] rounded-full bg-gradient-to-b from-[#FFF9EF] to-[#EDD9B7]" />
-                </span>
-                <span className="font-jakarta text-sm leading-[21px] font-medium tracking-[-0.01em] text-heros-body">
-                  {m.label}
-                </span>
-              </motion.li>
-            ))}
-          </ul>
-
-          {/* Bottom disclaimer pill */}
-          {disclaimer && (
-            <div className="mt-4 flex items-center justify-center rounded-xl bg-[#F6EFE7] px-4 py-2">
-              <p className="m-0 text-center font-jakarta text-sm leading-6 font-medium tracking-[-0.01em] text-heros-body">
-                {disclaimer}
-              </p>
-            </div>
-          )}
+          </div>
         </div>
+
+        {/* Mechanism labels — absolute-positioned per Figma ml/mt */}
+        {bottomLeft && (
+          <p
+            className="absolute m-0 font-jakarta text-[14px] leading-[21px] font-medium tracking-[-0.14px] text-heros-body"
+            style={{ left: "24.44px", top: "387px", width: "135px" }}
+          >
+            {bottomLeft.label}
+          </p>
+        )}
+        {topLeft && (
+          <p
+            className="absolute m-0 font-jakarta text-[14px] leading-[21px] font-medium tracking-[-0.14px] text-heros-body"
+            style={{ left: "48.44px", top: "135px", width: "127px" }}
+          >
+            {topLeft.label}
+          </p>
+        )}
+        {topRight && (
+          <p
+            className="absolute m-0 font-jakarta text-[14px] leading-[21px] font-medium tracking-[-0.14px] text-heros-body"
+            style={{ left: "258.44px", top: "189px", width: "99px" }}
+          >
+            {topRight.label}
+          </p>
+        )}
+        {bottomRight && (
+          <p
+            className="absolute m-0 font-jakarta text-[14px] leading-[21px] font-medium tracking-[-0.14px] text-heros-body"
+            style={{ left: "267.44px", top: "393px", width: "90px" }}
+          >
+            {bottomRight.label}
+          </p>
+        )}
       </div>
     </motion.section>
   );

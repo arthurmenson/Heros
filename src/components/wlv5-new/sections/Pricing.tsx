@@ -119,7 +119,7 @@ export default function Pricing({
           initial={{ opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.25 }}
-          className="flex w-[290px] items-center gap-6 rounded-2xl border border-heros-border-soft bg-white p-[18px] md:w-[460px] md:gap-10 md:p-7"
+          className="flex w-[290px] items-center gap-6 rounded-2xl border border-[#E5E7EB] bg-white p-[18px] md:w-[460px] md:gap-10 md:p-7"
         >
           {/* Card left — intro pill + price + note */}
           <div className="flex flex-1 flex-col items-start gap-2.5">

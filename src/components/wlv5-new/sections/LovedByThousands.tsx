@@ -21,7 +21,7 @@ export default function LovedByThousands({ label }: LovedByThousandsProps) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.3 }}
       data-section="loved-by-thousands"
-      className="m-0 px-5 py-3 text-center font-jakarta text-sm leading-[18px] font-medium tracking-[-0.14px] text-heros-body md:py-5 md:text-base md:leading-[22px]"
+      className="m-0 px-5 pt-6 pb-1.5 text-center font-jakarta text-sm leading-[18px] font-medium tracking-[-0.14px] text-heros-body md:pt-8 md:pb-2 md:text-base md:leading-[22px]"
     >
       {label}
     </motion.p>

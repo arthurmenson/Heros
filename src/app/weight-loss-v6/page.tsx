@@ -20,7 +20,6 @@ import ComplianceBadges from "@/components/wlv5-new/sections/ComplianceBadges";
 import FAQ from "@/components/wlv5-new/sections/FAQ";
 import FooterV6 from "@/components/wlv5-new/sections/FooterV6";
 import FloatingCTA from "@/components/wlv5-new/sections/FloatingCTA";
-import Header from "@/components/wlv5-new/chrome/Header";
 
 // ---------------------------------------------------------------------------
 // /weight-loss-v6 — full Tailwind + shadcn + Framer Motion rewrite of the v5
@@ -62,7 +61,9 @@ export default async function WLV6Page() {
     <div
       className={`${wlv6FontVars} min-h-screen bg-white antialiased font-jakarta`}
     >
-      <Header />
+      {/* No top header per locked Figma mobile frame 8200:271 — content
+          begins at y=50 with the Hero headline. This is a single
+          conversion landing page with zero site nav by design. */}
       <main className="mx-auto w-full max-w-[424px] md:max-w-[768px] lg:max-w-[1080px]">
         {/* All v5 mobile sections ported to Tailwind + Framer Motion.
             Desktop breakpoints kick in at md (768px) and lg (1024px).
@@ -86,21 +87,16 @@ export default async function WLV6Page() {
             alt: content.hero.mobile?.image?.alt ?? content.hero.image.alt,
           }}
           bullets={content.hero.mobile?.bullets ?? []}
+          primaryCta={content.hero.primaryCta}
         />
 
-        {/* Trust Marquee — Figma 8729:214 */}
-        <TrustMarquee
-          headline={content.trustMarquee.headline}
-          logos={content.trustMarquee.logos}
-        />
-
-        {/* Trust Strip — Figma 8618:672 */}
-        <TrustStrip items={content.trustStrip.items} />
-
-        {/* Loved by thousands — Figma 8782:193 */}
+        {/* Loved by thousands — Figma 8782:193 (y=630, BEFORE TrustStrip) */}
         <LovedByThousands label={content.lovedByThousands.label} />
 
-        {/* Pricing — Figma 8200:389 / 8599:189 / 8618:666 */}
+        {/* Trust Strip — Figma 8618:672 (y=654) */}
+        <TrustStrip items={content.trustStrip.items} />
+
+        {/* Pricing — Figma 8200:389 / 8599:189 / 8618:666 (y=734) */}
         <Pricing
           heading={content.pricing.heading}
           tiers={content.pricing.compounded.tiers}
@@ -111,7 +107,13 @@ export default async function WLV6Page() {
           }}
         />
 
-        {/* Gradient CTA — Figma 8200:411 — between Pricing and InsuranceCheck */}
+        {/* Trust Marquee — Figma 8729:214 (y=1111, AFTER Pricing) */}
+        <TrustMarquee
+          headline={content.trustMarquee.headline}
+          logos={content.trustMarquee.logos}
+        />
+
+        {/* Gradient CTA — Figma 8200:411 (y=1403, between TrustMarquee and InsuranceCheck) */}
         <div className="px-2">
           <CheckEligibilityCTA
             label={content.pricing.cta.label}
@@ -137,12 +139,17 @@ export default async function WLV6Page() {
           showArc={content.bmiArc.showArc}
         />
 
-        {/* Same Molecules — Figma 8200:335 (+ Zepbound stat overlay 8200:344) */}
+        {/* Same Molecules — Figma 8200:335 (+ Zepbound stat overlay 8200:344
+            + body text 8213:574 inside the cream card) */}
         <SameMolecules
           headline={content.sameMolecules.headline}
           subtext={
             (content.sameMolecules as { subtext?: string }).subtext ?? undefined
           }
+          body={
+            (content.sameMolecules as { body?: string }).body ?? undefined
+          }
+          wordmark={content.sameMolecules.wordmark}
           cta={content.sameMolecules.cta}
         />
 
@@ -168,10 +175,12 @@ export default async function WLV6Page() {
           />
         )}
 
-        {/* Mid-page editorial images — Figma 8776:297 + 8776:300 */}
+        {/* Mid-page editorial images — Figma 8863:469 + 8776:297 + 8776:300
+            (three stacked photos between MadeHere and CustomerSays). */}
         <MidPageImages
           imageOne={content.midPageImages.imageOne}
           imageTwo={content.midPageImages.imageTwo}
+          imageThree={content.midPageImages.imageThree}
         />
 
         {/* Customer Says — Figma 8200:281 */}

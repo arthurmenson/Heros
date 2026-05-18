@@ -54,14 +54,31 @@ export default function InsuranceCheck({
       </div>
 
       <div className="flex flex-col gap-6 md:gap-7">
-        {/* Heading + 2-line note */}
-        <div className="flex flex-col">
-          <h2 className="m-0 font-fraunces text-[16px] leading-[28px] font-semibold tracking-[-0.46px] text-[#1A1A1A] md:text-[32px] md:leading-[40px] md:tracking-[-0.92px]">
-            {headline}
-          </h2>
-          <p className="m-0 font-rethink text-[10px] leading-[16px] font-normal text-[#1A1A1A] md:text-base md:leading-6">
-            {note}
-          </p>
+        {/* Heading + 2-line note. The accent icon (Figma 8475:95) sits
+            to the left of the heading at x=28 / y=1946 in Figma — we
+            render it inline as a flex sibling so it stays attached
+            without absolute positioning. */}
+        <div className="flex items-start gap-2.5">
+          <span
+            aria-hidden
+            className="mt-1 flex h-[35px] w-[34px] shrink-0 items-center justify-center"
+          >
+            <Image
+              src="/wlv5/insurancecheck-heading-icon.svg"
+              alt=""
+              width={34}
+              height={35}
+              className="h-[35px] w-[34px]"
+            />
+          </span>
+          <div className="flex flex-1 flex-col">
+            <h2 className="m-0 font-fraunces text-[16px] leading-[28px] font-semibold tracking-[-0.46px] text-[#1A1A1A] md:text-[32px] md:leading-[40px] md:tracking-[-0.92px]">
+              {headline}
+            </h2>
+            <p className="m-0 font-rethink text-[10px] leading-[16px] font-normal text-[#1A1A1A] md:text-base md:leading-6">
+              {note}
+            </p>
+          </div>
         </div>
 
         {/* Dark pill CTA */}

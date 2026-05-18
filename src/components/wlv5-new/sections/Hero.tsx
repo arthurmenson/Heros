@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
@@ -22,6 +23,10 @@ export type HeroProps = {
   /** Two check-circle bullets between the price row and the image.
    *  Figma 8618:545 + 8618:548. */
   bullets: ReadonlyArray<{ label: string }>;
+  /** Primary CTA pill that overlays the bottom of the hero image.
+   *  Figma 8200:333 — 322×36, bg-black, rounded-full, white Rethink Sans
+   *  16/24 -0.03em text. Sits at y=587 (overlaps image bottom by 18px). */
+  primaryCta: { label: string; href: string };
 };
 
 /**
@@ -39,11 +44,23 @@ export default function Hero({
   price,
   image,
   bullets,
+  primaryCta,
 }: HeroProps) {
+  // Figma 8618:165 renders the headline as TWO paragraphs:
+  //   Line 1: "<caramel>Weight Loss</caramel> That"
+  //   Line 2: "actually Works."
+  // The fixture stores the second line in `trailing`. Split on first space
+  // to keep the data shape intact while honoring the Figma line break.
+  const trailingTrimmed = headline.trailing.trimStart();
+  const firstSpace = trailingTrimmed.indexOf(" ");
+  const line1Trail =
+    firstSpace > 0 ? trailingTrimmed.slice(0, firstSpace) : trailingTrimmed;
+  const line2 = firstSpace > 0 ? trailingTrimmed.slice(firstSpace + 1) : "";
+
   return (
     <section
       data-section="hero"
-      className="relative w-full px-5 pt-12 pb-6 sm:px-6 md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
+      className="relative mx-auto w-full max-w-[361px] px-1 pt-[50px] pb-6 md:max-w-none md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
       aria-label="Heros GLP-1 weight loss"
     >
       <div className="md:order-1">
@@ -53,10 +70,14 @@ export default function Hero({
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col gap-3.5 md:gap-5"
         >
-          {/* Headline — two-tone Plus Jakarta Sans SemiBold 32 / 38 (mobile) → 48 / 56 (md) → 64 / 72 (lg) */}
+          {/* Headline — two paragraphs per Figma 8618:165. Caramel first
+              two words on line 1, body color "actually Works." on line 2. */}
           <h1 className="m-0 font-jakarta text-[32px] leading-[38px] font-semibold tracking-[-0.32px] text-heros-body md:text-[48px] md:leading-[56px] md:tracking-[-0.48px] lg:text-[60px] lg:leading-[68px] lg:tracking-[-0.6px]">
-            <span className="text-heros-caramel">{headline.leading}</span>
-            <span>{` ${headline.trailing}`}</span>
+            <span className="block">
+              <span className="text-heros-caramel">{headline.leading}</span>
+              <span>{` ${line1Trail}`}</span>
+            </span>
+            {line2 && <span className="block">{line2}</span>}
           </h1>
 
           {/* Price row — right-aligned on mobile, left-aligned on desktop */}
@@ -77,7 +98,7 @@ export default function Hero({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
-          className="m-0 mt-4 flex list-none flex-col gap-2.5 p-0 md:mt-6 md:gap-3"
+          className="m-0 mt-[15px] flex list-none flex-col gap-[9px] p-0 md:mt-6 md:gap-3"
         >
           {bullets.map((b) => (
             <li
@@ -96,23 +117,50 @@ export default function Hero({
         </motion.ul>
       </div>
 
-      {/* Product photo — below text on mobile, right column on desktop */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-        className="mt-6 overflow-hidden rounded-[11px] md:order-2 md:mt-0 md:rounded-[20px]"
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width ?? 644}
-          height={image.height ?? 714}
-          sizes="(max-width: 767px) 92vw, (max-width: 1024px) 384px, 540px"
-          priority
-          className="block h-auto w-full object-cover"
-        />
-      </motion.div>
+      {/* Product photo — below text on mobile, right column on desktop.
+          The primary CTA overlays the photo's bottom by ~18px on mobile;
+          on desktop it sits BELOW the photo (no overlap). */}
+      <div className="relative mt-2 md:order-2 md:mt-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
+          className="overflow-hidden rounded-[11px] md:rounded-[20px]"
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width ?? 644}
+            height={image.height ?? 714}
+            sizes="(max-width: 767px) 92vw, (max-width: 1024px) 384px, 540px"
+            priority
+            className="block h-auto w-full object-cover"
+          />
+        </motion.div>
+
+        {/* Primary CTA — Figma 8200:333. 322×36 black pill, white Rethink
+            Sans 16/24 -0.03em "Start GLP-1 Assessment →" text. Positioned
+            to overlay the bottom of the hero image (Figma y=587 on a
+            height-605 image → 18px from image bottom). */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
+          className="absolute -bottom-[18px] left-1/2 z-10 -translate-x-1/2 md:static md:mt-6 md:translate-x-0"
+        >
+          <Link
+            href={primaryCta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-9 w-[322px] items-center justify-center rounded-full bg-black px-6 py-2 transition-opacity hover:opacity-90 md:h-12 md:w-fit md:px-10"
+            aria-label={primaryCta.label}
+          >
+            <span className="font-rethink text-base leading-6 font-normal tracking-[-0.03em] whitespace-pre text-white md:font-medium">
+              {primaryCta.label}
+            </span>
+          </Link>
+        </motion.div>
+      </div>
     </section>
   );
 }

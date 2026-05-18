@@ -700,6 +700,23 @@ export function mapStrapiToWlv5(data: StrapiAny): WLV5Content | null {
             height: img2.height ?? mpi.imageTwo.height,
           } as typeof mpi.imageTwo;
         }
+        // imageThree — Figma 8776:300 (image 38). Added v6 when the mid-page
+        // section grew from 2 → 3 stacked photos. Strapi field may not exist
+        // on legacy entries; the fixture default is used as fallback.
+        const img3 = media(
+          block.imageThree as StrapiMedia,
+          typeof block.imageThreeAlt === "string"
+            ? block.imageThreeAlt
+            : mpi.imageThree.alt,
+        );
+        if (img3) {
+          mpi.imageThree = {
+            src: img3.src,
+            alt: img3.alt,
+            width: img3.width ?? mpi.imageThree.width,
+            height: img3.height ?? mpi.imageThree.height,
+          } as typeof mpi.imageThree;
+        }
         out.midPageImages = mpi;
         break;
       }

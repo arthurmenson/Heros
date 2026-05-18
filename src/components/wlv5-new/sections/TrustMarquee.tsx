@@ -41,7 +41,7 @@ export default function TrustMarquee({ headline, logos }: TrustMarqueeProps) {
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.4 }}
       aria-label="Press mentions"
-      className="bg-heros-marquee-bg flex w-full flex-col items-center gap-3.5 py-7 md:gap-5 md:py-10"
+      className="bg-heros-marquee-bg flex w-screen flex-col items-center gap-3.5 pt-7 pb-6 [margin-left:calc(50%-50vw)] [margin-right:calc(50%-50vw)] md:w-auto md:gap-5 md:pt-10 md:pb-8 md:[margin-left:0] md:[margin-right:0]"
     >
       <h2 className="m-0 w-full text-center font-fraunces text-[20px] leading-[22px] font-semibold text-heros-body md:text-[26px] md:leading-[30px]">
         <span className="block md:inline">{headline.line1}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export type BMIProps = {
@@ -14,17 +15,16 @@ export type BMIProps = {
 /**
  * BMI eligibility banner — Figma 8200:372 (heading) + 8200:350 (arc card).
  *
- * Mobile variant: heading on top (Recoleta SemiBold 20/24 centered),
- * followed by the rounded #FBFBFB card containing the BMI scale arc.
- *
- * The arc itself is an inline SVG approximation of the Figma arc
- * (Background + Teal + Blue layers). It's decorative — the headline
- * carries the meaning.
+ * Mobile variant: heading + tagline, followed by the rounded #FBFBFB
+ * card containing the BMI arc chart. The arc is sourced directly from
+ * Figma 8200:355 as a single SVG (no inline approximation) so the
+ * scale layers + 0/24/33/40+ markers render exactly as designed.
  */
 export default function BMI({ headline, tagline, showArc }: BMIProps) {
   return (
     <motion.section
       data-section="bmi"
+      data-figma-node="8200:372"
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -43,81 +43,21 @@ export default function BMI({ headline, tagline, showArc }: BMIProps) {
       )}
 
       {showArc && (
-        <div className="relative flex h-[165px] w-[334px] items-center justify-center rounded-3xl bg-[#FBFBFB] px-8 py-6 md:h-[200px] md:w-[480px] lg:h-[240px] lg:w-[560px]">
-          {/* Inline arc SVG — decorative, simplified from Figma 8200:354 */}
-          <svg
-            viewBox="0 0 256 116"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-[116px] w-[256px]"
-            aria-hidden="true"
-            role="img"
-          >
-            {/* Outer arc — caramel/cream background */}
-            <path
-              d="M 18 100 A 110 110 0 0 1 238 100"
-              fill="none"
-              stroke="#FFDCA7"
-              strokeWidth="20"
-              strokeLinecap="round"
+        <div
+          data-figma-node="8200:350"
+          className="relative flex h-[165px] w-[334px] items-center justify-center rounded-3xl bg-[#FBFBFB] px-8 py-6 md:h-[200px] md:w-[480px] lg:h-[240px] lg:w-[560px]"
+        >
+          {/* Figma 8200:355 — exact arc SVG export (256.466×116). */}
+          <div className="relative h-[116px] w-[256.466px] md:h-[140px] md:w-[320px] lg:h-[160px] lg:w-[380px]">
+            <Image
+              src="/wlv5/bmi-arc-chart.svg"
+              alt="BMI scale showing 0 to 40+ range"
+              fill
+              sizes="(max-width: 767px) 256px, 320px"
+              className="object-contain"
+              priority={false}
             />
-            {/* Mid arc — Heros body */}
-            <path
-              d="M 18 100 A 110 110 0 0 1 158 22"
-              fill="none"
-              stroke="#9A7C61"
-              strokeWidth="20"
-              strokeLinecap="round"
-            />
-            {/* Inner arc — caramel highlight */}
-            <path
-              d="M 90 32 A 110 110 0 0 1 200 32"
-              fill="none"
-              stroke="#E6B591"
-              strokeWidth="6"
-              strokeLinecap="round"
-            />
-            {/* Scale markers */}
-            <text
-              x="18"
-              y="115"
-              textAnchor="middle"
-              className="font-rethink"
-              fontSize="11"
-              fill="#7D7168"
-            >
-              0
-            </text>
-            <text
-              x="78"
-              y="6"
-              textAnchor="middle"
-              className="font-rethink"
-              fontSize="11"
-              fill="#7D7168"
-            >
-              24
-            </text>
-            <text
-              x="200"
-              y="6"
-              textAnchor="middle"
-              className="font-rethink"
-              fontSize="11"
-              fill="#7D7168"
-            >
-              33
-            </text>
-            <text
-              x="240"
-              y="115"
-              textAnchor="middle"
-              className="font-rethink"
-              fontSize="11"
-              fill="#7D7168"
-            >
-              40+
-            </text>
-          </svg>
+          </div>
         </div>
       )}
     </motion.section>

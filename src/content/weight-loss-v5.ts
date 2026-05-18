@@ -94,12 +94,17 @@ export const hero: WLV5HeroProps = {
 // ===========================================================================
 // TRUST STRIP — mobile-only band below hero photo (Figma 8618:672)
 // ===========================================================================
+// Icons sourced from Figma directly via scripts/export-figma-wlv5-assets.ts
+// (nodes 8618:675 = image 29 = left flag, 8618:681 = image 30 = right
+// shield/badge). The shield is still a designer placeholder per the layer
+// note; we render whatever Figma ships today so the page mirrors the
+// design without any local interpretation.
 export const trustStrip = {
   items: [
     {
       icon: {
-        src: "/wlv5/us-flag.png",
-        alt: "US flag",
+        src: "/wlv5/trust-strip-image-29.png",
+        alt: "Compounded in the USA flag icon",
         width: 33,
         height: 24,
       },
@@ -108,8 +113,8 @@ export const trustStrip = {
     },
     {
       icon: {
-        src: "/wlv5/shield.png",
-        alt: "Shield",
+        src: "/wlv5/trust-strip-image-30.png",
+        alt: "US-Licensed Pharmacies icon",
         width: 24,
         height: 24,
       },
@@ -125,11 +130,14 @@ export const trustStrip = {
 // Cream card (#ffdca7) with Recoleta headline + big "heros." wordmark
 // SVG + dark pill CTA at the bottom.
 // ===========================================================================
-export const sameMolecules: WLV5SameMoleculesProps = {
+export const sameMolecules = {
   headline: "The same molecules behind today's leading GLP-1s",
   // Figma 8200:387 — new subtext overlay inside the cream callout, sits below
   // the headline and above the heros wordmark SVG. Added 2026-05-17.
   subtext: "At a fraction of the price",
+  // Figma 8213:574 — body paragraph below the CTA, inside the cream card.
+  // Recoleta 12/15 -0.03em color #1E293B.
+  body: "Heros offers compounded tirzepatide and semaglutide — prepared by U.S.-licensed pharmacies, doctor-prescribed, shipped to your door.",
   wordmark: {
     src: "/wlv5/heros-wordmark.svg",
     alt: "Heros wordmark",
@@ -138,7 +146,7 @@ export const sameMolecules: WLV5SameMoleculesProps = {
     label: "Start GLP-1 Assessment →",
     href: INTAKE_URL,
   },
-};
+} as const;
 
 // ===========================================================================
 // BMI ELIGIBILITY BANNER — Figma 8585:185 (desktop) / 8200:372 (mobile)
@@ -219,8 +227,9 @@ export const pricing: WLV5PricingProps = {
   payment: {
     label: "Buy now, Pay later with",
     icons: [
-      { src: "/wlv5/payment-klarna.png", alt: "Klarna" },
-      { src: "/wlv5/payment-afterpay.png", alt: "Afterpay" },
+      // Sourced directly from Figma 8618:669 / 8618:670 via the exporter.
+      { src: "/wlv5/pricing-image-1.png", alt: "Klarna" },
+      { src: "/wlv5/pricing-image-2.png", alt: "Afterpay" },
     ],
   },
   brand: {
@@ -277,8 +286,12 @@ export const whyGlp1: WLV5WhyGLP1Props = {
 // MADE HERE — trust band w/ US map (mobile + desktop)
 // ===========================================================================
 export const madeHere: WLV5MadeHereProps = {
-  headline: "Made here. Trusted here.",
-  body: "Every Heros prescription is compounded in the United States by licensed pharmacies operating in FDA-registered facilities.",
+  // Figma 8618:721 — exact: "Made here.Trusted here." (no space between
+  // sentences). Per design-lock rule, do not add a space.
+  headline: "Made here.Trusted here.",
+  // Figma 8618:722 — exact rendered text. Note: "operation" (not
+  // "operating") matches Figma copy verbatim; no trailing period.
+  body: "Every Heros prescription is compounded in the United States by licensed pharmacies operation in FDA-registered facilities",
   networkLabel: "Pharmacy Network",
   networkValue: "Active in 46 States",
   mapImage: {
@@ -287,20 +300,24 @@ export const madeHere: WLV5MadeHereProps = {
   },
   credentials: [
     {
-      icon: { src: "/wlv5/icon-tick-double.svg", alt: "" },
+      // Sourced directly from Figma 8618:731 via the exporter.
+      icon: { src: "/wlv5/madehere-icon-503a.svg", alt: "" },
       label: "503A LICENSED",
     },
     {
-      icon: { src: "/wlv5/icon-license-draft.svg", alt: "" },
+      // Sourced directly from Figma 8618:735 via the exporter.
+      icon: { src: "/wlv5/madehere-icon-fda.svg", alt: "" },
       label: "FDA - REGISTERED",
     },
     {
-      icon: { src: "/wlv5/icon-star-square.svg", alt: "" },
+      // Sourced directly from Figma 8618:739 via the exporter.
+      icon: { src: "/wlv5/madehere-icon-usp.svg", alt: "" },
       label: "USP <797>",
     },
   ],
+  // Figma 8618:743 — exactly 3 feature rows (Frame 7 / Frame 8 / Frame 9).
+  // The "Same active ingredient..." line was design drift and is removed.
   features: [
-    "Same active ingredient as Zepbound and Wegovy",
     "Third party tested for purity and potency on every batch",
     "LegitScript Certified - verified safe and legal",
     "Prescribed by US doctors licensed in your state",
@@ -329,8 +346,9 @@ export const customerSays = {
     {
       initial: "H",
       initialBg: "#f4e8da",
+      // Sourced directly from Figma 8777:302 via the exporter.
       photo: {
-        src: "/wlv5/customer-harriet.png",
+        src: "/wlv5/customersays-harriet-photo.png",
         alt: "Harriet M.",
       },
       name: "Harriet M.",
@@ -745,14 +763,26 @@ export const lovedByThousands = {
 // Figma 8776:297 + 8776:300 — Two stacked editorial photos between MadeHere
 // and CustomerSays. Both assets pulled from Figma 2026-05-18 (see
 // scripts/export-figma-wlv5-assets.ts NODE_MAP).
+// Order matches Figma top→bottom: image 39 (8863:469) is the new topmost
+// photo, followed by image 37 (8776:297) and image 38 (8776:300). Sourced
+// directly via scripts/export-figma-wlv5-assets.ts NODE_MAP.
 export const midPageImages = {
   imageOne: {
-    src: "/wlv5/midpage-image-37.png",
+    // Figma 8863:469 — 331×444, topmost (NEW v6)
+    src: "/wlv5/midpage-image-39.png",
     alt: "Editorial lifestyle photo of a Heros patient",
     width: 662, // 331 × 2 (export script uses 2x scale)
-    height: 520,
+    height: 888,
   },
   imageTwo: {
+    // Figma 8776:297 — 331×260
+    src: "/wlv5/midpage-image-37.png",
+    alt: "Editorial lifestyle photo of a Heros patient",
+    width: 662,
+    height: 520,
+  },
+  imageThree: {
+    // Figma 8776:300 — 330×328
     src: "/wlv5/midpage-image-38.png",
     alt: "Editorial lifestyle photo of a Heros patient",
     width: 660,
