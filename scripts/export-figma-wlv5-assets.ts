@@ -134,6 +134,15 @@ const NODE_MAP: Record<string, Mapping> = {
     description: "V6 footer decorative image 16 (100×108)",
     isNew: true,
   },
+
+  // ---- SameMolecules Zepbound competitive-stat overlay (v6) ----
+  "8200:346": {
+    format: "png",
+    file: "samemolecules-zepbound-stat.png",
+    description:
+      "Zepbound competitive comparison card (rotated -14° in Figma 8200:344 mask group, 327×250)",
+    isNew: true,
+  },
 };
 
 // ---------------------------------------------------------------------------

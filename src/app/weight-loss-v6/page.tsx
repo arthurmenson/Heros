@@ -1,0 +1,222 @@
+import type { Metadata } from "next";
+import { getWlv5Content } from "@/lib/wlv5/fetch";
+import { wlv6FontVars } from "@/lib/wlv6/fonts";
+import Hero from "@/components/wlv5-new/sections/Hero";
+import TrustMarquee from "@/components/wlv5-new/sections/TrustMarquee";
+import TrustStrip from "@/components/wlv5-new/sections/TrustStrip";
+import LovedByThousands from "@/components/wlv5-new/sections/LovedByThousands";
+import CheckEligibilityCTA from "@/components/wlv5-new/sections/CheckEligibilityCTA";
+import Pricing from "@/components/wlv5-new/sections/Pricing";
+import InsuranceCheck from "@/components/wlv5-new/sections/InsuranceCheck";
+import BMI from "@/components/wlv5-new/sections/BMI";
+import SameMolecules from "@/components/wlv5-new/sections/SameMolecules";
+import WhyGLP1 from "@/components/wlv5-new/sections/WhyGLP1";
+import MadeHere from "@/components/wlv5-new/sections/MadeHere";
+import MidPageImages from "@/components/wlv5-new/sections/MidPageImages";
+import CustomerSays from "@/components/wlv5-new/sections/CustomerSays";
+import PhysiciansHeading from "@/components/wlv5-new/sections/PhysiciansHeading";
+import MedicalTeam from "@/components/wlv5-new/sections/MedicalTeam";
+import ComplianceBadges from "@/components/wlv5-new/sections/ComplianceBadges";
+import FAQ from "@/components/wlv5-new/sections/FAQ";
+import FooterV6 from "@/components/wlv5-new/sections/FooterV6";
+import FloatingCTA from "@/components/wlv5-new/sections/FloatingCTA";
+import Header from "@/components/wlv5-new/chrome/Header";
+
+// ---------------------------------------------------------------------------
+// /weight-loss-v6 — full Tailwind + shadcn + Framer Motion rewrite of the v5
+// page. Parallel build path: v5 stays live in production while v6 is
+// validated. On cutover, this route renames to /weight-loss-v5 and the SCSS
+// implementation is deleted.
+//
+// Backend: reuses the existing Strapi adapter (getWlv5Content) — no Strapi
+// schema changes needed. The fixture shape (WLV5Content) is the bridge.
+//
+// Status: PHASE 1 — Hero section only as proof-of-concept. Other 18
+// sections ship in follow-up PRs.
+// ---------------------------------------------------------------------------
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWlv5Content();
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonicalUrl },
+    // Off-index while v6 is under construction — flip to index when the
+    // page is feature-complete and v5 is retired.
+    robots: { index: false, follow: true },
+    openGraph: {
+      type: "website",
+      title: seo.title,
+      description: seo.ogDescription,
+      url: seo.canonicalUrl,
+      siteName: seo.siteName,
+      locale: "en_US",
+    },
+  };
+}
+
+export default async function WLV6Page() {
+  const content = await getWlv5Content();
+
+  return (
+    <div
+      className={`${wlv6FontVars} min-h-screen bg-white antialiased font-jakarta`}
+    >
+      <Header />
+      <main className="mx-auto w-full max-w-[424px] md:max-w-[768px] lg:max-w-[1080px]">
+        {/* All v5 mobile sections ported to Tailwind + Framer Motion.
+            Desktop breakpoints kick in at md (768px) and lg (1024px).
+            Reads from Strapi via the existing adapter (TS fixture fallback). */}
+        <Hero
+          headline={{
+            leading: content.hero.mobile?.headline.leading ?? "Weight Loss",
+            trailing:
+              content.hero.mobile?.headline.trailing.trimStart() ??
+              "That actually Works.",
+          }}
+          price={{
+            prefix: content.hero.mobile?.price.prefix ?? "Start",
+            amount: content.hero.mobile?.price.amount ?? "$149",
+            suffix:
+              content.hero.mobile?.price.suffix ??
+              "/ first Mo. then $199 Cancel anytime",
+          }}
+          image={{
+            src: content.hero.mobile?.image?.src ?? content.hero.image.src,
+            alt: content.hero.mobile?.image?.alt ?? content.hero.image.alt,
+          }}
+          bullets={content.hero.mobile?.bullets ?? []}
+        />
+
+        {/* Trust Marquee — Figma 8729:214 */}
+        <TrustMarquee
+          headline={content.trustMarquee.headline}
+          logos={content.trustMarquee.logos}
+        />
+
+        {/* Trust Strip — Figma 8618:672 */}
+        <TrustStrip items={content.trustStrip.items} />
+
+        {/* Loved by thousands — Figma 8782:193 */}
+        <LovedByThousands label={content.lovedByThousands.label} />
+
+        {/* Pricing — Figma 8200:389 / 8599:189 / 8618:666 */}
+        <Pricing
+          heading={content.pricing.heading}
+          tiers={content.pricing.compounded.tiers}
+          bullets={content.pricing.compounded.bullets}
+          payment={{
+            label: content.pricing.payment.label,
+            icons: content.pricing.payment.icons,
+          }}
+        />
+
+        {/* Gradient CTA — Figma 8200:411 — between Pricing and InsuranceCheck */}
+        <div className="px-2">
+          <CheckEligibilityCTA
+            label={content.pricing.cta.label}
+            href={content.pricing.cta.href}
+          />
+        </div>
+
+        {/* Insurance Check — Figma 8200:334 + 8475:94 + 8200:274 */}
+        {content.insuranceCheck.photo && (
+          <InsuranceCheck
+            photo={content.insuranceCheck.photo}
+            headline={content.insuranceCheck.headline}
+            note={content.insuranceCheck.note}
+            cta={content.insuranceCheck.cta}
+            disclaimer={content.insuranceCheck.disclaimer ?? ""}
+          />
+        )}
+
+        {/* BMI arc — Figma 8200:372 + 8200:350 */}
+        <BMI
+          headline={content.bmiArc.headline}
+          tagline={content.bmiArc.tagline}
+          showArc={content.bmiArc.showArc}
+        />
+
+        {/* Same Molecules — Figma 8200:335 (+ Zepbound stat overlay 8200:344) */}
+        <SameMolecules
+          headline={content.sameMolecules.headline}
+          subtext={
+            (content.sameMolecules as { subtext?: string }).subtext ?? undefined
+          }
+          cta={content.sameMolecules.cta}
+        />
+
+        {/* Why GLP-1 — Figma 8200:446 */}
+        <WhyGLP1
+          headline={content.whyGlp1.headline}
+          subhead={content.whyGlp1.subhead}
+          centerImage={content.whyGlp1.centerImage}
+          mechanisms={content.whyGlp1.mechanisms}
+          disclaimer={content.whyGlp1.disclaimer}
+        />
+
+        {/* Made Here — Figma 8618:719 */}
+        {content.madeHere.mapImage && (
+          <MadeHere
+            headline={content.madeHere.headline}
+            body={content.madeHere.body}
+            networkLabel={content.madeHere.networkLabel}
+            networkValue={content.madeHere.networkValue}
+            mapImage={content.madeHere.mapImage}
+            credentials={content.madeHere.credentials ?? []}
+            features={content.madeHere.features ?? []}
+          />
+        )}
+
+        {/* Mid-page editorial images — Figma 8776:297 + 8776:300 */}
+        <MidPageImages
+          imageOne={content.midPageImages.imageOne}
+          imageTwo={content.midPageImages.imageTwo}
+        />
+
+        {/* Customer Says — Figma 8200:281 */}
+        <CustomerSays
+          heading={content.customerSays.heading}
+          cards={content.customerSays.cards}
+        />
+
+        {/* Physicians heading — Figma 8200:327 */}
+        <PhysiciansHeading label="Care from board-certified U.S. physicians." />
+
+        {/* Medical Team V6 carousel — Figma 8731:474 */}
+        <MedicalTeam doctors={content.medicalTeam.doctors} />
+
+        {/* Compliance badges — Figma 8731:510 */}
+        <ComplianceBadges
+          boardCert={content.complianceBadges.boardCert}
+          hipaa={content.complianceBadges.hipaa}
+        />
+
+        {/* FAQ — Figma 8475:106 (multi-open, all expanded by default) */}
+        <FAQ heading={content.faq.heading} items={content.faq.items} />
+      </main>
+
+      {/* V6 Footer — Figma 8782:298 */}
+      <div className="mx-auto w-full max-w-[424px] md:max-w-[768px] lg:max-w-[1080px]">
+        <FooterV6
+          wordmarkSvg={content.footerV6.wordmarkSvg}
+          centerImage={content.footerV6.centerImage}
+          bottomImage={content.footerV6.bottomImage}
+          disclaimer={content.footerV6.disclaimer}
+          navLinks={content.footerV6.navLinks}
+          contacts={content.footerV6.contacts}
+          copyright={content.footerV6.copyright}
+        />
+      </div>
+
+      {/* Sticky bottom action bar */}
+      <FloatingCTA
+        showAfterPx={content.floatingCta.showAfterPx}
+        hideNearFooterPx={content.floatingCta.hideNearFooterPx}
+        pricePrefix={content.floatingCta.pricePrefix ?? ""}
+        cta={content.floatingCta.cta}
+        dismissLabel={content.floatingCta.dismissLabel}
+      />
+    </div>
+  );
+}

@@ -41,6 +41,54 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* ---- /weight-loss-v6 brand tokens (Heros) ---- */
+  /* All colors keyed by their use, not their hex — when designer
+     tweaks a shade we update once here and every Tailwind utility
+     picks it up (e.g. text-heros-body, bg-heros-cream). */
+  --color-heros-ink: #0a0a0a;
+  --color-heros-body: #32231d;
+  --color-heros-caramel: #ad8d71;
+  --color-heros-muted: #7d7168;
+  --color-heros-secondary: #494949;
+  --color-heros-azure-11: #101828;
+  --color-heros-azure-27: #364153;
+  --color-heros-cream: #ffdca7;
+  --color-heros-cream-pill: #ebcfa0;
+  --color-heros-bg-tinted: #f9f5ef;
+  --color-heros-marquee-bg: #f8f5ef;
+  --color-heros-card-grey: #f6f6f6;
+  --color-heros-border-soft: #eaeaea;
+  --color-heros-border-cream: #eae2d8;
+  --color-heros-divider: #ebeae8;
+  --color-heros-success: #29a659;
+  --color-heros-success-bg: #d4f5d4;
+  --color-heros-success-deep: #1a804d;
+  --color-heros-orange-tag: #b96a45;
+  --color-heros-charcoal: #181515;
+
+  /* Hero $149 gradient stops */
+  --color-heros-price-from: #705246;
+  --color-heros-price-to: #463028;
+
+  /* Brown footer gradient stops */
+  --color-heros-footer-from: #75483a;
+  --color-heros-footer-to: #512c21;
+
+  /* Initial-circle background tints used in CustomerSays */
+  --color-heros-initial-1: #f4e8da;
+  --color-heros-initial-2: #fbf4ea;
+  --color-heros-initial-3: #f7efe6;
+
+  /* Font CSS variables — bound to next/font loaders in
+     src/lib/wlv6/fonts.ts, exposed here so Tailwind's font-X utilities
+     and arbitrary font-[var(--font-X)] both work. */
+  --font-jakarta: var(--font-jakarta);
+  --font-fraunces: var(--font-fraunces);
+  --font-rethink: var(--font-rethink);
+  --font-dm-serif: var(--font-dm-serif);
+  --font-dm-sans: var(--font-dm-sans);
+  --font-inter: var(--font-inter);
 }
 
 :root {
@@ -376,4 +424,18 @@ h1, h2, h3, h4, h5, em {
   height: 100%;
   transform: translate(-50%);
   background-color: #f8f9fa;
+}
+
+/* ---- /weight-loss-v6 helpers ---- */
+@keyframes wlv6-marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.wlv6-marquee-track {
+  animation: wlv6-marquee-scroll 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wlv6-marquee-track { animation: none; }
 }
