@@ -52,7 +52,12 @@ export default function SameMolecules({
       aria-label="Same molecules at a fraction of the price"
       className="w-full px-4 py-4 md:px-10 md:py-10 lg:px-16"
     >
-      <div className="relative h-[495px] w-full max-w-[335px] mx-auto overflow-hidden rounded-2xl bg-heros-cream md:h-[600px] md:max-w-none lg:h-[700px]">
+      <div
+        data-figma-node="8200:335"
+        data-name="Group 2085665860"
+        className="relative h-[495px] w-full max-w-[335px] mx-auto overflow-hidden rounded-2xl bg-heros-cream md:h-[600px] md:max-w-none lg:h-[700px]"
+        style={{ borderRadius: 16 }}
+      >
         {/* Vial photo mask group — Figma 8200:344. Figma positions this at
             x=-132.05 y=2473.87 (absolute), w=378.69 h=322.90, rotated
             -14.28°. Inside the card (card y=2364), the offset is top=109,
@@ -111,6 +116,7 @@ export default function SameMolecules({
         {/* Headline — Figma 8200:347 — white Recoleta SemiBold 32/40
             -0.03em, centered, top=32, width=321. */}
         <motion.h2
+          data-figma-node="8200:347"
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -152,13 +158,16 @@ export default function SameMolecules({
         )}
 
         {/* Dark pill CTA — Figma 8200:348. 265×44 at top=365, centered.
-            Rethink Sans Bold 15/18 -0.03em white text. */}
+            Rethink Sans Bold 15/18 -0.45px white text. Uses drop-shadow
+            (CSS filter) NOT box-shadow per Figma; blur radius is 2px
+            (not 4) and a near-invisible 1px border rgba(39,25,25,0.01). */}
         <Link
+          data-figma-node="8200:348"
           href={cta.href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={cta.label}
-          className="absolute flex items-center justify-center rounded-full bg-heros-charcoal shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+          className="absolute flex items-center justify-center rounded-full border border-[rgba(39,25,25,0.01)] bg-heros-charcoal drop-shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
           style={{
             top: "365px",
             left: "50%",
@@ -169,6 +178,7 @@ export default function SameMolecules({
           }}
         >
           <span
+            data-figma-node="8200:349"
             className="font-rethink font-bold text-white"
             style={{
               fontSize: "15px",
