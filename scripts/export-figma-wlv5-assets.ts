@@ -114,6 +114,26 @@ const NODE_MAP: Record<string, Mapping> = {
     description: "Mid-page editorial image 38 (330×328, new v6)",
     isNew: true,
   },
+
+  // ---- V6 Footer assets (NEW) ----
+  "8782:301": {
+    format: "svg",
+    file: "footer-heros-wordmark-v6.svg",
+    description: "V6 footer top-of-card heros wordmark SVG fill (350×161)",
+    isNew: true,
+  },
+  "8200:520": {
+    format: "png",
+    file: "footer-image-6-v6.png",
+    description: "V6 footer decorative image 6 (115×115 rotated -15deg)",
+    isNew: true,
+  },
+  "8200:380": {
+    format: "png",
+    file: "footer-image-16-v6.png",
+    description: "V6 footer decorative image 16 (100×108)",
+    isNew: true,
+  },
 };
 
 // ---------------------------------------------------------------------------

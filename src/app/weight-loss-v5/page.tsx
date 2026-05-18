@@ -20,6 +20,12 @@ import WLV5Evidence from "@/components/system/WLV5Evidence";
 import WLV5FloatingCTA from "@/components/system/WLV5FloatingCTA";
 import WLV5TrustStrip from "@/components/system/WLV5TrustStrip";
 import WLV5CustomerSays from "@/components/system/WLV5CustomerSays";
+// V6 sections (mobile-only) — Figma deferredRedesignItems lifted 2026-05-18
+import WLV5TrustMarquee from "@/components/system/WLV5TrustMarquee";
+import WLV5LovedByThousands from "@/components/system/WLV5LovedByThousands";
+import WLV5MidPageImages from "@/components/system/WLV5MidPageImages";
+import WLV5ComplianceBadges from "@/components/system/WLV5ComplianceBadges";
+import WLV5FooterV6 from "@/components/system/WLV5FooterV6";
 // WLV5MobileSnapshot retained on disk for fallback only; not mounted while
 // the section-by-section HTML mobile rebuild is in progress.
 import { getWlv5Content } from "@/lib/wlv5/fetch";
@@ -159,6 +165,12 @@ export default async function WLV5Page() {
     floatingCta,
     trustStrip,
     customerSays,
+    // V6 sections (mobile-only)
+    trustMarquee,
+    lovedByThousands,
+    midPageImages,
+    complianceBadges,
+    footerV6,
   } = await getWlv5Content();
 
   return (
@@ -176,10 +188,20 @@ export default async function WLV5Page() {
           <WLV5Hero {...hero} />
         </div>
 
+        {/* V6 Trust Marquee — mobile-only press-mention scroller per
+            Figma 8729:214 (WLV5-V6-TRUST-MARQUEE). Sits between hero
+            and the existing trust strip. Surfaced 2026-05-18. */}
+        <WLV5TrustMarquee {...trustMarquee} />
+
         {/* Trust strip — mobile-only, full-bleed light-grey band between
             hero photo and pricing per Figma 8618:672. Sits outside the rail
             so it can bleed past the rail's side padding. */}
         <WLV5TrustStrip {...trustStrip} />
+
+        {/* V6 "Loved by thousands" eyebrow — mobile-only single line
+            between TrustStrip and Pricing per Figma 8782:193
+            (WLV5-V6-LOVED-BY-THOUSANDS). */}
+        <WLV5LovedByThousands {...lovedByThousands} />
 
         <div className={styles.wlv5__rail}>
           {/* Desktop-only: BMI qualifier strip between Hero and Pricing. */}
@@ -189,11 +211,14 @@ export default async function WLV5Page() {
 
           <WLV5Pricing {...pricing} />
 
-          {/* Mobile post-pricing flow per Figma 8200:271:
-              Insurance Check (with customer photo) → BMI arc → Same Molecules
-              → Why GLP-1 → Made Here → Care Steps → Medical Team → Trust Badges
-              → Customer Says (4-card) → FAQ → Footer.
-              WLV5Testimonial moved to the "Customer Says" position (TODO). */}
+          {/* Mobile post-pricing flow per Figma 8200:271 (current as of
+              2026-05-18):
+                Insurance Check (with customer photo) → BMI arc →
+                Same Molecules → Why GLP-1 → Made Here → Mid-page
+                editorial images → Medical Team → Compliance badges →
+                Customer Says → FAQ → V6 footer.
+              CareSteps removed 2026-05-18 (Figma WLV5-V6-CARE-STEPS-REMOVAL).
+          */}
           <div className={styles["wlv5__mobile-only"]}>
             <WLV5InsuranceCheck {...insuranceCheck} />
           </div>
@@ -204,10 +229,28 @@ export default async function WLV5Page() {
 
           <WLV5WhyGLP1 {...whyGlp1} />
           <WLV5MadeHere {...madeHere} />
-          <WLV5CareSteps {...careSteps} />
+
+          {/* Desktop-only: keep legacy 3-step Care Steps for desktop only
+              while Figma's removal is mobile-scoped. If desktop confirms
+              the removal too, drop entirely. */}
+          <div className={styles["wlv5__desktop-only"]}>
+            <WLV5CareSteps {...careSteps} />
+          </div>
+
+          {/* V6 Mid-page editorial images — mobile-only pair of stacked
+              photos between MadeHere and MedicalTeam per Figma 8776:297
+              + 8776:300 (WLV5-V6-IMAGE-37-38). */}
+          <WLV5MidPageImages {...midPageImages} />
+
           <WLV5MedicalTeam {...medicalTeam} />
+
+          {/* V6 Compliance badges — mobile-only Board-Cert + HIPAA pair
+              below MedicalTeam per Figma 8731:510
+              (WLV5-V6-COMPLIANCE-BADGES). */}
+          <WLV5ComplianceBadges {...complianceBadges} />
+
           <WLV5TrustBadges {...trustBadges} />
-          {/* Customer Says — 4-card horizontal scroll (Figma 8200:281) */}
+          {/* Customer Says — 5-card horizontal scroll (Figma 8200:281) */}
           <WLV5CustomerSays {...customerSays} />
           <WLV5FAQ {...faq} />
         </div>
@@ -217,7 +260,13 @@ export default async function WLV5Page() {
           <WLV5Evidence {...evidence} />
         </div>
       </main>
-      <WLV5Footer {...footer} />
+
+      {/* V6 Footer — mobile-only brown-gradient card per Figma 8782:298
+          (WLV5-V6-FOOTER-REDESIGN). Legacy footer kept for desktop only. */}
+      <WLV5FooterV6 {...footerV6} />
+      <div className={styles["wlv5__desktop-only"]}>
+        <WLV5Footer {...footer} />
+      </div>
 
       {/* Sticky bottom action bar — both breakpoints. */}
       <WLV5FloatingCTA {...floatingCta} />

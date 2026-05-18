@@ -710,6 +710,112 @@ export const seo = {
 } as const;
 
 // ===========================================================================
+// V6 SECTIONS (Figma WLV5-V6-* deferred items, surfaced 2026-05-18)
+// ===========================================================================
+
+// Figma 8729:214 — Mobile · Trust marquee. Cream-bg band with 2-line eyebrow
+// + horizontally scrolling press logos.
+export const trustMarquee = {
+  headline: {
+    line1: "Backed by clinical guidance.",
+    line2: "Built for real life.",
+  },
+  // 7 unique logos; component will duplicate for seamless CSS marquee loop.
+  // Fonts/sizes are per Figma 8729:218-224.
+  logos: [
+    { label: "healthline", sizePx: 16 },
+    { label: "WebMD", sizePx: 17, trackingPx: -0.4 },
+    { label: "verywell health", sizePx: 14, weight: "medium" as const },
+    {
+      label: "Forbes HEALTH",
+      sizePx: 14,
+      font: "serif" as const,
+    },
+    { label: "THE OBESITY SOCIETY", sizePx: 10, trackingPx: 1.2 },
+    { label: "MAYO CLINIC", sizePx: 12, trackingPx: 1.4 },
+    { label: "THE ENDOCRINE SOCIETY", sizePx: 10, trackingPx: 1.2 },
+  ],
+} as const;
+
+// Figma 8782:193 — Single "Loved by thousands" line above pricing.
+export const lovedByThousands = {
+  label: "Loved by thousands",
+} as const;
+
+// Figma 8776:297 + 8776:300 — Two stacked editorial photos between MadeHere
+// and CustomerSays. Both assets pulled from Figma 2026-05-18 (see
+// scripts/export-figma-wlv5-assets.ts NODE_MAP).
+export const midPageImages = {
+  imageOne: {
+    src: "/wlv5/midpage-image-37.png",
+    alt: "Editorial lifestyle photo of a Heros patient",
+    width: 662, // 331 × 2 (export script uses 2x scale)
+    height: 520,
+  },
+  imageTwo: {
+    src: "/wlv5/midpage-image-38.png",
+    alt: "Editorial lifestyle photo of a Heros patient",
+    width: 660,
+    height: 656,
+  },
+} as const;
+
+// Figma 8731:510 — Board-Certified + HIPAA badge pair below MedicalTeam.
+export const complianceBadges = {
+  boardCert: {
+    src: "/wlv5/badge-board-cert.png",
+    alt: "Board-Certified Physicians",
+  },
+  hipaa: {
+    src: "/wlv5/badge-hipaa.png",
+    alt: "HIPAA Compliant",
+  },
+} as const;
+
+// Figma 8782:298 — V6 Footer redesign. Brown gradient card with simplified
+// nav (Terms / Privacy / Medical disclaimer), disclaimer, contacts, and
+// copyright. Replaces legacy footer on mobile only.
+//
+// Note: Figma's copyright currently reads "© 2025 Heros. All right reserved"
+// (typo + stale year). We render the cleaner version below. Designer to
+// fix in Figma in a future pass.
+export const footerV6 = {
+  wordmarkSvg: {
+    src: "/wlv5/footer-heros-wordmark-v6.svg",
+    alt: "Heros",
+  },
+  centerImage: {
+    src: "/wlv5/footer-image-6-v6.png",
+    alt: "",
+  },
+  bottomImage: {
+    src: "/wlv5/footer-image-16-v6.png",
+    alt: "",
+  },
+  disclaimer:
+    "Compounded medications are not FDA-approved. The FDA does not verify the safety, effectiveness, or quality of compounded medications. Compounded drugs are prepared by state-licensed pharmacies for individual patients pursuant to a valid prescription. Individual results vary.",
+  navLinks: [
+    {
+      label: "Terms of service",
+      href: "https://www.heroshealth.com/terms-of-service",
+    },
+    {
+      label: "Privacy policy",
+      href: "https://www.heroshealth.com/privacy-policy",
+    },
+    {
+      label: "Medical disclaimer",
+      href: "https://www.heroshealth.com/medical-disclaimer",
+    },
+  ],
+  contacts: {
+    heading: "Contacts",
+    email: "care@heroshealth.com",
+  },
+  copyright: "© 2026 Heros. All rights reserved.",
+} as const;
+
+// ===========================================================================
 // COMPOSITE EXPORT
 // ===========================================================================
 export const wlv5Content = {
@@ -732,6 +838,12 @@ export const wlv5Content = {
   mobileSnapshot,
   trustStrip,
   customerSays,
+  // V6 sections (mobile-only, deferred items lifted 2026-05-18)
+  trustMarquee,
+  lovedByThousands,
+  midPageImages,
+  complianceBadges,
+  footerV6,
   seo,
 } as const;
 

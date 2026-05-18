@@ -220,6 +220,15 @@
       "status": "open-figma-only"
     }
   ],
+  "v6ImplementedAt": "2026-05-18T05:50:00Z",
+  "v6ImplementedItems": [
+    "WLV5-V6-TRUST-MARQUEE",
+    "WLV5-V6-LOVED-BY-THOUSANDS",
+    "WLV5-V6-IMAGE-37-38",
+    "WLV5-V6-COMPLIANCE-BADGES",
+    "WLV5-V6-FOOTER-REDESIGN",
+    "WLV5-V6-CARE-STEPS-REMOVAL"
+  ],
   "deferredRedesignItems": [
     {
       "id": "WLV5-V6-TRUST-MARQUEE",
