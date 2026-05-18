@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    // Required for the wlv5 footer wordmark + same-molecules wordmark, which
+    // are served as SVG from the Strapi Cloud CDN. Next.js blocks remote
+    // SVGs through next/image by default (XSS hardening); we trust our own
+    // Strapi instance, so we opt in here. CSP keeps the served SVG sandboxed.
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy:
+      "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: "http",
