@@ -11,25 +11,45 @@ interface FAQItem {
 export interface WLV5FAQProps {
   heading?: string;
   items: FAQItem[];
-  /** Index of the item that's open on initial render (default: 0). Pass -1
-   *  to start with all items collapsed. */
+  /** Legacy single-int "which item is open on load" prop. Ignored when
+   *  `defaultAllOpen` is true (the default). Kept for back-compat. */
   initialOpen?: number;
+  /** When true (default), every item is expanded on initial render and
+   *  users can collapse individually. Set to false to start with all
+   *  items collapsed. Matches the Figma 8475:106 design intent
+   *  (2026-05-18) where every FAQ ships open so visitors don't have to
+   *  click to read the answers. */
+  defaultAllOpen?: boolean;
 }
 
 /**
  * WLV5 FAQ accordion — Figma mobile end-of-page + desktop "Questions" section.
  *
- * White card per item, question + plus/minus toggle on the right; clicking
- * expands the answer in-place. Only one item open at a time (typical
- * accordion pattern). Source content lives in Strapi `block.faqs` — for
- * pre-Strapi, populated from hardcoded fixtures.
+ * White card per item, question + plus/minus toggle on the right. Each
+ * item toggles independently — multi-open accordion (not exclusive
+ * single-item). By default all items render expanded so visitors can
+ * scan answers without clicking.
  */
 export default function WLV5FAQ({
   heading = "Questions",
   items,
-  initialOpen = 0,
+  defaultAllOpen = true,
 }: WLV5FAQProps) {
-  const [openIdx, setOpenIdx] = useState<number>(initialOpen);
+  const [openSet, setOpenSet] = useState<Set<number>>(() => {
+    if (defaultAllOpen) {
+      return new Set(items.map((_, i) => i));
+    }
+    return new Set<number>();
+  });
+
+  const toggle = (i: number) => {
+    setOpenSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  };
 
   return (
     <section className={styles["wlv5__faq"]}>
@@ -38,7 +58,7 @@ export default function WLV5FAQ({
 
         <ul className={styles["wlv5__faq-list"]}>
           {items.map((item, i) => {
-            const isOpen = i === openIdx;
+            const isOpen = openSet.has(i);
             const panelId = `wlv5-faq-panel-${i}`;
             const buttonId = `wlv5-faq-button-${i}`;
             return (
@@ -53,7 +73,7 @@ export default function WLV5FAQ({
                   id={buttonId}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => setOpenIdx(isOpen ? -1 : i)}
+                  onClick={() => toggle(i)}
                   className={styles["wlv5__faq-question"]}
                 >
                   <span className={styles["wlv5__faq-question-text"]}>
