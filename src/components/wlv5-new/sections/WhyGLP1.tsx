@@ -135,169 +135,102 @@ export default function WhyGLP1({
           </div>
         )}
 
-        {/* Arc 1 — bottom-left orbital, curves UP-RIGHT toward vial.
-            Figma 8200:455. Restored to the original rotate(-104.82) +
-            scaleY(-1) compound transform — the SVGs were exported for
-            this orientation; the matrix transforms from the newer Figma
-            CSS dump visually duplicated/misoriented them. */}
+        {/* Arc 1 — bottom-left orbital. Figma 8200:455.
+            The SVG file has Figma's group transform pre-baked into the
+            internal dot coords + the path coords are in post-transform
+            space. So we render the SVG AS-IS at the Figma group's
+            absolute position, with the SVG's natural viewBox size as
+            the wrapper dimensions. No external transform — Figma already
+            baked it into the SVG. */}
         <div
           aria-hidden
           data-figma-node="8200:455"
           className="pointer-events-none absolute"
           style={{
-            left: 0,
-            top: 229.82,
-            width: 173.387,
-            height: 171.87,
+            left: 31.18,
+            top: 432.52,
+            width: 125,
+            height: 111,
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-104.82deg) scaleY(-1)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: 140.141, height: 142.274 }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-1.svg"
-                alt=""
-                fill
-                sizes="140px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-1.svg"
+            alt=""
+            fill
+            sizes="125px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 2 — top-left orbital, curves DOWN-RIGHT toward vial.
-            Figma 8200:460. rotate(-60) scaleY(-1). */}
+        {/* Arc 2 — top-left orbital. Figma 8200:460. */}
         <div
           aria-hidden
           data-figma-node="8200:460"
           className="pointer-events-none absolute"
           style={{
-            left: 43.01,
-            top: 17.92,
-            width: 194.76,
-            height: 195.859,
+            left: 22.04,
+            top: 184.14,
+            width: 152,
+            height: 69,
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-60deg) scaleY(-1)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: 144.477, height: 141.476 }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-2.svg"
-                alt=""
-                fill
-                sizes="144px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-2.svg"
+            alt=""
+            fill
+            sizes="152px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 3 — top-right orbital, curves DOWN-LEFT toward vial.
-            Figma 8200:465. rotate(-48). */}
+        {/* Arc 3 — top-right orbital. Figma 8200:465.
+            SVG viewBox is 88×77 (its natural size). */}
         <div
           aria-hidden
           data-figma-node="8200:465"
           className="pointer-events-none absolute"
           style={{
-            left: 196.77,
-            top: 77.52,
-            width: 134.82,
-            height: 133.554,
+            left: 196.56,
+            top: 184.74,
+            width: 88,
+            height: 77,
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-48deg)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: 86.465, height: 103.565 }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-3.svg"
-                alt=""
-                fill
-                sizes="86px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-3.svg"
+            alt=""
+            fill
+            sizes="88px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 4 — bottom-right orbital, curves UP-LEFT toward vial.
-            Figma 8200:470. rotate(93.62). */}
+        {/* Arc 4 — bottom-right orbital. Figma 8200:470.
+            SVG viewBox is 44×72 (its natural size). */}
         <div
           aria-hidden
           data-figma-node="8200:470"
           className="pointer-events-none absolute"
           style={{
-            left: 274.69,
-            top: 301,
-            width: 50.925,
-            height: 70.083,
+            left: 238.64,
+            top: 370.05,
+            width: 44,
+            height: 72,
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(93.62deg)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: 67.266, height: 46.775 }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-4.svg"
-                alt=""
-                fill
-                sizes="67px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-4.svg"
+            alt=""
+            fill
+            sizes="44px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Dot marker — terminus of arc 4. Figma 8200:471, rotate(-46.11).
-            Only one dot is positioned with confidence against the original
-            arc placements. The other 3 dots would need Figma data that
-            matches the original arc positions (not the newer matrix-based
-            Figma CSS dump which placed everything differently). */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute flex items-center justify-center"
-          style={{
-            left: 303.57,
-            top: 359.61,
-            width: 33.703,
-            height: 33.703,
-          }}
-        >
-          <div
-            className="relative"
-            style={{
-              width: 23.836,
-              height: 23.836,
-              transform: "rotate(-46.11deg)",
-            }}
-          >
-            <Image
-              src="/wlv5/why-glp1-dot.svg"
-              alt=""
-              fill
-              sizes="24px"
-              className="block"
-            />
-          </div>
-        </div>
+        {/* No explicit dot elements — each arc SVG above ALREADY contains
+            its terminus dot (a #9A7C61 rounded rect + gradient circle
+            baked into the SVG path). Rendering additional explicit dots
+            here would visually duplicate them. */}
 
         {/* Mechanism labels — absolute-positioned per Figma ml/mt */}
         {bottomLeft && (
