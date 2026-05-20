@@ -371,19 +371,27 @@ function buildPayload(idMap: Record<string, number>) {
       __component: "block.wlv5-loved-by-thousands",
       label: c.lovedByThousands.label,
     },
-    {
-      __component: "block.wlv5-mid-page-images",
-      imageOne: id(c.midPageImages.imageOne.src),
-      imageOneAlt: c.midPageImages.imageOne.alt,
-      imageTwo: id(c.midPageImages.imageTwo.src),
-      imageTwoAlt: c.midPageImages.imageTwo.alt,
-      // imageThree — Figma 8776:300 (image 38). Added v6 when the mid-page
-      // section grew from 2 -> 3 stacked photos. Requires the
-      // block.wlv5-mid-page-images component schema to include
-      // imageThree (media) + imageThreeAlt (string) fields in Strapi.
-      imageThree: id(c.midPageImages.imageThree.src),
-      imageThreeAlt: c.midPageImages.imageThree.alt,
-    },
+    (() => {
+      // Same script-safety pattern as careSteps (PR #28). The local PNG
+      // files were removed once Strapi became source of truth; if id()
+      // returns null (file missing), OMIT the field so the PUT preserves
+      // Strapi's existing reference rather than clearing it.
+      const id1 = id(c.midPageImages.imageOne.src);
+      const id2 = id(c.midPageImages.imageTwo.src);
+      const id3 = id(c.midPageImages.imageThree.src);
+      return {
+        __component: "block.wlv5-mid-page-images",
+        ...(id1 !== null ? { imageOne: id1 } : {}),
+        imageOneAlt: c.midPageImages.imageOne.alt,
+        ...(id2 !== null ? { imageTwo: id2 } : {}),
+        imageTwoAlt: c.midPageImages.imageTwo.alt,
+        // imageThree — Figma 8776:300 (image 38). Added v6 when the
+        // mid-page section grew from 2 -> 3 photos. The wlv5-mid-page-images
+        // component schema must include imageThree + imageThreeAlt fields.
+        ...(id3 !== null ? { imageThree: id3 } : {}),
+        imageThreeAlt: c.midPageImages.imageThree.alt,
+      };
+    })(),
     {
       __component: "block.wlv5-compliance-badges",
       boardCertImage: id(c.complianceBadges.boardCert.src),
