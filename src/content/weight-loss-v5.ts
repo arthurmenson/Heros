@@ -523,27 +523,27 @@ export const faq: WLV5FAQProps = {
     {
       question: "What is the Heros GLP-1 program?",
       answer:
-        "A flat-fee telehealth program for compounded GLP-1 weight-loss medications — semaglutide and tirzepatide. $149 your first month, then $199/mo (or $165/mo on the 3-month plan). Every prescription is reviewed by a board-certified U.S. physician and dispensed by a 503A pharmacy that meets USP <797> sterile-prep standards.",
+        "A telehealth program for compounded GLP-1 weight-loss medications — semaglutide and tirzepatide. Every prescription is reviewed by a board-certified U.S. physician and dispensed by a 503A pharmacy that meets USP <797> sterile-prep standards.",
     },
     {
       question: "Am I eligible for GLP-1 therapy?",
       answer:
-        "Most adults with a BMI of 27+ qualify, especially with weight-related conditions like high blood pressure or type-2 diabetes. A board-certified U.S. physician reviews your intake before any prescription. The 60-second eligibility quiz tells you in seconds — no card required.",
+        "Most adults with a BMI of 27+ qualify, especially with conditions like high blood pressure or type-2 diabetes. Take the 60-second quiz to find out — no card required.",
     },
     {
       question: "How does the program work?",
       answer:
-        "Take the 60-second eligibility quiz. A licensed clinician reviews your case within 24 hours. If approved, your medication ships in 2–4 days from a 503A pharmacy. Built-in follow-ups for dose titration, side-effect support, and progress check-ins.",
+        "Take the 60-second quiz. A licensed clinician reviews your case within 24 hours. If approved, medication ships in 2–4 days. Built-in follow-ups for dose titration and check-ins.",
     },
     {
       question: "What side effects should I expect?",
       answer:
-        "Mild nausea, fatigue, and digestive changes are common in the first few weeks as your body adjusts to GLP-1 therapy. Your clinician titrates your dose gradually to minimize side effects, and direct messaging is included if you need to flag anything or slow the schedule.",
+        "Mild nausea, fatigue, and digestive changes are common early on. Your clinician titrates your dose gradually to minimize side effects, and direct messaging is included anytime.",
     },
     {
       question: "What if I'm not medically approved?",
       answer:
-        "You pay nothing. A licensed physician reviews every case, and if you don't qualify medically, you get a 100% refund — no questions asked. Your card isn't charged until a doctor approves treatment.",
+        "You pay nothing. A licensed physician reviews every case. If you don't qualify, you get a 100% refund — no questions asked. Your card isn't charged until a doctor approves.",
     },
   ],
 };

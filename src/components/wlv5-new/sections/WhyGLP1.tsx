@@ -78,18 +78,20 @@ export default function WhyGLP1({
         className="relative w-full"
         style={{
           maxWidth: 361,
-          aspectRatio: "361 / 555",
+          aspectRatio: "361 / 600",
           containerType: "inline-size",
         }}
       ><div
         className="relative origin-top-left"
         style={{
           width: 361,
-          height: 555,
+          height: 600,
           // Scale the entire 361-wide canvas to fit the parent's width.
           // 100cqi = 100% of the inline (horizontal) size of the nearest
           // container-type ancestor. min() clamps scale at 1 when wider
           // than 361, scales down proportionally when narrower.
+          // Canvas bumped from 555 → 600 to accommodate the new arc 1 +
+          // dot positions which extend to ~578px from top.
           transform: "scale(min(1, calc(100cqi / 361)))",
         }}
       >
@@ -135,154 +137,150 @@ export default function WhyGLP1({
           </div>
         )}
 
-        {/* Arc 1 — bottom-left, rotate(-104.82deg) scaleY(-1). Figma 8200:455 */}
+        {/* Arc 1 — Group 1707480555 (Figma 8200:455). Bottom-left orbital. */}
         <div
           aria-hidden
+          data-figma-node="8200:455"
           className="pointer-events-none absolute"
           style={{
-            left: 0,
-            top: "229.82px",
-            width: "173.387px",
-            height: "171.87px",
+            left: 31.18,
+            top: 432.52,
+            width: 140.14,
+            height: 142.27,
+            transform: "matrix(-0.26, -0.97, -0.97, 0.26, 0, 0)",
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-104.82deg) scaleY(-1)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: "140.141px", height: "142.274px" }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-1.svg"
-                alt=""
-                fill
-                sizes="140px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-1.svg"
+            alt=""
+            fill
+            sizes="140px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 2 — top-left, rotate(-60deg) scaleY(-1). Figma 8200:460 */}
+        {/* Arc 2 — Group 1707480651 (Figma 8200:460). Top-left orbital. */}
         <div
           aria-hidden
+          data-figma-node="8200:460"
           className="pointer-events-none absolute"
           style={{
-            left: "43.01px",
-            top: "17.92px",
-            width: "194.76px",
-            height: "195.859px",
+            left: 22.04,
+            top: 184.14,
+            width: 144.48,
+            height: 141.48,
+            transform: "matrix(0.5, -0.87, -0.87, -0.5, 0, 0)",
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-60deg) scaleY(-1)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: "144.477px", height: "141.476px" }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-2.svg"
-                alt=""
-                fill
-                sizes="144px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-2.svg"
+            alt=""
+            fill
+            sizes="144px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 3 — top-right, rotate(-48deg). Figma 8200:465 */}
+        {/* Arc 3 — Group 1707480652 (Figma 8200:465). Top-right orbital. */}
         <div
           aria-hidden
+          data-figma-node="8200:465"
           className="pointer-events-none absolute"
           style={{
-            left: "196.77px",
-            top: "77.52px",
-            width: "134.82px",
-            height: "133.554px",
+            left: 196.56,
+            top: 184.74,
+            width: 86.46,
+            height: 103.56,
+            transform: "rotate(-48deg)",
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-48deg)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: "86.465px", height: "103.565px" }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-3.svg"
-                alt=""
-                fill
-                sizes="86px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-3.svg"
+            alt=""
+            fill
+            sizes="86px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Arc 4 — bottom-right, rotate(93.62deg). Figma 8200:470 */}
+        {/* Arc 4 — Vector 2934 (Figma 8200:470). Bottom-right orbital. */}
         <div
           aria-hidden
+          data-figma-node="8200:470"
           className="pointer-events-none absolute"
           style={{
-            left: "274.69px",
-            top: "301px",
-            width: "50.925px",
-            height: "70.083px",
+            left: 238.64,
+            top: 370.05,
+            width: 67.27,
+            height: 46.77,
+            transform: "rotate(93.62deg)",
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(93.62deg)" }}
-          >
-            <div
-              className="relative"
-              style={{ width: "67.266px", height: "46.775px" }}
-            >
-              <Image
-                src="/wlv5/why-glp1-arc-4.svg"
-                alt=""
-                fill
-                sizes="67px"
-                className="block max-w-none"
-              />
-            </div>
-          </div>
+          <Image
+            src="/wlv5/why-glp1-arc-4.svg"
+            alt=""
+            fill
+            sizes="67px"
+            className="block max-w-none"
+          />
         </div>
 
-        {/* Dot marker — terminus of arc 4. Figma 8200:471, rotate(-46.11) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute flex items-center justify-center"
-          style={{
-            left: "303.57px",
-            top: "359.61px",
-            width: "33.703px",
-            height: "33.703px",
-          }}
-        >
+        {/* Orbital terminus dots — Frame 1410086573 instances. Each is a
+            23.84×23.84 caramel #9A7C61 wrapper with an inner 14.9×14.9
+            gradient Ellipse 1993 per the new Figma spec. Positioned at
+            the end of each arc; transform matches the arc's. */}
+        {[
+          {
+            id: "dot-arc-1",
+            left: 55.46,
+            top: 554.57,
+            transform: "matrix(-0.26, -0.97, -0.97, 0.26, 0, 0)",
+          },
+          {
+            id: "dot-arc-2",
+            left: 37.06,
+            top: 266.92,
+            transform: "matrix(0.5, -0.87, -0.87, -0.5, 0, 0)",
+          },
+          {
+            id: "dot-arc-3",
+            left: 275.63,
+            top: 262.63,
+            transform: "rotate(-48deg)",
+          },
+          {
+            id: "dot-arc-4",
+            left: 303.14,
+            top: 525.61,
+            transform: "rotate(-46.11deg)",
+          },
+        ].map((d) => (
           <div
-            className="relative"
+            key={d.id}
+            aria-hidden
+            className="pointer-events-none absolute flex items-center justify-center"
             style={{
-              width: "23.836px",
-              height: "23.836px",
-              transform: "rotate(-46.11deg)",
+              left: d.left,
+              top: d.top,
+              width: 23.84,
+              height: 23.84,
+              backgroundColor: "#9A7C61",
+              borderRadius: 11.9179,
+              padding: 4.46923,
+              transform: d.transform,
             }}
           >
-            <Image
-              src="/wlv5/why-glp1-dot.svg"
-              alt=""
-              fill
-              sizes="24px"
-              className="block"
+            <div
+              style={{
+                width: 14.9,
+                height: 14.9,
+                background:
+                  "linear-gradient(180deg, #FFF9EF 0%, #EDD9B7 82.21%)",
+                borderRadius: 99,
+              }}
             />
           </div>
-        </div>
+        ))}
 
         {/* Mechanism labels — absolute-positioned per Figma ml/mt */}
         {bottomLeft && (
