@@ -148,24 +148,29 @@ export default function Hero({
           />
         </motion.div>
 
-        {/* Primary CTA — Figma 8200:333. 322×36 black pill, white Rethink
-            Sans 16/24 -0.03em "Start GLP-1 Assessment →" text. Positioned
-            to overlay the bottom of the hero image (Figma y=587 on a
-            height-605 image → 18px from image bottom). */}
+        {/* Primary CTA — Figma 8200:333 optimized.
+            Original Figma spec was 322x36 (h-9). Per UX/accessibility
+            review, bumped to h-12 (48px) so it meets the 44px-min tap
+            target on mobile. Width fills the section with safe gutters
+            (max 400px), font weight bumped to semibold, drop shadow for
+            depth, active:scale for tactile feedback, focus-visible ring
+            for keyboard accessibility. Position keeps the overlap
+            (-bottom-[24px]) — bigger button needs a hair more offset
+            for visual balance. md+ static below the image. */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
-          className="absolute -bottom-[18px] left-1/2 z-10 -translate-x-1/2 md:static md:mt-6 md:translate-x-0"
+          className="absolute -bottom-[24px] left-1/2 z-10 -translate-x-1/2 md:static md:mt-6 md:translate-x-0"
         >
           <Link
             href={primaryCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-[min(322px,calc(100vw-32px))] items-center justify-center rounded-full bg-black px-6 py-2 transition-opacity hover:opacity-90 md:h-12 md:w-fit md:px-10"
+            className="group flex h-12 w-[min(400px,calc(100vw-32px))] items-center justify-center gap-2 rounded-full bg-black px-8 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 hover:bg-heros-body hover:shadow-[0_12px_28px_rgba(0,0,0,0.24)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-heros-caramel focus-visible:ring-offset-2 focus-visible:outline-none md:w-fit md:px-10"
             aria-label={primaryCta.label}
           >
-            <span className="font-rethink text-base leading-6 font-normal tracking-[-0.03em] whitespace-pre text-white md:font-medium">
+            <span className="font-rethink text-base leading-6 font-semibold tracking-[-0.03em] whitespace-pre text-white transition-transform duration-200 group-hover:translate-x-[2px]">
               {primaryCta.label}
             </span>
           </Link>
