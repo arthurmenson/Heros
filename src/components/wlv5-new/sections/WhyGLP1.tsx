@@ -135,20 +135,18 @@ export default function WhyGLP1({
           </div>
         )}
 
-        {/* Arc 1 — bottom-left orbital. Figma 8200:455.
-            The SVG file has Figma's group transform pre-baked into the
-            internal dot coords + the path coords are in post-transform
-            space. So we render the SVG AS-IS at the Figma group's
-            absolute position, with the SVG's natural viewBox size as
-            the wrapper dimensions. No external transform — Figma already
-            baked it into the SVG. */}
+        {/* Arc 1 — bottom-left orbital, dot lands near bottomLeft label
+            "Improves blood sugar response" (at left=24, top=387).
+            With SVG natural size (125×111) at canvas (16, 280), the
+            SVG-baked dot at internal (29.162, 104.741) ends up at
+            canvas (45.16, 384.74) — directly above the label. */}
         <div
           aria-hidden
           data-figma-node="8200:455"
           className="pointer-events-none absolute"
           style={{
-            left: 31.18,
-            top: 432.52,
+            left: 16,
+            top: 280,
             width: 125,
             height: 111,
           }}
@@ -162,14 +160,18 @@ export default function WhyGLP1({
           />
         </div>
 
-        {/* Arc 2 — top-left orbital. Figma 8200:460. */}
+        {/* Arc 2 — top-left orbital, dot lands near topLeft label
+            "Reduces food cravings" (at left=48, top=135).
+            With SVG natural size (152×69) at canvas (44, 78), the
+            SVG-baked dot at internal (20.7577, 62.6751) ends up at
+            canvas (64.76, 140.68) — at the level of the label. */}
         <div
           aria-hidden
           data-figma-node="8200:460"
           className="pointer-events-none absolute"
           style={{
-            left: 22.04,
-            top: 184.14,
+            left: 44,
+            top: 78,
             width: 152,
             height: 69,
           }}
@@ -183,15 +185,16 @@ export default function WhyGLP1({
           />
         </div>
 
-        {/* Arc 3 — top-right orbital. Figma 8200:465.
-            SVG viewBox is 88×77 (its natural size). */}
+        {/* Arc 3 — top-right orbital, dot lands near topRight label
+            "Helps you feel full longer" (at left=258, top=189).
+            SVG natural size 88×77. */}
         <div
           aria-hidden
           data-figma-node="8200:465"
           className="pointer-events-none absolute"
           style={{
-            left: 196.56,
-            top: 184.74,
+            left: 200,
+            top: 142,
             width: 88,
             height: 77,
           }}
@@ -205,15 +208,16 @@ export default function WhyGLP1({
           />
         </div>
 
-        {/* Arc 4 — bottom-right orbital. Figma 8200:470.
-            SVG viewBox is 44×72 (its natural size). */}
+        {/* Arc 4 — bottom-right orbital, dot lands near bottomRight label
+            "Helps control appetite" (at left=267, top=393).
+            SVG natural size 44×72. */}
         <div
           aria-hidden
           data-figma-node="8200:470"
           className="pointer-events-none absolute"
           style={{
-            left: 238.64,
-            top: 370.05,
+            left: 248,
+            top: 330,
             width: 44,
             height: 72,
           }}
