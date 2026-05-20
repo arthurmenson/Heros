@@ -61,6 +61,16 @@ export default async function WLV6Page() {
     <div
       className={`${wlv6FontVars} min-h-screen overflow-x-hidden bg-white antialiased font-jakarta`}
     >
+      {/* Hide the LeadConnector chat widget on this page at mobile widths
+          only. The widget is mounted globally by app/layout.tsx, so we
+          can't tree-shake it per-route — but we can suppress it via CSS
+          scoped to this page's render tree. Style element is removed
+          from the DOM automatically when the user navigates away.
+          Desktop keeps the widget; only mobile drops it for the v6
+          conversion-page-no-chrome design rule. */}
+      <style>
+        {`@media (max-width: 767px) { chat-widget { display: none !important; } }`}
+      </style>
       {/* No top header per locked Figma mobile frame 8200:271 — content
           begins at y=50 with the Hero headline. This is a single
           conversion landing page with zero site nav by design. */}
