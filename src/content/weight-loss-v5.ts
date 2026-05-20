@@ -735,7 +735,7 @@ export const seo = {
 // + horizontally scrolling press logos.
 export const trustMarquee = {
   headline: {
-    line1: "Backed by clinical guidance.",
+    line1: "Backed by clinical research.",
     line2: "Built for real life.",
   },
   // 7 unique logos; component will duplicate for seamless CSS marquee loop.
