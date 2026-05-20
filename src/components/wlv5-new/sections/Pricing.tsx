@@ -89,10 +89,15 @@ export default function Pricing({
       style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
       {/* 8599:189 Compounded GLP-1s pricing — flex-col gap-14 items-center.
-          Fluid width: fills available container up to 290 (Figma mobile spec). */}
+          Fluid width fills the section width (up to 430px on mobile, more
+          on md+) so the toggle and card align with the trust-strip and
+          other full-width sections above. The Figma mobile spec was 290px
+          but at production widths that looks visually undersized vs the
+          surrounding sections — widening to fill matches the rest of the
+          page rhythm. */}
       <div
         data-figma-node="8599:189"
-        className="flex w-full max-w-[290px] flex-col items-center gap-[14px] md:max-w-none md:gap-6"
+        className="flex w-full flex-col items-center gap-[14px] md:gap-6"
       >
         {/* 8599:190 Heading — Fraunces Bold 22 #0A0A0A leading-normal.
             Removed fixed w-[229px] so it wraps gracefully on narrow viewports. */}
