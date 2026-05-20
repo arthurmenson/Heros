@@ -13,7 +13,6 @@ import SameMolecules from "@/components/wlv5-new/sections/SameMolecules";
 import WhyGLP1 from "@/components/wlv5-new/sections/WhyGLP1";
 import CareSteps from "@/components/wlv5-new/sections/CareSteps";
 import MadeHere from "@/components/wlv5-new/sections/MadeHere";
-import MidPageImages from "@/components/wlv5-new/sections/MidPageImages";
 import CustomerSays from "@/components/wlv5-new/sections/CustomerSays";
 import PhysiciansHeading from "@/components/wlv5-new/sections/PhysiciansHeading";
 import MedicalTeam from "@/components/wlv5-new/sections/MedicalTeam";
@@ -196,14 +195,6 @@ export default async function WLV6Page() {
             features={content.madeHere.features ?? []}
           />
         )}
-
-        {/* Mid-page editorial images — Figma 8863:469 + 8776:297 + 8776:300
-            (three stacked photos between MadeHere and CustomerSays). */}
-        <MidPageImages
-          imageOne={content.midPageImages.imageOne}
-          imageTwo={content.midPageImages.imageTwo}
-          imageThree={content.midPageImages.imageThree}
-        />
 
         {/* Customer Says — Figma 8200:281 */}
         <CustomerSays
