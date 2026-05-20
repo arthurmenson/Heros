@@ -11,6 +11,7 @@ import InsuranceCheck from "@/components/wlv5-new/sections/InsuranceCheck";
 import BMI from "@/components/wlv5-new/sections/BMI";
 import SameMolecules from "@/components/wlv5-new/sections/SameMolecules";
 import WhyGLP1 from "@/components/wlv5-new/sections/WhyGLP1";
+import CareSteps from "@/components/wlv5-new/sections/CareSteps";
 import MadeHere from "@/components/wlv5-new/sections/MadeHere";
 import MidPageImages from "@/components/wlv5-new/sections/MidPageImages";
 import CustomerSays from "@/components/wlv5-new/sections/CustomerSays";
@@ -160,6 +161,27 @@ export default async function WLV6Page() {
           centerImage={content.whyGlp1.centerImage}
           mechanisms={content.whyGlp1.mechanisms}
           disclaimer={content.whyGlp1.disclaimer}
+        />
+
+        {/* Care Steps — "How It Works" 3-step process. Pulled from the
+            Strapi block.wlv5-care-steps component. Placed between WhyGLP1
+            (the science) and MadeHere (the trust) so it tells a coherent
+            "here's how to get it" story right after the medication
+            explanation. */}
+        <CareSteps
+          eyebrow={content.careSteps.eyebrow}
+          headingPrimary={
+            typeof content.careSteps.heading === "string"
+              ? content.careSteps.heading
+              : content.careSteps.heading.primary
+          }
+          headingEmphasis={
+            typeof content.careSteps.heading === "string"
+              ? undefined
+              : content.careSteps.heading.emphasis
+          }
+          subhead={content.careSteps.subhead}
+          steps={content.careSteps.steps}
         />
 
         {/* Made Here — Figma 8618:719 */}
