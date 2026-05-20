@@ -169,18 +169,20 @@
   }
 }
 
-/* Add smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Responsive safety net — prevent any rogue fixed-width element from
    creating horizontal scroll. Applied site-wide; individual sections
    should still use fluid widths (w-full + max-w-* + responsive padding)
-   rather than relying on this as a band-aid. */
-html,
+   rather than relying on this as a band-aid.
+
+   NOTE: `overflow-x: clip` on <body> only (NOT html) — setting overflow
+   on <html> breaks iOS Safari's native scroll momentum and causes a
+   "pulling back / rubber-band" feel. `clip` provides the same horizontal
+   containment without the scroll-context side effects of `hidden`.
+
+   Smooth scroll intentionally removed — it amplified the iOS pull-back
+   sensation when accordions / anchors triggered scrollIntoView. */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
 }
