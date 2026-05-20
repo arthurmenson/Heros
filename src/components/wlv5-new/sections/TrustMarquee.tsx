@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 export type TrustMarqueeLogo = {
@@ -33,6 +34,30 @@ export default function TrustMarquee({ headline, logos }: TrustMarqueeProps) {
   // Duplicate for the seamless -50% translate
   const looped = [...logos, ...logos];
 
+  // Pause the CSS marquee animation when the section is off-screen.
+  // Continuous animations cost compositor work even when not visible;
+  // pausing them off-screen eliminates that work and reduces scroll jank
+  // on long landing pages. IntersectionObserver fires once per visibility
+  // change, so the cost is trivial.
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        el.style.animationPlayState = entry.isIntersecting
+          ? "running"
+          : "paused";
+      },
+      // 100px rootMargin so the animation resumes a beat before the
+      // section scrolls into view — prevents visible "stuttering" on
+      // entry where the first logos suddenly start moving.
+      { rootMargin: "100px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <motion.section
       data-section="trust-marquee"
@@ -49,7 +74,10 @@ export default function TrustMarquee({ headline, logos }: TrustMarqueeProps) {
       </h2>
 
       <div className="relative h-11 w-full overflow-hidden px-6 md:h-14 md:px-12">
-        <div className="wlv6-marquee-track flex h-11 w-max items-center gap-9 whitespace-nowrap md:h-14 md:gap-14">
+        <div
+          ref={trackRef}
+          className="wlv6-marquee-track flex h-11 w-max items-center gap-9 whitespace-nowrap md:h-14 md:gap-14"
+        >
           {looped.map((l, i) => (
             <span
               key={`${l.label}-${i}`}

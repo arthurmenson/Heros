@@ -20,6 +20,7 @@ import ComplianceBadges from "@/components/wlv5-new/sections/ComplianceBadges";
 import FAQ from "@/components/wlv5-new/sections/FAQ";
 import FooterV6 from "@/components/wlv5-new/sections/FooterV6";
 import FloatingCTA from "@/components/wlv5-new/sections/FloatingCTA";
+import ScrollPerf from "@/components/wlv5-new/util/ScrollPerf";
 
 // ---------------------------------------------------------------------------
 // /weight-loss-v6 — full Tailwind + shadcn + Framer Motion rewrite of the v5
@@ -61,6 +62,12 @@ export default async function WLV6Page() {
     <div
       className={`${wlv6FontVars} min-h-screen overflow-x-hidden bg-white antialiased font-jakarta`}
     >
+      {/* Scroll-perf helper — sets [data-scrolling] on <html> while the user
+          is actively scrolling so globals.css can pause animations + drop
+          hover transitions for the duration. Eliminates the most common
+          scroll-jank sources on long landing pages. Render-only client
+          component — no DOM output. */}
+      <ScrollPerf />
       {/* Hide the LeadConnector chat widget on this page at mobile widths
           only. The widget is mounted globally by app/layout.tsx, so we
           can't tree-shake it per-route — but we can suppress it via CSS

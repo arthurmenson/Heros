@@ -187,6 +187,33 @@ body {
   max-width: 100%;
 }
 
+/* Scroll-perf helper — driven by src/components/wlv5-new/util/ScrollPerf.tsx.
+   While the user is actively scrolling, <html data-scrolling> is set.
+   We use that to pause CSS animations and suppress hover transitions so
+   the main thread isn't doing extra paint/composite work mid-scroll.
+
+   Cleared ~120ms after the last scroll event so interactions feel
+   responsive the moment scroll settles.
+
+   The `*` selector with `!important` is intentional — we want this to
+   override any inline animation/transition properties on third-party
+   widgets, Framer Motion components, etc. */
+html[data-scrolling] *,
+html[data-scrolling] *::before,
+html[data-scrolling] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Promote the marquee track to its own composite layer so the infinite
+   CSS animation doesn't repeatedly invalidate the surrounding section's
+   paint tree. Pure transform animations are already cheap, but a
+   pre-promoted layer avoids the implicit layer promotion + demotion
+   that browsers do when they detect movement. */
+.wlv6-marquee-track {
+  will-change: transform;
+}
+
 .marquee-track {
   display: flex;
   gap: 3rem;

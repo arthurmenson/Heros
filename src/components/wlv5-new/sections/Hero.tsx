@@ -167,7 +167,7 @@ export default function Hero({
             href={primaryCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-12 w-[min(400px,calc(100vw-32px))] items-center justify-center gap-2 rounded-full bg-black px-8 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 hover:bg-heros-body hover:shadow-[0_12px_28px_rgba(0,0,0,0.24)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-heros-caramel focus-visible:ring-offset-2 focus-visible:outline-none md:w-fit md:px-10"
+            className="group flex h-12 w-[min(400px,calc(100vw-32px))] items-center justify-center gap-2 rounded-full bg-black px-8 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-heros-body hover:shadow-[0_12px_28px_rgba(0,0,0,0.24)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-heros-caramel focus-visible:ring-offset-2 focus-visible:outline-none md:w-fit md:px-10"
             aria-label={primaryCta.label}
           >
             <span className="font-rethink text-base leading-6 font-semibold tracking-[-0.03em] whitespace-pre text-white transition-transform duration-200 group-hover:translate-x-[2px]">
