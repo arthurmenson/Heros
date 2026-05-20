@@ -81,16 +81,25 @@ export default function Hero({
             {line2 && <span className="block">{line2}</span>}
           </h1>
 
-          {/* Price row — right-aligned on mobile, left-aligned on desktop */}
-          <div className="flex items-end justify-end gap-[3px] whitespace-nowrap md:justify-start md:gap-1.5">
+          {/* Price row — always left-aligned. On md+ where there's room
+              for the full line, render the expanded framing
+              "Start $149/first month then $199 after. Cancel anytime."
+              On narrow viewports fall back to the shorter original
+              suffix from the prop. */}
+          <div className="flex flex-wrap items-end justify-start gap-x-[3px] gap-y-1 md:gap-x-1.5">
             <p className="m-0 font-jakarta text-sm leading-none font-medium tracking-[-0.28px] text-heros-body md:text-base">
               {price.prefix}
             </p>
             <p className="m-0 bg-gradient-to-b from-heros-price-from to-heros-price-to bg-clip-text font-jakarta text-[30px] leading-[28px] font-extrabold tracking-[-0.6px] text-transparent md:text-[40px] md:leading-[38px]">
               {price.amount}
             </p>
-            <p className="m-0 font-jakarta text-sm leading-none font-medium tracking-[-0.28px] text-heros-body md:text-base">
+            {/* Narrow viewports: original (shorter) suffix from the prop. */}
+            <p className="m-0 font-jakarta text-sm leading-none font-medium tracking-[-0.28px] text-heros-body md:hidden">
               {price.suffix}
+            </p>
+            {/* md+: expanded framing — only when there's enough horizontal room. */}
+            <p className="m-0 hidden font-jakarta font-medium tracking-[-0.28px] text-heros-body md:inline md:text-base md:leading-none">
+              /first month then $199 after. Cancel anytime.
             </p>
           </div>
         </motion.div>
