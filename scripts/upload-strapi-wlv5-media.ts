@@ -281,12 +281,19 @@ function buildPayload(idMap: Record<string, number>) {
           ? null
           : c.careSteps.heading.emphasis,
       subhead: c.careSteps.subhead,
-      steps: c.careSteps.steps.map((s) => ({
-        number: s.number,
-        title: s.title,
-        description: s.description,
-        image: id(s.image?.src),
-      })),
+      // Step images live exclusively in the Strapi Media Library now —
+      // the local PNGs were removed once Strapi became source of truth.
+      // If id() returns null (file missing locally), OMIT the image field
+      // entirely so the PUT doesn't clear the existing Strapi reference.
+      steps: c.careSteps.steps.map((s) => {
+        const imageId = id(s.image?.src);
+        return {
+          number: s.number,
+          title: s.title,
+          description: s.description,
+          ...(imageId !== null ? { image: imageId } : {}),
+        };
+      }),
     },
     {
       __component: "block.wlv5-medical-team",
