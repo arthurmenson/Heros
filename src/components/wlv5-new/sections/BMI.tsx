@@ -30,7 +30,8 @@ export default function BMI({ headline, tagline, showArc }: BMIProps) {
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.4 }}
       aria-label="BMI eligibility"
-      className="flex w-full flex-col items-center gap-4 px-4 md:gap-6 md:px-10 md:py-8 lg:px-16"
+      className="flex w-full flex-col items-center gap-4 md:gap-6 md:py-8"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
       <h2 className="m-0 max-w-[274px] text-center font-fraunces text-[20px] leading-[24px] font-semibold tracking-[-0.03em] text-black md:max-w-[640px] md:text-[36px] md:leading-[44px]">
         {headline}
@@ -45,7 +46,7 @@ export default function BMI({ headline, tagline, showArc }: BMIProps) {
       {showArc && (
         <div
           data-figma-node="8200:350"
-          className="relative flex h-[165px] w-[334px] items-center justify-center rounded-3xl bg-[#FBFBFB] px-8 py-6 md:h-[200px] md:w-[480px] lg:h-[240px] lg:w-[560px]"
+          className="relative flex h-[165px] w-full max-w-[334px] items-center justify-center rounded-3xl bg-[#FBFBFB] px-8 py-6 md:h-[200px] md:max-w-[480px] lg:h-[240px] lg:max-w-[560px]"
         >
           {/* Figma 8200:355 — exact arc SVG export (256.466×116). */}
           <div className="relative h-[116px] w-[256.466px] md:h-[140px] md:w-[320px] lg:h-[160px] lg:w-[380px]">

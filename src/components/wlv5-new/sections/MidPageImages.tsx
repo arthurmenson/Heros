@@ -47,8 +47,12 @@ export default function MidPageImages({
     <section
       data-section="mid-page-images"
       aria-label="Lifestyle"
-      className="flex w-full flex-col items-center px-4"
-      style={{ paddingTop: 36, paddingBottom: 41 }}
+      className="flex w-full flex-col items-center"
+      style={{
+        paddingTop: 36,
+        paddingBottom: 41,
+        paddingInline: "clamp(16px, 4vw, 24px)",
+      }}
     >
       {/* image 39 — 8863:469 — topmost, 331×444, 94.95% inner inset */}
       <motion.div

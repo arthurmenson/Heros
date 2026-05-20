@@ -60,7 +60,8 @@ export default function Hero({
   return (
     <section
       data-section="hero"
-      className="relative mx-auto w-full max-w-[361px] px-1 pt-[50px] pb-6 md:max-w-none md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
+      className="relative mx-auto w-full max-w-[361px] pt-[50px] pb-6 md:max-w-none md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
       aria-label="Heros GLP-1 weight loss"
     >
       <div className="md:order-1">
@@ -152,7 +153,7 @@ export default function Hero({
             href={primaryCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-[322px] items-center justify-center rounded-full bg-black px-6 py-2 transition-opacity hover:opacity-90 md:h-12 md:w-fit md:px-10"
+            className="flex h-9 w-[min(322px,calc(100vw-32px))] items-center justify-center rounded-full bg-black px-6 py-2 transition-opacity hover:opacity-90 md:h-12 md:w-fit md:px-10"
             aria-label={primaryCta.label}
           >
             <span className="font-rethink text-base leading-6 font-normal tracking-[-0.03em] whitespace-pre text-white md:font-medium">

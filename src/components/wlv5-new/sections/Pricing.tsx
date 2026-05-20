@@ -85,28 +85,32 @@ export default function Pricing({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.4 }}
       aria-label="Pricing"
-      className="mx-auto flex w-full max-w-[326px] flex-col items-center gap-5 px-4 py-4 md:max-w-[640px] md:py-10 lg:max-w-[800px]"
+      className="mx-auto flex w-full max-w-[430px] flex-col items-center gap-5 py-4 md:max-w-[640px] md:py-10 lg:max-w-[800px]"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
-      {/* 8599:189 Compounded GLP-1s pricing — flex-col gap-14 items-center overflow-clip */}
+      {/* 8599:189 Compounded GLP-1s pricing — flex-col gap-14 items-center.
+          Fluid width: fills available container up to 290 (Figma mobile spec). */}
       <div
         data-figma-node="8599:189"
-        className="flex w-[290px] flex-col items-center gap-[14px] overflow-hidden md:w-full md:gap-6"
+        className="flex w-full max-w-[290px] flex-col items-center gap-[14px] md:max-w-none md:gap-6"
       >
-        {/* 8599:190 Heading — Fraunces Bold 22 #0A0A0A leading-normal */}
+        {/* 8599:190 Heading — Fraunces Bold 22 #0A0A0A leading-normal.
+            Removed fixed w-[229px] so it wraps gracefully on narrow viewports. */}
         <h2
           data-figma-node="8599:190"
-          className="m-0 w-[229px] text-center font-fraunces text-[22px] leading-normal font-bold text-heros-ink md:w-auto md:text-[32px]"
+          className="m-0 max-w-[229px] text-center font-fraunces text-[22px] leading-normal font-bold text-heros-ink md:max-w-none md:text-[32px]"
           style={{ fontVariationSettings: "'SOFT' 0, 'WONK' 1" }}
         >
           {heading}
         </h2>
 
-        {/* 8599:191 Toggle tabs — bg #F5F3F0 h-45 p-4 gap-4 rounded-full w-290 overflow-clip */}
+        {/* 8599:191 Toggle tabs — bg #F5F3F0 h-45 p-4 gap-4 rounded-full.
+            Fluid width fills parent. */}
         <div
           role="tablist"
           data-figma-node="8599:191"
           aria-label="Pricing frequency"
-          className="flex h-[45px] w-[290px] items-center gap-1 overflow-hidden rounded-full bg-[#F5F3F0] p-1 md:h-12 md:w-[400px]"
+          className="flex h-[45px] w-full items-center gap-1 overflow-hidden rounded-full bg-[#F5F3F0] p-1 md:h-12 md:max-w-[400px]"
         >
           {tiers.map((t, i) => {
             const isActive = i === activeIdx;
@@ -143,21 +147,22 @@ export default function Pricing({
           })}
         </div>
 
-        {/* 8599:197 Pricing card — bg white border #E5E7EB p-18 gap-24 rounded-16
-            overflow-clip w=290. Flip via Framer when activeIdx changes. */}
+        {/* 8599:197 Pricing card — bg white border #E5E7EB p-18 rounded-16.
+            Fluid width fills parent. Stacks vertically below 360px viewports
+            (where there isn't enough room for 2-col), row layout above. */}
         <motion.div
           key={active.id}
           data-figma-node="8599:197"
           initial={{ opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.25 }}
-          className="flex w-[290px] items-center gap-6 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white p-[18px] md:w-[460px] md:gap-10 md:p-7"
+          className="flex w-full flex-col items-stretch gap-4 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white p-[18px] min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-6 md:max-w-[460px] md:gap-10 md:p-7"
           style={{ borderRadius: 16 }}
         >
           {/* 8599:198 Card left — flex-1 flex-col gap-10 items-start */}
           <div
             data-figma-node="8599:198"
-            className="flex flex-1 flex-col items-start gap-2.5"
+            className="flex min-w-0 flex-1 flex-col items-start gap-2.5"
           >
             {/* 8599:199 Intro pill — bg #D4F5D4 px-10 py-4 rounded-full */}
             <span
@@ -172,10 +177,11 @@ export default function Pricing({
               </span>
             </span>
 
-            {/* 8599:201 Price row — gap-8 items-baseline */}
+            {/* 8599:201 Price row — gap-8 items-baseline. flex-wrap so
+                "$149" + "first month" wraps if container is too narrow. */}
             <div
               data-figma-node="8599:201"
-              className="flex items-baseline gap-2 whitespace-nowrap"
+              className="flex flex-wrap items-baseline gap-x-2 gap-y-1"
             >
               <span
                 data-figma-node="8599:202"
@@ -193,20 +199,22 @@ export default function Pricing({
               )}
             </div>
 
-            {/* 8599:204 Note — Rethink Regular 12 #494949 leading-normal */}
+            {/* 8599:204 Note — Rethink Regular 12 #494949 leading-normal.
+                Allow wrap so "Then $199/mo · Cancel anytime" reflows. */}
             <p
               data-figma-node="8599:204"
-              className="m-0 font-rethink text-[12px] leading-normal font-normal whitespace-nowrap text-heros-secondary"
+              className="m-0 font-rethink text-[12px] leading-normal font-normal text-heros-secondary"
             >
               {active.note}
             </p>
           </div>
 
-          {/* 8599:205 Card right — flex-col gap-10 items-start (intrinsic width).
-              Three benefit rows, each gap=10 items-center. */}
+          {/* 8599:205 Card right — flex-col gap-10 items-start.
+              Three benefit rows, each gap=10 items-center. Items wrap
+              naturally if container is too narrow (no whitespace-nowrap). */}
           <ul
             data-figma-node="8599:205"
-            className="m-0 flex flex-col items-start gap-2.5 p-0"
+            className="m-0 flex min-w-0 flex-col items-start gap-2.5 p-0"
           >
             {bullets.map((b, idx) => (
               <li
@@ -218,7 +226,7 @@ export default function Pricing({
                       ? "8599:209"
                       : "8599:212"
                 }
-                className="flex items-center gap-2.5 whitespace-nowrap"
+                className="flex items-center gap-2.5"
               >
                 {/* ✓ — Rethink Bold 14 #29A659 (literal char per Figma 8599:207) */}
                 <span
@@ -236,10 +244,11 @@ export default function Pricing({
         </motion.div>
       </div>
 
-      {/* 8618:666 Buy now Pay later row — gap-13 items-center justify-center w=269 */}
+      {/* 8618:666 Buy now Pay later row — gap-13 items-center justify-center.
+          Fluid width with max cap; wraps if needed at narrow viewports. */}
       <div
         data-figma-node="8618:666"
-        className="flex w-[269px] items-center justify-center gap-[13px]"
+        className="flex w-full max-w-[269px] flex-wrap items-center justify-center gap-x-[13px] gap-y-2"
       >
         <p
           data-figma-node="8618:667"

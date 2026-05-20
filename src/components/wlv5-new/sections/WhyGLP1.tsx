@@ -54,7 +54,8 @@ export default function WhyGLP1({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.45 }}
       aria-label="Why GLP-1 helps with weight loss"
-      className="flex w-full flex-col items-start gap-[34px] px-1 py-8 md:items-center md:gap-12 md:px-10 md:py-16 lg:px-16"
+      className="flex w-full flex-col items-center gap-[34px] py-8 md:gap-12 md:py-16"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
       {/* Heading block — Figma 8200:447 */}
       <div className="flex w-full flex-col items-center justify-center gap-4 text-center text-heros-body md:max-w-[640px]">
@@ -66,10 +67,31 @@ export default function WhyGLP1({
         </p>
       </div>
 
-      {/* Orbital diagram card — 361×555 per Figma 8200:450 */}
+      {/* Orbital diagram — 361×555 fixed canvas wrapped in a fluid box.
+          On viewports narrower than 361px the canvas scales down via CSS
+          transform so the entire diagram fits without clipping. The
+          aspect-ratio wrapper reserves equivalent vertical space.
+          Uses container queries (cqi unit) so the scale matches the
+          actual container width, not the viewport. */}
       <div
         data-figma-node="8200:450"
-        className="relative mx-auto h-[555px] w-[361px] shrink-0"
+        className="relative w-full"
+        style={{
+          maxWidth: 361,
+          aspectRatio: "361 / 555",
+          containerType: "inline-size",
+        }}
+      ><div
+        className="relative origin-top-left"
+        style={{
+          width: 361,
+          height: 555,
+          // Scale the entire 361-wide canvas to fit the parent's width.
+          // 100cqi = 100% of the inline (horizontal) size of the nearest
+          // container-type ancestor. min() clamps scale at 1 when wider
+          // than 361, scales down proportionally when narrower.
+          transform: "scale(min(1, calc(100cqi / 361)))",
+        }}
       >
         {/* Card background — Figma 8200:451 */}
         <div
@@ -295,6 +317,7 @@ export default function WhyGLP1({
             {bottomRight.label}
           </p>
         )}
+      </div>
       </div>
     </motion.section>
   );

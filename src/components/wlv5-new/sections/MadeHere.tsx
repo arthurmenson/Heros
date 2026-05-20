@@ -67,9 +67,28 @@ export default function MadeHere({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.45 }}
       aria-label="Made in the U.S."
-      className="w-full px-2 py-6 md:px-10 md:py-10 lg:px-16"
+      className="w-full py-6 md:py-10"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
-      <div className="relative mx-auto" style={{ width: 361, height: 594 }}>
+      {/* 361×594 fixed canvas wrapped in a fluid box. On viewports
+          narrower than 361px the canvas scales down via CSS transform
+          (container query units) so all 3 sub-frames + the map overlay
+          fit without clipping. */}
+      <div
+        className="relative mx-auto w-full"
+        style={{
+          maxWidth: 361,
+          aspectRatio: "361 / 594",
+          containerType: "inline-size",
+        }}
+      ><div
+        className="relative origin-top-left"
+        style={{
+          width: 361,
+          height: 594,
+          transform: "scale(min(1, calc(100cqi / 361)))",
+        }}
+      >
         {/* ---- Frame 2121453250 — Headline + body (8618:720) ---- */}
         <div
           data-figma-node="8618:720"
@@ -371,6 +390,7 @@ export default function MadeHere({
             </motion.div>
           ))}
         </div>
+      </div>
       </div>
     </motion.section>
   );

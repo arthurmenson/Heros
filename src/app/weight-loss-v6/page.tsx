@@ -64,7 +64,7 @@ export default async function WLV6Page() {
       {/* No top header per locked Figma mobile frame 8200:271 — content
           begins at y=50 with the Hero headline. This is a single
           conversion landing page with zero site nav by design. */}
-      <main className="mx-auto w-full max-w-[424px] md:max-w-[768px] lg:max-w-[1080px]">
+      <main className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1080px]">
         {/* All v5 mobile sections ported to Tailwind + Framer Motion.
             Desktop breakpoints kick in at md (768px) and lg (1024px).
             Reads from Strapi via the existing adapter (TS fixture fallback). */}
@@ -206,7 +206,7 @@ export default async function WLV6Page() {
       </main>
 
       {/* V6 Footer — Figma 8782:298 */}
-      <div className="mx-auto w-full max-w-[424px] md:max-w-[768px] lg:max-w-[1080px]">
+      <div className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1080px]">
         <FooterV6
           wordmarkSvg={content.footerV6.wordmarkSvg}
           centerImage={content.footerV6.centerImage}

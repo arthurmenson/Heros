@@ -20,19 +20,21 @@ export type SameMoleculesProps = {
 };
 
 /**
- * Same Molecules — Figma 8200:335 (cream card + everything inside).
+ * Same Molecules — Group 2085665860 (Figma 8200:335).
  *
- * All children are absolutely positioned from the card's top-left
- * (335×495 on mobile) using the exact Figma offsets:
+ * Caramel card containing (visually top→bottom):
+ *   1. Headline       (Figma 8200:347 — Fraunces SemiBold 32/40 white)
+ *   2. Vial photo overlay (Figma 8200:344 — masked image extending past
+ *      the card's left edge, the only legitimate use of absolute here)
+ *   3. Subtext        (Figma 8200:387 — Rethink 20/25 black, right side)
+ *   4. CTA pill       (Figma 8200:348 — Rethink Bold 15/18 white)
+ *   5. Wordmark       (Figma 8200:337 — heros. SVG watermark behind CTA)
+ *   6. Body text      (Figma 8213:574 — Fraunces Regular 12/15 #1E293B)
  *
- *   Headline (8200:347)     top=32   ml=card-center
- *   Vial mask  (8200:344)   top=109  left=-132 (extends beyond card)
- *   Subtext  (8200:387)     top=237  right≈card-padding
- *   CTA      (8200:348)     top=365  center
- *   Wordmark (8200:337)     top=393  full card width, opacity 0.1
- *   Body     (8213:574)     top=441  left=26 (291 wide)
- *
- * Mobile-first; desktop scales the card height and re-centers content.
+ * Implemented with normal document flow (flex column + margins) per the
+ * v6 responsive refactor — the only absolute element is the vial photo
+ * overlay (an intentional image overhang). All other positions come from
+ * flow + spacing so the card scales gracefully from 320 → 430px viewports.
  */
 export default function SameMolecules({
   headline,
@@ -50,170 +52,156 @@ export default function SameMolecules({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5 }}
       aria-label="Same molecules at a fraction of the price"
-      className="w-full px-4 py-4 md:px-10 md:py-10 lg:px-16"
+      className="w-full py-4 md:py-10"
+      style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
     >
-      {/* Card is mobile-locked at exactly 335×495 on ALL breakpoints —
-          all children (vial, headline, subtext, CTA, wordmark, body) are
-          positioned with absolute pixel offsets keyed to that exact size
-          per Figma 8200:335. Stretching the card on md/lg breaks every
-          child's positioning. The card centers via mx-auto on wider
-          screens; section margin gives breathing room. */}
       <div
         data-figma-node="8200:335"
         data-name="Group 2085665860"
-        className="relative mx-auto overflow-hidden bg-heros-cream"
-        style={{ width: 335, height: 495, borderRadius: 16 }}
+        className="relative mx-auto w-full max-w-[335px] overflow-hidden bg-heros-cream"
+        style={{ borderRadius: 16 }}
       >
-        {/* Vial photo mask group — Figma 8200:344. Figma positions this at
-            x=-132.05 y=2473.87 (absolute), w=378.69 h=322.90, rotated
-            -14.28°. Inside the card (card y=2364), the offset is top=109,
-            left=-147 (so the image extends past the left card edge).
-            Rendered as a masked PNG via the Figma image export. */}
+        {/* Vial photo overlay — Figma 8200:344. Absolute because it
+            INTENTIONALLY overhangs the card's left edge (a deliberate
+            design choice — the only legitimate absolute use here).
+            pointer-events-none so it doesn't block the CTA. Positioned
+            by % so it scales with card width on narrower viewports. */}
         <motion.div
-          initial={{ opacity: 0, rotate: -14, x: -40 }}
-          whileInView={{ opacity: 1, rotate: -14.28, x: 0 }}
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           aria-hidden
-          className="absolute"
+          className="pointer-events-none absolute z-0"
           style={{
-            top: "109.87px",
-            left: "-147.05px",
-            width: "378.694px",
-            height: "322.902px",
+            top: "22%",
+            left: "-44%",
+            width: "113%",
+            aspectRatio: "378.694 / 322.902",
             filter: "drop-shadow(0 4px 20px rgba(0,0,0,0.25))",
+            transform: "rotate(-14.28deg)",
           }}
         >
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ transform: "rotate(-14.28deg)" }}
-          >
-            <Image
-              src="/wlv5/samemolecules-zepbound-stat.png"
-              alt=""
-              width={654}
-              height={500}
-              sizes="378px"
-              className="block h-[249.929px] w-[327.155px] rounded-md object-cover"
-            />
-          </div>
+          <Image
+            src="/wlv5/samemolecules-zepbound-stat.png"
+            alt=""
+            fill
+            sizes="378px"
+            className="object-contain"
+            priority={false}
+          />
         </motion.div>
 
-        {/* Heros wordmark watermark — Figma 8200:337. 335×98.2 at top=393,
-            opacity 0.1, white. We use the wordmark SVG file at 10%
-            opacity so it matches the Figma vector exactly. */}
-        {wordmark && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute opacity-10"
-            style={{ top: "393px", left: 0, width: "335px", height: "98.2px" }}
-          >
-            <Image
-              src={wordmark.src}
-              alt=""
-              fill
-              sizes="335px"
-              className="object-contain"
-              style={{ filter: "brightness(0) invert(1)" }}
-            />
-          </div>
-        )}
-
-        {/* Headline — Figma 8200:347 — white Recoleta SemiBold 32/40
-            -0.03em, centered, top=32, width=321. */}
-        <motion.h2
-          data-figma-node="8200:347"
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45 }}
-          className="absolute m-0 text-center font-fraunces font-semibold text-white"
-          style={{
-            top: "32px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: "321px",
-            fontSize: "32px",
-            lineHeight: "40px",
-            letterSpacing: "-0.03em",
-          }}
-        >
-          {headline}
-        </motion.h2>
-
-        {/* Subtext — Figma 8200:387 — black Rethink Sans 20/25 -0.03em,
-            at left=177 (right side of card), top=237, width=160. */}
-        {subtext && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+        {/* Content stack — relative z-10 above the vial overlay. */}
+        <div className="relative z-10 flex flex-col items-stretch gap-6 px-6 pt-8 pb-6">
+          {/* 1. Headline — Fraunces SemiBold 32/40 white centered. */}
+          <motion.h2
+            data-figma-node="8200:347"
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: 0.15 }}
-            className="absolute m-0 font-rethink font-normal text-black"
+            transition={{ duration: 0.45 }}
+            className="m-0 text-center font-fraunces font-semibold text-white"
             style={{
-              top: "237px",
-              left: "177px",
-              width: "160px",
-              fontSize: "20px",
-              lineHeight: "25px",
+              fontSize: 32,
+              lineHeight: "40px",
               letterSpacing: "-0.03em",
             }}
           >
-            {subtext}
-          </motion.p>
-        )}
+            {headline}
+          </motion.h2>
 
-        {/* Dark pill CTA — Figma 8200:348. 265×44 at top=365, centered.
-            Rethink Sans Bold 15/18 -0.45px white text. Uses drop-shadow
-            (CSS filter) NOT box-shadow per Figma; blur radius is 2px
-            (not 4) and a near-invisible 1px border rgba(39,25,25,0.01). */}
-        <Link
-          data-figma-node="8200:348"
-          href={cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={cta.label}
-          className="absolute flex items-center justify-center rounded-full border border-[rgba(39,25,25,0.01)] bg-heros-charcoal drop-shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
-          style={{
-            top: "365px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: "265px",
-            height: "44px",
-            padding: "7px 16px",
-          }}
-        >
-          <span
-            data-figma-node="8200:349"
-            className="font-rethink font-bold text-white"
-            style={{
-              fontSize: "15px",
-              lineHeight: "18px",
-              letterSpacing: "-0.03em",
-            }}
-          >
-            {cta.label}
-          </span>
-        </Link>
+          {/* 2. Subtext — right-aligned per Figma 8200:387.
+              Spacer above pushes subtext into vial overlay area. */}
+          {subtext && (
+            <motion.p
+              data-figma-node="8200:387"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="m-0 ml-auto font-rethink font-normal text-black"
+              style={{
+                marginTop: 80,
+                maxWidth: 160,
+                fontSize: 20,
+                lineHeight: "25px",
+                letterSpacing: "-0.03em",
+              }}
+            >
+              {subtext}
+            </motion.p>
+          )}
 
-        {/* Body text — Figma 8213:574. Recoleta Regular 12/15 -0.03em
-            #1E293B, at top=441 left=26 width=299. Sits below the CTA. */}
-        {body && (
-          <p
-            className="absolute m-0 font-fraunces font-normal"
-            style={{
-              top: "441px",
-              left: "26px",
-              width: "299px",
-              fontSize: "12px",
-              lineHeight: "15px",
-              letterSpacing: "-0.03em",
-              color: "#1E293B",
-            }}
-          >
-            {body}
-          </p>
-        )}
+          {/* 3. CTA region — relative container hosting wordmark watermark
+              behind the CTA pill. */}
+          <div className="relative" style={{ marginTop: 28 }}>
+            {/* Wordmark — Figma 8200:337. Sits behind CTA at 10% opacity. */}
+            {wordmark && (
+              <div
+                data-figma-node="8200:337"
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 opacity-10"
+                style={{ top: 28, height: 98.2 }}
+              >
+                <Image
+                  src={wordmark.src}
+                  alt=""
+                  fill
+                  sizes="335px"
+                  className="object-contain"
+                  style={{ filter: "brightness(0) invert(1)" }}
+                />
+              </div>
+            )}
+
+            {/* CTA pill — Figma 8200:348. Fluid: max 265px, fits any card. */}
+            <Link
+              data-figma-node="8200:348"
+              href={cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={cta.label}
+              className="relative mx-auto flex items-center justify-center rounded-full border border-[rgba(39,25,25,0.01)] bg-heros-charcoal drop-shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+              style={{
+                width: "100%",
+                maxWidth: 265,
+                height: 44,
+                padding: "7px 16px",
+              }}
+            >
+              <span
+                data-figma-node="8200:349"
+                className="font-rethink font-bold text-white"
+                style={{
+                  fontSize: 15,
+                  lineHeight: "18px",
+                  letterSpacing: "-0.03em",
+                }}
+              >
+                {cta.label}
+              </span>
+            </Link>
+          </div>
+
+          {/* 4. Body — Fraunces Regular 12/15 #1E293B per Figma 8213:574.
+              Sits below the CTA in normal flow. */}
+          {body && (
+            <p
+              data-figma-node="8213:574"
+              className="m-0 font-fraunces font-normal"
+              style={{
+                marginTop: 56,
+                fontSize: 12,
+                lineHeight: "15px",
+                letterSpacing: "-0.03em",
+                color: "#1E293B",
+              }}
+            >
+              {body}
+            </p>
+          )}
+        </div>
       </div>
     </motion.section>
   );
