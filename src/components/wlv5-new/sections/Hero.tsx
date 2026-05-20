@@ -60,7 +60,7 @@ export default function Hero({
   return (
     <section
       data-section="hero"
-      className="relative mx-auto w-full max-w-[361px] pt-[50px] pb-6 md:max-w-none md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
+      className="relative w-full pt-[50px] pb-6 md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:pt-20 md:pb-12 lg:gap-16 lg:px-16 lg:pt-24"
       style={{ paddingInline: "clamp(16px, 4vw, 24px)" }}
       aria-label="Heros GLP-1 weight loss"
     >
