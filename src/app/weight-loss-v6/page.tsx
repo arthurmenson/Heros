@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getWlv5Content } from "@/lib/wlv5/fetch";
 import { wlv6FontVars } from "@/lib/wlv6/fonts";
+import LogoBar from "@/components/wlv5-new/sections/LogoBar";
 import Hero from "@/components/wlv5-new/sections/Hero";
+import FinalCTA from "@/components/wlv5-new/sections/FinalCTA";
 import TrustMarquee from "@/components/wlv5-new/sections/TrustMarquee";
 import TrustStrip from "@/components/wlv5-new/sections/TrustStrip";
 import LovedByThousands from "@/components/wlv5-new/sections/LovedByThousands";
@@ -78,12 +80,17 @@ export default async function WLV6Page() {
       <style>
         {`@media (max-width: 767px) { chat-widget { display: none !important; } }`}
       </style>
-      {/* No top header per locked Figma mobile frame 8200:271 — content
-          begins at y=50 with the Hero headline. This is a single
-          conversion landing page with zero site nav by design. */}
-      <main className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1080px]">
+      {/* Mobile/tablet: no top header per locked Figma mobile frame 8200:271
+          — content begins at y=50 with the Hero headline. Desktop (lg+)
+          renders a centered "heros." wordmark bar per Figma desktop frame
+          8974:1814. LogoBar is `hidden lg:block` so mobile is untouched. */}
+      <LogoBar />
+      <main className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1248px]">
         {/* All v5 mobile sections ported to Tailwind + Framer Motion.
             Desktop breakpoints kick in at md (768px) and lg (1024px).
+            At lg+, the wrapper widens to 1248px (Figma desktop content
+            area = 1440 canvas - 96px gutters × 2) which activates the
+            existing `lg:` classes in each section component.
             Reads from Strapi via the existing adapter (TS fixture fallback). */}
         <Hero
           headline={{
@@ -238,10 +245,22 @@ export default async function WLV6Page() {
 
         {/* FAQ — Figma 8475:106 (multi-open, all expanded by default) */}
         <FAQ heading={content.faq.heading} items={content.faq.items} />
+
+        {/* Final CTA — Figma desktop frame 8974:2374 (hidden lg:block).
+            Closing CTA band between FAQ and Footer. Reuses existing
+            hero.primaryCta + pricing.cta hrefs — no new URL surface. */}
+        <FinalCTA
+          primaryCta={content.hero.primaryCta}
+          secondaryCta={{
+            label: "Check eligibility — 60sec",
+            href: content.pricing.cta.href,
+          }}
+        />
       </main>
 
-      {/* V6 Footer — Figma 8782:298 */}
-      <div className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1080px]">
+      {/* V6 Footer — Figma 8782:298 (mobile) + 8974:2383 (desktop). Footer
+          shares the same responsive wrapper widening from 1080→1248 at lg+. */}
+      <div className="mx-auto w-full max-w-[430px] md:max-w-[768px] lg:max-w-[1248px]">
         <FooterV6
           wordmarkSvg={content.footerV6.wordmarkSvg}
           centerImage={content.footerV6.centerImage}
